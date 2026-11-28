@@ -17,7 +17,7 @@ func cleanName(s string) (string, bool) {
 
 	var b strings.Builder
 	for i, r := range s {
-		if i > 80 {
+		if i >= 80 {
 			return "", false
 		}
 		switch {
@@ -51,8 +51,16 @@ func readJSON(w http.ResponseWriter, r *http.Request, max int64, out any) bool {
 	return true
 }
 
+// guaranteed to (attempt to) respond with a valid JSON value
 func writeErrJson(w http.ResponseWriter, code int, msg string) error {
-	return writeJson(w, code, map[string]any{"error": msg})
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(code)
+	json, err := json.Marshal(map[string]string{"error": msg})
+	if err != nil {
+		json = []byte("\"Server error\"")
+	}
+	_, err = w.Write(json)
+	return err
 }
 
 // writeJson writes marshals a go map and writes json to the response, with appropriate headers
@@ -61,7 +69,7 @@ func writeJson(w http.ResponseWriter, code int, body map[string]any) error {
 	byteJson, err := json.Marshal(body)
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	if err != nil {
-		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		writeErrJson(w, http.StatusInternalServerError, "Internal server error")
 		return err
 	}
 	w.Header().Set("Content-Type", "application/json")
