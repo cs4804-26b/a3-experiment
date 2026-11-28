@@ -10,8 +10,8 @@ import (
 	"path"
 	"strings"
 
+	"github.com/alexedwards/flow"
 	"github.com/fastly/compute-sdk-go/fsthttp"
-	"github.com/julienschmidt/httprouter"
 )
 
 //go:embed site
@@ -24,12 +24,13 @@ func main() {
 	// Re-root the embedded filesystem so "site/" is not part of request paths.
 	site, err := fs.Sub(embedded, "site")
 	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error sub rooting embedded filesystem: %w", err)
 		panic(err)
 	}
 
-	router := httprouter.New()
-	handler := staticHandler(site)
-	router.GET("/*filepath", handler)
+	router := flow.New()
+	static := staticHandler(site)
+	router.HandleFunc("/:filepath", static, "GET")
 
 	fsthttp.Serve(fsthttp.Adapt(router))
 }
@@ -48,10 +49,10 @@ func resolve(site fs.FS, name string) (string, fs.FileInfo, bool) {
 	return "", nil, false
 }
 
-func staticHandler(site fs.FS) httprouter.Handle {
-	return func(w http.ResponseWriter, r *http.Request, ps httprouter.Params) {
+func staticHandler(site fs.FS) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
 		// Rooting the path before cleaning keeps ".." from escaping the site dir
-		name := strings.TrimPrefix(path.Clean("/"+ps.ByName("filepath")), "/")
+		name := strings.TrimPrefix(path.Clean("/"), "/")
 
 		file, info, ok := resolve(site, name)
 		if !ok {
