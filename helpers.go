@@ -1,0 +1,71 @@
+package main
+
+import (
+	"encoding/json/v2"
+	"io"
+	"net/http"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+)
+
+// vlaidate and standardize user input
+func cleanName(s string) (string, bool) {
+	if !utf8.ValidString(s) || len(s) == 0 {
+		return "", false
+	}
+
+	var b strings.Builder
+	for i, r := range s {
+		if i > 80 {
+			return "", false
+		}
+		switch {
+		case unicode.IsLetter(r), unicode.IsDigit(r):
+			b.WriteRune(unicode.ToLower(r))
+		case unicode.IsSpace(r):
+			b.WriteByte('-')
+		default:
+			return "", false
+		}
+	}
+	return b.String(), true
+}
+
+// readJSON reads at most max bytes of the body into out. On failure it writes an error and returns false
+func readJSON(w http.ResponseWriter, r *http.Request, max int64, out any) bool {
+	defer r.Body.Close()
+	buf, err := io.ReadAll(io.LimitReader(r.Body, max+1))
+	if err != nil {
+		writeErrJson(w, http.StatusBadRequest, "could not read body")
+		return false
+	}
+	if int64(len(buf)) > max {
+		writeErrJson(w, http.StatusRequestEntityTooLarge, "request body too large")
+		return false
+	}
+	if err := json.Unmarshal(buf, out); err != nil {
+		writeErrJson(w, http.StatusUnprocessableEntity, "request body formatted improperly")
+		return false
+	}
+	return true
+}
+
+func writeErrJson(w http.ResponseWriter, code int, msg string) error {
+	return writeJson(w, code, map[string]any{"error": msg})
+}
+
+// writeJson writes marshals a go map and writes json to the response, with appropriate headers
+// an error is returned if any occur
+func writeJson(w http.ResponseWriter, code int, body map[string]any) error {
+	byteJson, err := json.Marshal(body)
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	if err != nil {
+		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(code)
+	_, err = w.Write(byteJson)
+	return err
+}

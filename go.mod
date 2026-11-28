@@ -1,7 +1,8 @@
-module compute-starter-kit-go
+module github.com/grey-crane/a3-experiment
 
-go 1.23.12
+go 1.27
 
-require github.com/fastly/compute-sdk-go v1.11.0
-
-require github.com/alexedwards/flow v1.2.0
+require (
+	github.com/alexedwards/flow v1.2.0
+	github.com/fastly/compute-sdk-go v1.11.0
+)

@@ -10,7 +10,14 @@ name = "a3-experiment"
 service_id = "ceWuWwjsMYsNeCphq8C7IA"
 
 [local_server]
+  [local_server.secret_stores]
+    [[local_server.secret_stores.CS4804]]
+      key = "A3-signing"
+      # dev only key, for use with 'fastly compute serve'
+      data = "4zxXEORXSkM3NtfJhVkc4+5f4/7Iu2o6raeaDxR6X8A="
 
+  [local_server.kv_stores]
+    server_responses = []
 [scripts]
   build = "go build -o bin/main.wasm ."
   env_vars = ["GOARCH=wasm", "GOOS=wasip1"]
