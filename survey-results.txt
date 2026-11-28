@@ -1,0 +1,59 @@
+Math
+  discrete: #e41a1c (red)
+  1. #ef1915  red          x15
+  2. #000000  black        x12
+  3. #1d44de  blue         x8
+
+Science
+  discrete: #a6e22e (yellow green)
+  1. #3ef545  yellow green x15
+  2. #37b82d  green        x14
+  3. #26892c  green        x9
+
+History
+  discrete: #ffeb00 (yellow)
+  1. #f8e837  yellow       x14
+  2. #f1801a  orange       x10
+  3. #ee2b1c  red          x7
+
+Foreign Language
+  discrete: #ff7f00 (orange)
+  1. #f7922d  orange       x14
+  2. #f9ef36  yellow       x9
+  3. #b00cef  purple       x6
+
+Computer Science
+  discrete: #a0f0ff (light cyan)
+  1. #6edff0  light cyan   x12
+  2. #0c0c0c  black        x6
+  3. #aeaeae  gray         x5
+
+Engineering
+  discrete: #e41a1c (red)
+  1. #e12122  red          x12
+  2. #010101  black        x10
+  3. #9b9d9f  gray         x7
+
+Art
+  discrete: #8e24aa (purple)
+  1. #f53cc9  purple       x16
+  2. #ea2822  red          x10
+  3. #e17dee  light purple x8
+
+Music
+  discrete: #1f4fe0 (blue)
+  1. #7917ec  blue         x10
+  2. #080706  black        x8
+  3. #e11e17  red          x6
+
+Social Science
+  discrete: #ffeb00 (yellow)
+  1. #f6e92c  yellow       x11
+  2. #fcac26  light orange x8
+  3. #5accf6  cyan         x5
+
+P.E (Physical Education)
+  discrete: #e41a1c (red)
+  1. #f02121  red          x13
+  2. #020000  black        x7
+  3. #feeb24  yellow       x6
