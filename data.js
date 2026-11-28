@@ -7,11 +7,16 @@ var colors = [];
 var estimates = [];
 var categories = {};
 const subjects = [
-  "Art",
-  "Science",
   "Math",
+  "Science",
   "History",
-  "English"
+  "Foreign Language",
+  "Computer Science",
+  "Engineering",
+  "Art",
+  "Music",
+  "Social Science",
+  "P.E"
 ];
 
 window.addEventListener("load", _ => {
