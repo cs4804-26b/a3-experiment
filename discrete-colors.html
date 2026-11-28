@@ -76,7 +76,7 @@ d3.text(FILE).then(text => {
     const name = c => snap(labMean(c)); // palette name of a cluster's average color
     return [
         subject,
-        `  discrete: ${PALETTE[name(top[0])]} (${name(top[0])})`, // palette color of the biggest cluster
+        `  average: ${labMean(top[0])} (${name(top[0])})`, // Lab mean of the biggest cluster's raw answers
         // top 3: Lab mean of the cluster's raw answers, palette name, vote count
         ...top.map((c, i) => `  ${i + 1}. ${labMean(c)}  ${name(c).padEnd(12)} x${c.length}`),
         "",
