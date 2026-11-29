@@ -20,6 +20,7 @@ export const clusterBarChart = (data) => {
   const width = 500;
   const height = 300;
   const margin = 20;
+  const bottom = 60;
 
   const svg = d3.create("svg")
     .attr("width", width)
@@ -31,7 +32,7 @@ export const clusterBarChart = (data) => {
     .padding(0.1);
   const y = d3.scaleLinear()
     .domain([0, Math.max(...Object.values(categoryCounts))])
-    .range([height - margin, margin]);
+    .range([height - bottom, margin]);
 
   for (const category in categoryCounts) {
     svg.append("rect")
@@ -43,8 +44,11 @@ export const clusterBarChart = (data) => {
   }
 
   svg.append("g")
-    .attr("transform", `translate(0, ${height - margin})`)
-    .call(d3.axisBottom(x));
+    .attr("transform", `translate(0, ${height - bottom})`)
+    .call(d3.axisBottom(x))
+    .selectAll("text")
+    .attr("transform", "rotate(-45)")
+    .style("text-anchor", "end")
   svg.append("g")
     .attr("transform", `translate(${margin}, 0)`)
     .call(d3.axisLeft(y));
@@ -127,6 +131,7 @@ export const surveyBarChart = (categories, values, colors, max) => {
   const width = 500;
   const height = 300;
   const margin = 30;
+  const bottom = 60;
 
   max = max || d3.max(values);
 
@@ -152,8 +157,11 @@ export const surveyBarChart = (categories, values, colors, max) => {
   }
 
   svg.append("g")
-    .attr("transform", `translate(0, ${height - margin})`)
-    .call(d3.axisBottom(x));
+    .attr("transform", `translate(0, ${height - bottom})`)
+    .call(d3.axisBottom(x))
+    .selectAll("text")
+    .attr("transform", "rotate(-45)")
+    .style("text-anchor", "end");
   svg.append("g")
     .attr("transform", `translate(${margin}, 0)`)
     .call(d3.axisLeft(y));
