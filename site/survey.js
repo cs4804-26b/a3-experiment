@@ -51,10 +51,7 @@ const sfc32 = (a, b, c, d) => {
   };
 };
 
-// Deterministic generator for trial n. This is a pure function, so analysis
-// scripts can import it and regenerate any trial from a stored seed. Changing
-// anything here changes every dataset, so tag the commit used for the study.
-export function makeTrialRng(seed, n) {
+function makeTrialRng(seed, n) {
   if (!SEED_RE.test(seed)) throw new Error("Invalid seed")
   if (!Number.isInteger(n) || n < 0) throw new RangeError(`Invalid trial index: ${n}`)
   const [a, b, c, d] = Array.from({ length: 4 }, (_, i) =>
