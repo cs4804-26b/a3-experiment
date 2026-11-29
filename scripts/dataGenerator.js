@@ -1,5 +1,3 @@
-
-
 // ratios found in G&M paper, and with the posted requirements
 export const RATIOS = [17.8, 26.1, 38.3, 56.2, 82.5];
 const MIN_VALUE = 3;
@@ -10,7 +8,7 @@ const MIN_GAP = 0.5; // gap between the selected numbers, changed form .1 in the
 const rand = (low, high) => low + Math.random() * (high - low);
 
 // shuffle arrays fucntion
-function shuffle(array) {
+export function shuffle(array) {
     
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -19,7 +17,6 @@ function shuffle(array) {
     
     return array;
 }
-
 
 // One trial: n values in [0,100], two marked with a given smaller/larger ratio (%)
 export function generateTrial(n, ratioPct) {
@@ -58,7 +55,7 @@ export function generateTrialSet(count = 20) {
   const trials = [];
   for (let i = 0; i < count; i++) {
     const randPointsCount = randomDataCount(5, 10);
-    t.push(generateTrial(randPointsCount, RATIOS[i % RATIOS.length]));
+    trials.push(generateTrial(randPointsCount, RATIOS[i % RATIOS.length]));
   }
   return shuffle(trials);
 }
