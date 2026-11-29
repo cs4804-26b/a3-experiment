@@ -3,16 +3,32 @@ import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import { surveyBarChart } from "./barchart.js";
 
 /**
- * TODO: make these colors actually correct based on survey results.
- * TODO: populate this will all of the sujects we covered.
- * TODO: something about the subjects which have subdomains.
  * @type {Object.<string, string>}
  */
 const correctColors = {
-  "Math": "#ff0000",
-  "Science": "#00ff00",
-  "History": "#0000ff",
-  "English": "#ffff00",
+  "Math": "#ef1915",
+  "Science": "#3ef545",
+  "History": "#f8e837",
+  "Foreign Language": "#f7922d",
+  "Computer Science": "#6edff0",
+  "Engineering": "#e12122",
+  "Art": "#f53cc9",
+  "Music": "#7917ec",
+  "Social Science": "#f6e92c",
+  "P.E (Physical Education)": "#f02121",
+};
+
+const shortNames = {
+  "Math": "MA",
+  "Science": "SCI",
+  "History": "HIS",
+  "Foreign Language": "LANG",
+  "Computer Science": "CS",
+  "Engineering": "ENG",
+  "Art": "ART",
+  "Music": "MSC",
+  "Social Science": "SOC",
+  "P.E (Physical Education)": "PE",
 };
 
 /**
@@ -127,6 +143,8 @@ const blacks = len => new Array(len).fill("#000000");
  */
 const generateChart = _ => {
   const subjects = Object.keys(correctColors);
+  for (let i = 0; i < subjects.length; ++i)
+    subjects[i] = shortNames[subjects[i]];
   const values = new Array(subjects.length);
   for (let i = 0; i < values.length; ++i) {
     values[i] = Math.random();
