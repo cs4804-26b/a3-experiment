@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
       color: #242830;
       font-family: Arial, Helvetica, sans-serif;
     }
+
     main {
       max-width: 750px;
       margin: 42px auto;
@@ -20,12 +22,35 @@
       border-radius: 12px;
       box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
     }
-    h1 { font-size: 27px; margin-top: 0; }
-    h2 { font-size: 20px; }
-    p, li { line-height: 1.6; }
-    .muted { color: #606977; }
-    .hidden { display: none; }
-    .field-label { display: block; font-weight: bold; margin: 18px 0 7px; }
+
+    h1 {
+      font-size: 27px;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    p,
+    li {
+      line-height: 1.6;
+    }
+
+    .muted {
+      color: #606977;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: bold;
+      margin: 18px 0 7px;
+    }
+
     input {
       box-sizing: border-box;
       width: 260px;
@@ -35,6 +60,7 @@
       border-radius: 6px;
       font: inherit;
     }
+
     button {
       margin-top: 18px;
       padding: 11px 19px;
@@ -45,7 +71,11 @@
       font: inherit;
       cursor: pointer;
     }
-    button:hover { background: #364b69; }
+
+    button:hover {
+      background: #364b69;
+    }
+
     .chart-box {
       display: flex;
       justify-content: center;
@@ -54,7 +84,13 @@
       border-radius: 8px;
       background: #fff;
     }
-    svg { width: 100%; max-width: 620px; height: auto; }
+
+    svg {
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+    }
+
     .progress-track {
       height: 8px;
       background: #e8ecf0;
@@ -62,35 +98,215 @@
       overflow: hidden;
       margin-bottom: 14px;
     }
-    #progress-bar { height: 100%; width: 0%; background: #4e6583; }
-    .question { font-weight: bold; font-size: 18px; margin-bottom: 0; }
-    .note { font-size: 13px; color: #626b75; }
-    .message { margin-top: 10px; color: #a12626; }
+
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #4e6583;
+    }
+
+    .question {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 0;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #626b75;
+    }
+
+    .message {
+      margin-top: 10px;
+      color: #a12626;
+    }
+
     @media (max-width: 700px) {
-      main { margin: 10px; padding: 20px; }
+      main {
+        margin: 10px;
+        padding: 20px;
+      }
+    }
+
+    /* Welcome screen */
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: bold;
+      color: #606977;
+    }
+
+    .study-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .study-details span {
+      background: #f0f2f5;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .example-box {
+      background: #f5f6f8;
+      border-left: 4px solid #4e6583;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    .example-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #24344d;
+    }
+
+    .example-heading svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .example-box p {
+      margin: 8px 0 0;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid #e0e3e8;
+      margin: 20px 0;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Completion screen */
+
+    #finished {
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    .completion-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: #eef0f3;
+      color: #606977;
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .completion-icon.success {
+      background: #e7f5ec;
+      color: #25834d;
+    }
+
+    .completed-progress {
+      width: 100%;
+      height: 100%;
+      background: #4e6583;
+    }
+
+    #upload-message {
+      font-weight: bold;
+      margin: 24px 0 12px;
+    }
+
+    #upload-message.success {
+      color: #25834d;
+    }
+
+    .secondary-button {
+      background: white;
+      border: 1px solid #aab2bd;
+      color: #24344d;
+    }
+
+    .secondary-button:hover {
+      background: #f0f2f5;
     }
   </style>
 </head>
+
 <body>
   <main>
     <section id="welcome">
+      <p class="eyebrow">CS 4804 | Research Study</p>
+
       <h1>Comparing Values in Charts</h1>
-      <p>In this study, you will compare two marked values in several charts.</p>
+
+      <p>Help us understand how people interpret different types of charts.</p>
+
+      <div class="study-details">
+        <span>60 questions</span>
+        <span>No names collected</span>
+        <span>Autosave</span>
+      </div>
+
+      <h2>How it works</h2>
+
       <ol>
-        <li>Look at the two values marked with <strong>black dots</strong>.</li>
+        <li>Find the two values marked with <strong>black dots</strong>.</li>
         <li>Estimate what percentage the smaller value is of the larger value.</li>
-        <li>Enter a number between 0 and 100 and click Submit.</li>
+        <li>Enter a number between 0 and 100 and submit your answer.</li>
       </ol>
-      <p class="muted">There are 60 questions. Please answer based on the chart, without using a calculator. You will not see the correct answers between trials.</p>
-      <p class="note">Your progress is saved in this browser. Use the same browser to resume.</p>
-      <button id="start-button" type="button" disabled>Start experiment</button>
-      <button id="retry-start" type="button" class="hidden">Retry connection</button>
+
+      <div class="example-box">
+        <div class="example-heading">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6" />
+            <path d="M10 22h4" />
+            <path d="M9 18v-2c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7v2" />
+          </svg>
+          <strong>A quick example</strong>
+        </div>
+
+        <p>If the smaller value looks about half as large as
+          the larger value, enter <strong>50</strong>.</p>
+      </div>
+
+      <p class="muted">
+        Please rely on your visual judgment without using
+        a calculator. You will not receive feedback on
+        your answers during the experiment.
+      </p>
+
+      <hr class="section-divider">
+
+      <p class="note">
+        Your progress is automatically saved. If you leave,
+        return using the same browser to continue.
+      </p>
+
+      <button id="start-button" type="button" disabled>
+        Begin experiment
+      </button>
+
+      <button id="retry-start" type="button" class="hidden">
+        Retry connection
+      </button>
+
       <p id="start-message" class="message" aria-live="polite"></p>
     </section>
 
     <section id="experiment" class="hidden">
       <p id="trial-number" class="muted"></p>
-      <div class="progress-track"><div id="progress-bar"></div></div>
+      <div class="progress-track">
+        <div id="progress-bar"></div>
+      </div>
       <div class="chart-box">
         <svg id="chart" viewBox="0 0 600 290" role="img" aria-label="Chart with two marked values"></svg>
       </div>
@@ -105,14 +321,43 @@
     </section>
 
     <section id="finished" class="hidden">
-      <h1>Experiment complete</h1>
-      <p>Thank you! You have finished all 60 trials.</p>
-      <p id="upload-message" aria-live="polite"></p>
-      <button id="retry-upload" type="button" class="hidden">Retry upload</button>
-      <button id="download-button" type="button">Download my results (CSV)</button>
+
+      <div id="completion-icon" class="completion-icon">
+        &#10003;
+      </div>
+
+      <h1>Experiment complete!</h1>
+
+      <p class="muted">
+        Thank you for participating in our research.
+      </p>
+
+      <div class="progress-track">
+        <div class="completed-progress"></div>
+      </div>
+
+      <p class="note">60 of 60 questions completed</p>
+
+      <p id="upload-message" role="status" aria-live="polite"></p>
+
+      <button id="retry-upload" type="button" class="hidden">
+        Retry upload
+      </button>
+
+      <p id="completion-note" class="note hidden">
+        You may now safely close this page.
+      </p>
+
+      <button id="download-button" type="button" class="secondary-button">
+        Download results backup (CSV)
+      </button>
+
       <p id="download-message" class="muted" aria-live="polite"></p>
+
     </section>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <script type="module">
     import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
@@ -175,6 +420,7 @@
     async function initialize() {
       retryStart.classList.add("hidden");
       startMessage.textContent = "Preparing your experiment…";
+      startMessage.style.color = "#606977";
       try {
         await withSessionLock(async () => {
           session = readSession();
@@ -182,11 +428,13 @@
           if (!session.participantId) await registerSession();
         });
         startMessage.textContent = "Participant " + session.participantId;
+        startMessage.style.color = "#606977";
         startButton.disabled = false;
         if (session.started) openSession();
       } catch {
         startMessage.textContent = "Could not prepare the experiment. Check your connection and make sure this browser allows site storage.";
         retryStart.classList.remove("hidden");
+        startMessage.style.color = "";
       }
     }
 
@@ -206,13 +454,40 @@
       }
     }
 
+    // Celebrate when the participant successfully submits the experiment
+    function celebrateCompletion() {
+      if (typeof window.confetti !== "function") return;
+
+      window.confetti({
+        particleCount: 150,
+        spread: 100,
+        startVelocity: 20,
+        origin: { y: 0.3 },
+        disableForReducedMotion: true
+      });
+    }
+
+    // Update the completion screen after a confirmed upload
+    function showSubmissionSuccess() {
+      uploadMessage.textContent =
+        "Your results have been successfully saved.";
+
+      uploadMessage.classList.add("success");
+
+      document.getElementById("completion-icon")
+        .classList.add("success");
+
+      document.getElementById("completion-note")
+        .classList.remove("hidden");
+    }
+
     async function uploadResults() {
       retryUpload.classList.add("hidden");
       if (session.uploaded) {
-        uploadMessage.textContent = "Results saved.";
+        showSubmissionSuccess();
         return;
       }
-      uploadMessage.textContent = "Uploading your results…";
+      uploadMessage.textContent = "Uploading your results… Please keep this page open.";
       try {
         const submit = () => post("submit", { token: session.token, responses });
         const result = await submit().catch(async error => {
@@ -233,7 +508,9 @@
         retryUpload.classList.remove("hidden");
         return;
       }
-      uploadMessage.textContent = "Results saved.";
+      showSubmissionSuccess();
+      celebrateCompletion();
+
       try {
         await withSessionLock(() => {
           const latest = readSession();
@@ -392,6 +669,7 @@
         openSession();
       } catch {
         startMessage.textContent = "Could not save progress. Check this browser's site storage settings.";
+        startMessage.style.color = "";
       }
     });
 
@@ -472,4 +750,5 @@
     initialize();
   </script>
 </body>
+
 </html>
