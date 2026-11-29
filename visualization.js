@@ -28,7 +28,7 @@ function randomGradient(){
     return opts[Math.floor(Math.random() * opts.length)];
 }
 
-function create_visualization(containeSelector, cType="rainbow", wPx=500, hPx=500){
+function create_visualization(containerSelector, cType="rainbow", wPx=500, hPx=500){
     console.log("d3 version", d3.version); // test that d3 loaded
     
     // set the dimensions and margins of the graph
@@ -38,7 +38,7 @@ function create_visualization(containeSelector, cType="rainbow", wPx=500, hPx=50
         height = hPx - margin.top - margin.bottom;
     
     // Add an SVG - container
-    const svg = d3.select(containeSelector).append("svg")
+    const svg = d3.select(containerSelector).append("svg")
         .attr("width", width + margin.left + margin.right)
         .attr("height", height + margin.top + margin.bottom)
         .append("g").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
