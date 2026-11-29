@@ -145,7 +145,7 @@ export const surveyBarChart = (categories, values, colors, max) => {
     .padding(0.1);
   const y = d3.scaleLinear()
     .domain([0, max])
-    .range([height - margin, margin]);
+    .range([height - bottom, margin]);
 
   for (let i = 0; i < categories.length; ++i) {
     svg.append("rect")
