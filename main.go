@@ -28,7 +28,7 @@ type session struct {
 }
 
 type trial struct {
-	VizNum   uint8   `json:"vizNum"`
+	VizId    string  `json:"vizId"`
 	Response float64 `json:"response"`
 	Actual   float64 `json:"actual"`
 }
@@ -152,12 +152,12 @@ func saveResponse(key string, csvBytes, meta []byte) error {
 func buildCSV(respId string, trials []trial) ([]byte, error) {
 	var buf bytes.Buffer
 	w := csv.NewWriter(&buf)
-	w.Write([]string{"participant", "trialN", "vizN", "response", "actual"})
+	w.Write([]string{"participant", "trialN", "vizId", "response", "actual"})
 	for i, t := range trials {
 		w.Write([]string{
 			respId,
 			strconv.Itoa(i),
-			strconv.FormatUint(uint64(t.VizNum), 10),
+			t.VizId,
 			strconv.FormatFloat(t.Response, 'f', 8, 64),
 			strconv.FormatFloat(t.Actual, 'f', 8, 64),
 		})
