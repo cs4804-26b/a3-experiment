@@ -1,18 +1,21 @@
+export const CTYPES = ["none", "rainow", "gradient"]
+export const TASKS = ["min", "max", "median", "mean"]
+
 // ------------------------------
 // Data Generation
 // ------------------------------
-function generate_data_point(xMax, yMax, zMax){
+function generate_data_point(rng, xMax, yMax, zMax){
     return {
-        x: Math.floor(Math.random() * xMax),
-        y: Math.floor(Math.random() * yMax),
-        z: Math.floor(Math.random() * zMax),
+        x: Math.floor(rng() * xMax),
+        y: Math.floor(rng() * yMax),
+        z: Math.floor(rng() * zMax),
     }
 }
 
-function generate_data_points(numPoints, xMax, yMax, zMax){
+function generate_data_points(rng, numPoints, xMax, yMax, zMax){
     const points = [];
     for (let i = 0; i < numPoints; i++){
-        points.push(generate_data_point(xMax, yMax, zMax));
+        points.push(generate_data_point(rng, xMax, yMax, zMax));
     }
     return points
 }
@@ -20,7 +23,7 @@ function generate_data_points(numPoints, xMax, yMax, zMax){
 // ------------------------------
 // Gets a random color scale
 // ------------------------------
-function randomColorscale(color){
+function randomColorscale(rng, color){
     var opts;
     if (color === "rainbow"){
         opts = [d3.interpolateTurbo, d3.interpolateViridis, d3.interpolateInferno,
@@ -31,38 +34,25 @@ function randomColorscale(color){
             d3.interpolateOranges, d3.interpolatePurples, d3.interpolateReds,
         ];
     }
-    return opts[Math.floor(Math.random() * opts.length)];
-}
-
-// ------------------------------
-// Update the task the user is doing
-// ------------------------------
-function updateTask(controls, questions) {
-    selectedTask = controls.select("select").property("value");
-    window.lastAnswer = null;
-    controls.select("#prompt").text(questions[selectedTask]);
-    controls.select("form").property("hidden", selectedTask === "min" || selectedTask === "max");
-    controls.select("input").property("value", "");
-    controls.selectAll("input, button").property("disabled", false);
-    controls.select("#status").text("");
+    return opts[Math.floor(rng() * opts.length)];
 }
 
 // ------------------------------
 // Save the user's answer
 // ------------------------------
 // Keep one answer until the task changes
-function saveAnswer(answer, cType, selectedTask, correctAnswers, controls) {
+function saveAnswer(answer, onAnswer, cType, selectedTask, correctAnswers, controls) {
     if (window.lastAnswer) return;
     console.log("answered!");
     console.log(answer);
     const real = correctAnswers[selectedTask];
-    window.lastAnswer = {
+    onAnswer({
         viz: cType,
         task: selectedTask,
         answer,
         real,
         error: Math.abs(answer - real),
-    };
+    });
     controls.selectAll("input, button").property("disabled", true);
     controls.select("#status").text("Answer recorded.");
 }
@@ -70,7 +60,11 @@ function saveAnswer(answer, cType, selectedTask, correctAnswers, controls) {
 // ------------------------------
 // Visualization creation
 // ------------------------------
-function create_visualization(containerSelector, selectedTask="min", cType="rainbow", wPx=500, hPx=500){
+export function create_visualization(containerSelector, rng, onAnswer, selectedTask, cType, wPx = 500, hPx = 500) {
+    // Visual types validation
+    if (!CTYPES.includes(cType) || !TASKS.includes(selectedTask)) {
+        throw new Error("Invalid visualiztion format")
+    }
     // --------------------
     // SVG/visual set up
     // --------------------
@@ -79,26 +73,26 @@ function create_visualization(containerSelector, selectedTask="min", cType="rain
     var margin = {top: 10, right: 30, bottom: 30+colorbarH, left: 60},
         width = wPx - margin.left - margin.right,
         height = hPx - margin.top - margin.bottom;
-    
+
     // Add an SVG container
     const svg = d3.select(containerSelector).append("svg")
         .attr("width", width + margin.left + margin.right)
         .attr("height", height + margin.top + margin.bottom)
         .append("g").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
-    
+
     // --------------------
     // Data creation & more
     // --------------------
-    const data = generate_data_points(100, 400, 400, 100);
+    const data = generate_data_points(rng, 100, 400, 400, 100);
     // const minVal = Math.min(...data.map(d => (d.z)));
     // const d3.max(values) = Math.max(...data.map(d => (d.z)));
     // const meanVal = Math.mean(...data.map(d => (d.z)));
     // const medianVal = Math.median(...data.map(d => (d.z)));
-    
+
     // create a color scale
     const color = d3.scaleSequential()
             .domain(d3.extent(data, d => d.z))
-            .interpolator(randomColorscale(cType));
+            .interpolator(randomColorscale(rng, cType));
 
     // --------------------
     // Data plotting/visualization
@@ -106,7 +100,7 @@ function create_visualization(containerSelector, selectedTask="min", cType="rain
     // handle mouse click call
     var mouseclick = function(event, d) {
         if (selectedTask === "min" || selectedTask === "max") {
-            saveAnswer(d.z, cType, selectedTask, correctAnswers, controls);
+            saveAnswer(d.z, onAnswer, cType, selectedTask, correctAnswers, controls);
         }
     }
     const circles = svg.selectAll("circle")
@@ -145,50 +139,40 @@ function create_visualization(containerSelector, selectedTask="min", cType="rain
     // --------------------
     // Prompts/questions for the user
     // --------------------
-    // Add a text area for controls & instructions
-    const controls = d3.select(containerSelector).insert("div", "svg");
-    controls.html(`
-        <label>Task: <select id="task">
-            <option value="max">Maximum</option>
-            <option value="min">Minimum</option>
-            <option value="mean">Mean</option>
-            <option value="median">Median</option>
-        </select></label>
-        <p id="prompt"></p>
-        <form>
-            <label>Estimate (0–99): <input type="number" min="0" max="99" step="1" required></label>
-            <button type="submit">Submit</button>
-        </form>
-        <p id="status" role="status"></p>
-    `);
     const questions = {
         "max": "Click the point with the largest value.",
         "min": "Click the point with the smallest value.",
         "mean": "Estimate the average value (0–99). Enter a whole number.",
         "median": "Estimate the median value (0–99). Enter a whole number.",
     };
+    if (!Object.hasOwn(questions, selectedTask)) {
+        throw new Error(`Unknown task: ${selectedTask}`);
+    }
+    const needsEstimate = selectedTask === "mean" || selectedTask === "median";
     const correctAnswers = {
         "max": d3.max(values),
         "min": d3.min(values),
         "mean": d3.mean(values),
         "median": d3.median(values),
     };
-    updateTask(controls, questions, selectedTask);
-    controls.select("form").on("submit", function(event) {
-        event.preventDefault();
-        if (this.reportValidity()) {
-            saveAnswer(Number(controls.select("input").property("value")), cType, selectedTask, correctAnswers, controls);
-        }
-    });
-    controls.select("select").on("change", () => updateTask(controls, questions));
-    // updateTask();
+    // Instructions, plus the estimate form only for tasks that need typed input
+    const controls = d3.select(containerSelector).insert("div", "svg");
+    controls.html(`
+        <p id="prompt"></p>
+        ${needsEstimate ? `
+        <form>
+            <label>Estimate (0–99): <input type="number" min="0" max="99" step="1" required></label>
+            <button type="submit">Submit</button>
+        </form>` : ""}
+        <p id="status" role="status"></p>
+    `);
+    controls.select("#prompt").text(questions[selectedTask]);
+    if (needsEstimate) {
+        controls.select("form").on("submit", function (event) {
+            event.preventDefault();
+            if (this.reportValidity()) {
+                saveAnswer(Number(controls.select("input").property("value")), onAnswer, cType, selectedTask, correctAnswers, controls);
+            }
+        });
+    }
 }
-
-// // ------------------------------
-// // Handle a value clicked
-// // ------------------------------
-// function handleValueClicked(valueClicked){
-//     console.log(valueClicked);
-// }
-
-create_visualization("#container");
