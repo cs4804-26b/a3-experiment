@@ -159,7 +159,7 @@ export async function start(name) {
 
 export function trialRng(n) {
   if (!state) throw new Error("Survey not started");
-  if (!Number.isInteger(n) || n < 0 || n >= NUM_TRIALS) {
+  if (!Number.isInteger(n) || n < 0 || n > NUM_TRIALS) {
     throw new RangeError(`Invalid trial index: ${n}`);
   }
   return makeTrialRng(state.seed, n);

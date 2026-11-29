@@ -1,4 +1,4 @@
-export const CTYPES = ["none", "rainow", "gradient"]
+export const CTYPES = ["none", "rainbow", "gradient"]
 export const TASKS = ["min", "max", "median", "mean"]
 
 // ------------------------------
@@ -38,28 +38,9 @@ function randomColorscale(rng, color){
 }
 
 // ------------------------------
-// Save the user's answer
-// ------------------------------
-// Keep one answer until the task changes
-function saveAnswer(answer, onAnswer, cType, selectedTask, correctAnswers, controls) {
-    if (window.lastAnswer) return;
-    console.log("answered!");
-    console.log(answer);
-    const real = correctAnswers[selectedTask];
-    onAnswer({
-        viz: cType,
-        task: selectedTask,
-        answer,
-        real,
-        error: Math.abs(answer - real),
-    });
-    controls.selectAll("input, button").property("disabled", true);
-    controls.select("#status").text("Answer recorded.");
-}
-
-// ------------------------------
 // Visualization creation
 // ------------------------------
+// onAnswer({ viz, task, answer, real, error }) is called once, with the first answer.
 export function create_visualization(containerSelector, rng, onAnswer, selectedTask, cType, wPx = 500, hPx = 500) {
     // Visual types validation
     if (!CTYPES.includes(cType) || !TASKS.includes(selectedTask)) {
@@ -84,10 +65,6 @@ export function create_visualization(containerSelector, rng, onAnswer, selectedT
     // Data creation & more
     // --------------------
     const data = generate_data_points(rng, 100, 400, 400, 100);
-    // const minVal = Math.min(...data.map(d => (d.z)));
-    // const d3.max(values) = Math.max(...data.map(d => (d.z)));
-    // const meanVal = Math.mean(...data.map(d => (d.z)));
-    // const medianVal = Math.median(...data.map(d => (d.z)));
 
     // create a color scale
     const color = d3.scaleSequential()
@@ -95,12 +72,32 @@ export function create_visualization(containerSelector, rng, onAnswer, selectedT
             .interpolator(randomColorscale(rng, cType));
 
     // --------------------
+    // Answer handling
+    // only the first answer is saved
+    // --------------------
+    let answered = false;
+    const record = (answer) => {
+        if (answered) return;
+        answered = true;
+        const real = correctAnswers[selectedTask];
+        controls.selectAll("input, button").property("disabled", true);
+        controls.select("#status").text("Answer recorded.");
+        onAnswer?.({
+            viz: cType,
+            task: selectedTask,
+            answer,
+            real,
+            error: Math.abs(answer - real),
+        });
+    };
+
+    // --------------------
     // Data plotting/visualization
     // --------------------
     // handle mouse click call
     var mouseclick = function(event, d) {
         if (selectedTask === "min" || selectedTask === "max") {
-            saveAnswer(d.z, onAnswer, cType, selectedTask, correctAnswers, controls);
+            record(d.z);
         }
     }
     const circles = svg.selectAll("circle")
@@ -145,9 +142,6 @@ export function create_visualization(containerSelector, rng, onAnswer, selectedT
         "mean": "Estimate the average value (0–99). Enter a whole number.",
         "median": "Estimate the median value (0–99). Enter a whole number.",
     };
-    if (!Object.hasOwn(questions, selectedTask)) {
-        throw new Error(`Unknown task: ${selectedTask}`);
-    }
     const needsEstimate = selectedTask === "mean" || selectedTask === "median";
     const correctAnswers = {
         "max": d3.max(values),
@@ -155,7 +149,6 @@ export function create_visualization(containerSelector, rng, onAnswer, selectedT
         "mean": d3.mean(values),
         "median": d3.median(values),
     };
-    // Instructions, plus the estimate form only for tasks that need typed input
     const controls = d3.select(containerSelector).insert("div", "svg");
     controls.html(`
         <p id="prompt"></p>
@@ -171,7 +164,7 @@ export function create_visualization(containerSelector, rng, onAnswer, selectedT
         controls.select("form").on("submit", function (event) {
             event.preventDefault();
             if (this.reportValidity()) {
-                saveAnswer(Number(controls.select("input").property("value")), onAnswer, cType, selectedTask, correctAnswers, controls);
+                record(Number(controls.select("input").property("value")));
             }
         });
     }

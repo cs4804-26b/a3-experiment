@@ -17,7 +17,7 @@ service_id = "ceWuWwjsMYsNeCphq8C7IA"
       data = "4zxXEORXSkM3NtfJhVkc4+5f4/7Iu2o6raeaDxR6X8A="
 
   [local_server.kv_stores]
-    server_responses = []
+    survey_responses = []
 [scripts]
   build = "go build -o bin/main.wasm ."
   env_vars = ["GOARCH=wasm", "GOOS=wasip1"]
