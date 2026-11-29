@@ -83,6 +83,9 @@ Collect results from **10 participants**, with 20 trials per visualization per p
 - Automatically calculated true percentages, absolute errors, and Cleveland–McGill log2 errors.
 - Recorded anonymous IDs, chart types, trial numbers, raw data, indices, estimates, and errors.
 - Added client-side CSV downloads and a separate Python analysis script for average errors and bootstrap confidence intervals.
+- Integrated Canvas Confetti to trigger a completion animation after the server confirms a successful submission.
+- Implemented dynamic completion screen styling based on the upload status.
+- Added reduced-motion support to respect participants' accessibility preferences.
 
 ## Design achievements
 
@@ -90,4 +93,17 @@ Collect results from **10 participants**, with 20 trials per visualization per p
 - Used one question and one input field across all trials, changing only the visualization type.
 - Included instructions, a progress bar, numeric input validation, and a completion/download screen.
 - Avoided showing correctness feedback during the experiment, reducing the chance of learning across trials.
+- Redesigned the welcome screen with a clearer information hierarchy and more organized instructions to reduce cognitive load.
+- Added a simple text-based example to clarify the estimation task without favoring any of the three visualization types.
+- Improved visual feedback by distinguishing normal participant status messages from error messages.
+- Redesigned the completion screen with a completed progress bar, a success indicator, and clear instructions on when participants can safely close the page.
+- Added a celebratory confetti animation to provide positive feedback upon successful submission.
+- Redesigned the CSV download button to communicate that downloading results is now an optional backup.
 
+
+## References
+
+- [Cleveland and McGill (1984) - Graphical Perception](https://doi.org/10.1080/01621459.1984.10478080)
+- [Heer and Bostock (2010) - Crowdsourcing Graphical Perception](https://doi.org/10.1145/1753326.1753357)
+- [D3.js](https://d3js.org/)
+- [Canvas Confetti](https://github.com/catdad/canvas-confetti) - Used for the successful submission animation.
