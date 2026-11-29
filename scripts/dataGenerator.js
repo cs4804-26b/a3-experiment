@@ -2,9 +2,9 @@
 
 // ratios found in G&M paper, and with the posted requirements
 export const RATIOS = [17.8, 26.1, 38.3, 56.2, 82.5];
-const MIN_VALUE = 3
-const MAX_VALUE = 100
-const MIN_GAP = 0.5 // gap between the selected numbers, changed form .1 in the paper
+const MIN_VALUE = 3;
+const MAX_VALUE = 100;
+const MIN_GAP = 0.5; // gap between the selected numbers, changed form .1 in the paper
 
 // generate random number between the values
 const rand = (low, high) => low + Math.random() * (high - low);
@@ -13,7 +13,7 @@ const rand = (low, high) => low + Math.random() * (high - low);
 function shuffle(array) {
     
     for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1))
+        const j = Math.floor(Math.random() * (i + 1));
         [array[i], array[j]] = [array[j], array[i]];
     }
     
@@ -49,11 +49,16 @@ export function generateTrial(n, ratioPct) {
     truePct: (Math.min(...markedVal) / Math.max(...markedVal)) * 100 };
 }
 
+function randomDataCount(min = 5, max = 10) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 // Creates all sets of numbers with differing ratiosfor all trials at once.
 export function generateTrialSet(count = 20) {
-  const t = [];
+  const trials = [];
   for (let i = 0; i < count; i++) {
-    t.push(generateTrial(i % 2 ? 10 : 5, RATIOS[i % RATIOS.length]));
+    const randPointsCount = randomDataCount(5, 10);
+    t.push(generateTrial(randPointsCount, RATIOS[i % RATIOS.length]));
   }
-  return shuffle(t);
+  return shuffle(trials);
 }
