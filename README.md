@@ -1,6 +1,23 @@
 # CS 4804 A3: How Does Visual Encoding Affect Value Comparison?
 
-**Experiment link:** [ADD GITHUB PAGES LINK]
+**Experiment link:** [Add Render Web Service URL]
+
+## Deployment
+
+1. In Supabase SQL Editor, run [supabase.sql](supabase.sql) after creating the
+   `participants` and `responses` tables. It works whether or not the earlier
+   sequence setup was applied. Participants are created on first visit.
+2. In Render, create a Node **Web Service** linked to this repository.
+   Use `npm install` as the build command and `npm start` as the start command.
+3. Set `SUPABASE_URL` to your Supabase project URL and `SUPABASE_SECRET_KEY`
+   to its server-side `sb_secret_…` key in the Render service's Environment settings.
+4. Open the deployed URL in a test browser profile. Answer one question and
+   reload to check that the next question appears. Finish the run and check
+   that Supabase shows 60 responses and a completion timestamp for that ID.
+   Use a separate browser profile to verify that a new visitor gets a new ID.
+
+For a local run, set the same environment variables and run `npm start`
+with Node 22 or newer. Open `http://localhost:3000`.
 
 ## Research question
 
@@ -23,7 +40,8 @@ This experiment compares three conditions: a vertical bar chart, a single stacke
 - Target ratios cover 5%, 10%, ..., 95% with one additional randomly chosen target per chart condition. Rounding may make the actual ratio differ slightly from the target; scoring always uses the actual ratio.
 - Conditions and trial order are shuffled for each participant.
 - No correctness feedback is shown between trials.
-- Each participant downloads one CSV at the end.
+- Each answer is saved in the participant's browser. After question 60,
+  the app uploads the answers to Supabase and offers a backup CSV.
 
 ### Scoring
 
@@ -45,8 +63,9 @@ Percentages are represented on the 0–100 scale, not the 0–1 scale.
 
 Collect results from **10 participants**, with 20 trials per visualization per participant. This gives **200 trials per condition** (600 total). 
 
-1. Have each participant download their CSV.
-2. Put each file into the `results/` directory. Use unique IDs.
+1. Export the `responses` table from Supabase as a CSV.
+2. Put the export in the `results/` directory. Use a participant's backup CSV
+   only if their data is missing from the export.
 3. Run `python analyze_results.py` from this project's folder.
 4. Insert `analysis/error_comparison.png` below.
 

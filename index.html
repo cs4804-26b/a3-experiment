@@ -82,10 +82,9 @@
         <li>Enter a number between 0 and 100 and click Submit.</li>
       </ol>
       <p class="muted">There are 60 questions. Please answer based on the chart, without using a calculator. You will not see the correct answers between trials.</p>
-      <label class="field-label" for="participant-id">Participant ID (for example, P01)</label>
-      <input id="participant-id" type="text" maxlength="30" autocomplete="off" placeholder="P01">
-      <p class="note">Use an anonymous ID instead of your name.</p>
-      <button id="start-button" type="button">Start experiment</button>
+      <p class="note">Your progress is saved in this browser. Use the same browser to resume.</p>
+      <button id="start-button" type="button" disabled>Start experiment</button>
+      <button id="retry-start" type="button" class="hidden">Retry connection</button>
       <p id="start-message" class="message" aria-live="polite"></p>
     </section>
 
@@ -108,7 +107,8 @@
     <section id="finished" class="hidden">
       <h1>Experiment complete</h1>
       <p>Thank you! You have finished all 60 trials.</p>
-      <p><strong>Important:</strong> Click below to download your results CSV, then send that file to the researcher.</p>
+      <p id="upload-message" aria-live="polite"></p>
+      <button id="retry-upload" type="button" class="hidden">Retry upload</button>
       <button id="download-button" type="button">Download my results (CSV)</button>
       <p id="download-message" class="muted" aria-live="polite"></p>
     </section>
@@ -125,6 +125,123 @@
     let trials = [];
     let responses = [];
     let currentTrial = 0;
+    let session;
+    const storageKey = "chart-comparison-session-v1";
+    const startButton = document.getElementById("start-button");
+    const retryStart = document.getElementById("retry-start");
+    const startMessage = document.getElementById("start-message");
+    const retryUpload = document.getElementById("retry-upload");
+    const uploadMessage = document.getElementById("upload-message");
+
+    function withSessionLock(callback) {
+      return navigator.locks ? navigator.locks.request(storageKey, callback) : callback();
+    }
+
+    function readSession() {
+      return JSON.parse(localStorage.getItem(storageKey));
+    }
+
+    function saveSession(next) {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      session = next;
+    }
+
+    async function post(action, data) {
+      const response = await fetch("/api/" + action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(20000)
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        const error = new Error(result.error || "Request failed");
+        error.code = result.code;
+        throw error;
+      }
+      return result;
+    }
+
+    async function registerSession() {
+      const { participantId: id } = await post("start", { token: session.token });
+      if (typeof id !== "string" || !id) throw new Error("Missing participant ID");
+      saveSession({
+        ...session,
+        participantId: id,
+        responses: session.responses.map(row => ({ ...row, participant_id: id }))
+      });
+    }
+
+    async function initialize() {
+      retryStart.classList.add("hidden");
+      startMessage.textContent = "Preparing your experiment…";
+      try {
+        await withSessionLock(async () => {
+          session = readSession();
+          if (!session) saveSession({ token: crypto.randomUUID(), trials: makeExperiment(), responses: [] });
+          if (!session.participantId) await registerSession();
+        });
+        startMessage.textContent = "Participant " + session.participantId;
+        startButton.disabled = false;
+        if (session.started) openSession();
+      } catch {
+        startMessage.textContent = "Could not prepare the experiment. Check your connection and make sure this browser allows site storage.";
+        retryStart.classList.remove("hidden");
+      }
+    }
+
+    function openSession() {
+      participantId = session.participantId;
+      trials = session.trials;
+      responses = session.responses;
+      currentTrial = responses.length;
+      document.getElementById("welcome").classList.add("hidden");
+      if (currentTrial === trials.length) {
+        document.getElementById("experiment").classList.add("hidden");
+        document.getElementById("finished").classList.remove("hidden");
+        uploadResults();
+      } else {
+        document.getElementById("experiment").classList.remove("hidden");
+        showTrial();
+      }
+    }
+
+    async function uploadResults() {
+      retryUpload.classList.add("hidden");
+      if (session.uploaded) {
+        uploadMessage.textContent = "Results saved.";
+        return;
+      }
+      uploadMessage.textContent = "Uploading your results…";
+      try {
+        const submit = () => post("submit", { token: session.token, responses });
+        const result = await submit().catch(async error => {
+          if (error.code !== "participant_not_found") throw error;
+          await withSessionLock(async () => {
+            const latest = readSession();
+            if (latest?.token !== session.token) throw new Error("Missing session");
+            session = latest;
+            await registerSession();
+            participantId = session.participantId;
+            responses = session.responses;
+          });
+          return submit();
+        });
+        if (!result.saved) throw new Error("Upload was not confirmed");
+      } catch {
+        uploadMessage.textContent = "Upload failed. Your answers are saved in this browser. Retry the upload or download a CSV backup.";
+        retryUpload.classList.remove("hidden");
+        return;
+      }
+      uploadMessage.textContent = "Results saved.";
+      try {
+        await withSessionLock(() => {
+          const latest = readSession();
+          if (latest?.token === session.token) saveSession({ ...latest, uploaded: true });
+        });
+      } catch {
+      }
+    }
 
     function randomNumber(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -269,22 +386,16 @@
       document.getElementById("answer").focus();
     }
 
-    document.getElementById("start-button").addEventListener("click", () => {
-      const id = document.getElementById("participant-id").value.trim();
-      if (!id) {
-        document.getElementById("start-message").textContent = "Please enter a participant ID.";
-        return;
+    startButton.addEventListener("click", async () => {
+      try {
+        await withSessionLock(() => saveSession({ ...readSession(), started: true }));
+        openSession();
+      } catch {
+        startMessage.textContent = "Could not save progress. Check this browser's site storage settings.";
       }
-      participantId = id;
-      trials = makeExperiment();
-      responses = [];
-      currentTrial = 0;
-      document.getElementById("welcome").classList.add("hidden");
-      document.getElementById("experiment").classList.remove("hidden");
-      showTrial();
     });
 
-    document.getElementById("answer-form").addEventListener("submit", event => {
+    document.getElementById("answer-form").addEventListener("submit", async event => {
       event.preventDefault();
       const reported = Number(document.getElementById("answer").value);
       if (!Number.isFinite(reported) || reported < 0 || reported > 100) {
@@ -298,7 +409,7 @@
       const absoluteError = Math.abs(reported - truePercent);
       const log2Error = absoluteError === 0 ? 0 : Math.log2(absoluteError + 1 / 8);
 
-      responses.push({
+      const response = {
         participant_id: participantId,
         trial: currentTrial + 1,
         chart_type: trial.type,
@@ -309,14 +420,25 @@
         reported_percent: reported,
         absolute_error: absoluteError.toFixed(4),
         log2_error: log2Error.toFixed(4)
-      });
+      };
 
-      currentTrial += 1;
-      if (currentTrial < trials.length) {
-        showTrial();
-      } else {
-        document.getElementById("experiment").classList.add("hidden");
-        document.getElementById("finished").classList.remove("hidden");
+      const submitButton = event.currentTarget.querySelector("button");
+      submitButton.disabled = true;
+      try {
+        await withSessionLock(() => {
+          const latest = readSession();
+          if (latest?.token !== session.token) throw new Error("Missing session");
+          if (latest.responses.length === response.trial - 1) {
+            saveSession({ ...latest, responses: [...latest.responses, response] });
+          } else {
+            session = latest;
+          }
+        });
+        openSession();
+      } catch {
+        document.getElementById("answer-message").textContent = "Could not save this answer. Check this browser's site storage settings, then retry.";
+      } finally {
+        submitButton.disabled = false;
       }
     });
 
@@ -341,10 +463,13 @@
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       document.getElementById("download-message").textContent =
-        `Saved ${responses.length} responses. Please provide this file to the researcher.`;
+        `Downloaded a backup of ${responses.length} responses.`;
     }
 
     document.getElementById("download-button").addEventListener("click", downloadResults);
+    retryStart.addEventListener("click", initialize);
+    retryUpload.addEventListener("click", uploadResults);
+    initialize();
   </script>
 </body>
 </html>
