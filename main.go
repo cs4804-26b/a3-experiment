@@ -28,7 +28,7 @@ type session struct {
 }
 
 type trial struct {
-	VizNum   uint    `json:"vizNum"`
+	VizNum   uint8   `json:"vizNum"`
 	Response float64 `json:"response"`
 	Actual   float64 `json:"actual"`
 }
@@ -97,6 +97,7 @@ func staticHandler(site fs.FS) http.HandlerFunc {
 		readSeekF, ok := f.(io.ReadSeeker)
 		if !ok {
 			http.Error(w, "Internal server error", http.StatusInternalServerError)
+			return
 		}
 		http.ServeContent(w, r, info.Name(), info.ModTime(), readSeekF)
 	}
@@ -104,6 +105,7 @@ func staticHandler(site fs.FS) http.HandlerFunc {
 
 func startHandler(w http.ResponseWriter, r *http.Request) {
 	name, ok := cleanName(r.URL.Query().Get("name"))
+	w.Header().Set("Cache-Control", "no-store")
 	if !ok {
 		writeErrJson(w, http.StatusUnprocessableEntity, "Invalid or missing name")
 		return
@@ -124,18 +126,18 @@ func startHandler(w http.ResponseWriter, r *http.Request) {
 
 	writeJson(w, http.StatusOK, map[string]any{
 		"token":     token,
+		"name":      name,
 		"seed":      s.seed,
-		"start":     s.start,
 		"expiresAt": s.start + int64(tokenTTL.Seconds()), // lets the client show a countdown
 	})
 }
 
-func saveResponse(key string, csv, meta []byte) error {
+func saveResponse(key string, csvBytes, meta []byte) error {
 	store, err := kvstore.Open(kvName)
 	if err != nil {
 		return err
 	}
-	err = store.InsertWithConfig(key, bytes.NewReader(csv), &kvstore.InsertConfig{
+	err = store.InsertWithConfig(key, bytes.NewReader(csvBytes), &kvstore.InsertConfig{
 		Mode: kvstore.InsertModeAdd, Metadata: meta,
 	})
 	if err != nil {
@@ -144,7 +146,6 @@ func saveResponse(key string, csv, meta []byte) error {
 		}
 		return err
 	}
-	fmt.Fprintf(os.Stderr, "KEY=%s\nMETA=%s\n%s\n", key, meta, csv) // for dev only
 	return nil
 }
 
@@ -198,8 +199,8 @@ func submitHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	now := time.Now().Unix()
-	respId := "resp-" + s.seed[:8]
-	csv, err := buildCSV(respId, req.Trials)
+	respId := "resp-" + s.seed[:16]
+	csvBytes, err := buildCSV(respId, req.Trials)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "buildCSV: %v", err)
 		writeErrJson(w, http.StatusInternalServerError, "Error generating CSV file")
@@ -216,7 +217,7 @@ func submitHandler(w http.ResponseWriter, r *http.Request) {
 		writeErrJson(w, http.StatusInternalServerError, "Could not encode metadata")
 		return
 	}
-	switch err := saveResponse(respId, csv, meta); {
+	switch err := saveResponse(respId, csvBytes, meta); {
 	case errors.Is(err, errAlreadyExists):
 		writeErrJson(w, http.StatusConflict, "Already submitted")
 	case err != nil:

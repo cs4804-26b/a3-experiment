@@ -52,7 +52,7 @@ func getKey() ([]byte, error) {
 	return k, nil
 }
 
-// mac returns hex(SHA3-256(key || label | prefix | name))
+// mac returns (standard) base64(SHA3-256(key || label | prefix | name))
 func mac(key []byte, prefix, name string) string {
 	h := sha3.New256()
 	h.Write(key)

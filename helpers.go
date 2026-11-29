@@ -9,27 +9,26 @@ import (
 	"unicode/utf8"
 )
 
-// vlaidate and standardize user input
+// validate and standardize user input
 func cleanName(s string) (string, bool) {
-	if !utf8.ValidString(s) || len(s) == 0 {
+	if !utf8.ValidString(s) || len(s) > 80 {
 		return "", false
 	}
-
 	var b strings.Builder
-	for i, r := range s {
-		if i >= 80 {
-			return "", false
-		}
+	for _, r := range strings.TrimSpace(s) {
 		switch {
 		case unicode.IsLetter(r), unicode.IsDigit(r):
 			b.WriteRune(unicode.ToLower(r))
-		case unicode.IsSpace(r):
-			b.WriteByte('-')
+		case unicode.IsSpace(r), r == '-', r == '\'':
+			if n := b.Len(); n > 0 && b.String()[n-1] != '-' {
+				b.WriteByte('-')
+			}
 		default:
 			return "", false
 		}
 	}
-	return b.String(), true
+	out := strings.TrimRight(b.String(), "-")
+	return out, out != ""
 }
 
 // readJSON reads at most max bytes of the body into out. On failure it writes an error and returns false
@@ -55,11 +54,11 @@ func readJSON(w http.ResponseWriter, r *http.Request, max int64, out any) bool {
 func writeErrJson(w http.ResponseWriter, code int, msg string) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(code)
-	json, err := json.Marshal(map[string]string{"error": msg})
+	msgJson, err := json.Marshal(map[string]string{"error": msg})
 	if err != nil {
-		json = []byte("\"Server error\"")
+		msgJson = []byte(`{"error":"Server error"}`)
 	}
-	_, err = w.Write(json)
+	_, err = w.Write(msgJson)
 	return err
 }
 
@@ -72,7 +71,6 @@ func writeJson(w http.ResponseWriter, code int, body map[string]any) error {
 		writeErrJson(w, http.StatusInternalServerError, "Internal server error")
 		return err
 	}
-	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(code)
 	_, err = w.Write(byteJson)
 	return err
