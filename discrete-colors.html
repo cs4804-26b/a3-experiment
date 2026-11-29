@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Subject colors</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="./discrete.js" type="module"></script>
+</head>
+<body>
+  <script type="module">
+    import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+    import { snap, labMean, cluster } from "./discrete.js";
+
+    (async _ => {
+      const text = await d3.text("survey-results.csv");
+      const data = d3.dsvFormat(text.includes("\t") ? "\t" : ",").parse(text.trim());
+      const subjects = data.columns.filter(c => data[0][c].trim().startsWith("#")); // columns holding hex codes
+
+      for (const subject of subjects) {
+        const hexes = data.map(r => r[subject].trim().toLowerCase());
+        // cluster raw answers (biggest cluster first). Keep top 3 clusters
+        const top = cluster(hexes).sort((a, b) => b.length - a.length).slice(0, 3);
+        const name = c => snap(labMean(c)); // palette name of a cluster's average color
+        const lines = [
+          subject,
+          `  average: ${labMean(top[0])} (${name(top[0])})`, // Lab mean of the biggest cluster's raw answers
+          // top 3: Lab mean of the cluster's raw answers, palette name, vote count
+          ...top.map((c, i) => `  ${i + 1}. ${labMean(c)}  ${name(c).padEnd(12)} x${c.length}`),
+          "",
+        ];
+
+        const out = lines.join("\n");
+        console.log(lines.join("\n"));
+        const p = document.createElement("p");
+        p.innerHTML = lines.join("<br>");
+        document.getElementById("out").appendChild(p);
+      }
+    })();
+  </script>
+  <section id="out"></section>
+</body>
+</html>
