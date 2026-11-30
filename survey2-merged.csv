@@ -143,6 +143,70 @@
 14,Wrong,single,ART,MUSIC,13,78,MUSIC,true,4016
 15,Black,grouped,ENG + MA,MUSIC + PE,74,130,MUSIC + PE,true,14813
 16,Correct,grouped,MUSIC + MA,HIS + SCI,94,113,HIS + SCI,true,11403
+1,Wrong,single,SCI,ART,64,81,ART,true,12444
+2,Grayscale,grouped,LANG + CS,SCI + MUSIC,100,135,SCI + MUSIC,true,25507
+3,Black,grouped,SCI + PE,HIS + CS,134,113,SCI + PE,true,53030
+4,Correct,single,MUSIC,LANG,76,52,MUSIC,true,42428
+5,Black,single,LANG,PE,54,20,LANG,true,24121
+6,Grayscale,single,MA,MUSIC,75,50,MA,true,10150
+7,Correct,grouped,HIS + CS,SOC + MUSIC,155,108,HIS + CS,true,26907
+8,Correct,single,MUSIC,CS,52,80,CS,true,53852
+9,Black,grouped,HIS + MA,LANG + SOC,72,99,LANG + SOC,true,50725
+10,Wrong,grouped,HIS + ART,MA + MUSIC,38,120,MA + MUSIC,true,32572
+11,Grayscale,grouped,SCI + ENG,LANG + PE,70,25,SCI + ENG,true,32012
+12,Wrong,single,HIS,SCI,43,37,HIS,true,14714
+13,Correct,grouped,MUSIC + HIS,PE + CS,64,133,PE + CS,true,11320
+14,Grayscale,single,MUSIC,ART,25,84,ART,true,8458
+15,Black,single,PE,SOC,87,76,PE,true,19568
+16,Wrong,grouped,ART + ENG,MUSIC + HIS,92,125,MUSIC + HIS,true,35559
+1,Black,single,HIS,SOC,28,58,SOC,true,27499
+2,Wrong,grouped,SOC + CS,PE + LANG,124,119,SOC + CS,true,359005
+3,Grayscale,single,SCI,HIS,50,34,SCI,true,31347
+4,Wrong,single,PE,MA,43,59,MA,true,32686
+5,Black,grouped,SCI + PE,ART + LANG,72,53,SCI + PE,true,87745
+6,Grayscale,single,ART,HIS,69,18,ART,true,24095
+7,Correct,single,LANG,SOC,71,40,LANG,true,6921
+8,Grayscale,grouped,ART + MUSIC,HIS + ENG,101,106,HIS + ENG,true,80079
+9,Correct,single,LANG,ENG,26,66,ENG,true,12859
+10,Black,single,LANG,MUSIC,32,42,MUSIC,true,33999
+11,Correct,grouped,MUSIC + PE,SCI + SOC,72,156,SCI + SOC,true,55140
+12,Correct,grouped,PE + SOC,HIS + SCI,73,156,HIS + SCI,true,75730
+13,Wrong,single,MUSIC,HIS,16,27,HIS,true,16582
+14,Grayscale,grouped,ART + MA,CS + PE,127,122,ART + MA,true,81992
+15,Black,grouped,SCI + CS,ENG + PE,54,79,ENG + PE,true,64447
+16,Wrong,grouped,SOC + PE,MUSIC + MA,117,80,SOC + PE,true,58243
+1,Grayscale,single,MA,LANG,44,64,LANG,true,9887
+2,Grayscale,grouped,SCI + PE,HIS + SOC,31,108,HIS + SOC,true,13128
+3,Wrong,grouped,CS + LANG,HIS + ENG,107,134,HIS + ENG,true,19211
+4,Wrong,single,CS,PE,34,57,PE,true,13516
+5,Correct,grouped,ENG + HIS,MA + CS,111,86,ENG + HIS,true,39948
+6,Correct,grouped,MUSIC + ENG,CS + LANG,56,96,CS + LANG,true,14183
+7,Wrong,grouped,HIS + PE,ENG + LANG,111,89,HIS + PE,true,20779
+8,Grayscale,grouped,LANG + HIS,MA + ENG,140,67,LANG + HIS,true,14137
+9,Black,single,PE,ART,24,63,ART,true,7116
+10,Wrong,single,PE,LANG,62,10,LANG,false,9963
+11,Correct,single,CS,LANG,19,63,LANG,true,5847
+12,Black,single,SCI,HIS,30,60,HIS,true,9137
+13,Grayscale,single,MA,MUSIC,89,84,MA,true,10992
+14,Correct,single,PE,ART,17,56,ART,true,6941
+15,Black,grouped,SCI + MA,ART + SOC,52,105,ART + SOC,true,12360
+16,Black,grouped,PE + CS,LANG + ENG,121,96,PE + CS,true,65438
+1,Black,single,ENG,MA,41,24,ENG,true,8359
+2,Wrong,grouped,ENG + MA,SOC + HIS,151,61,ENG + MA,true,11240
+3,Grayscale,grouped,ART + SCI,LANG + MUSIC,77,56,ART + SCI,true,9195
+4,Wrong,single,ART,SCI,89,71,ART,true,9159
+5,Correct,grouped,LANG + SOC,PE + SCI,40,151,PE + SCI,true,8427
+6,Grayscale,grouped,CS + SOC,ENG + SCI,118,49,CS + SOC,true,15488
+7,Wrong,single,MUSIC,HIS,36,62,HIS,true,12166
+8,Grayscale,single,MA,MUSIC,81,26,MA,true,7997
+9,Wrong,grouped,CS + HIS,LANG + MA,92,101,LANG + MA,true,7558
+10,Correct,grouped,ART + HIS,CS + MUSIC,73,42,ART + HIS,true,15641
+11,Black,grouped,CS + SOC,MA + ART,91,108,MA + ART,true,9786
+12,Black,single,ART,SCI,87,13,ART,true,5291
+13,Correct,single,MUSIC,MA,39,25,MUSIC,true,6182
+14,Correct,single,MUSIC,SCI,16,48,SCI,true,4217
+15,Black,grouped,PE + MUSIC,SOC + MA,92,22,PE + MUSIC,true,8271
+16,Grayscale,single,ART,SCI,73,48,ART,true,4714
 1,Grayscale,grouped,SCI + CS,HIS + ART,79,95,HIS + ART,true,21258
 2,Wrong,grouped,ART + ENG,MA + SCI,91,110,MA + SCI,true,16529
 3,Grayscale,single,HIS,SCI,21,82,SCI,true,7825
