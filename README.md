@@ -61,7 +61,7 @@ Percentages are represented on the 0–100 scale, not the 0–1 scale.
 
 ## Participant data and analysis
 
-Collect results from **10 participants**, with 20 trials per visualization per participant. This gives **200 trials per condition** (600 total). 
+Collect results from **11 participants**, with 20 trials per visualization per participant. This gives **220 trials per condition** (660 total). 
 
 1. Export the `responses` table from Supabase as a CSV.
 2. Put the export in the `results/` directory. Use a participant's backup CSV
@@ -71,10 +71,9 @@ Collect results from **10 participants**, with 20 trials per visualization per p
 
 ### Results
 
-**[Complete this section after real data have been collected.]**
-
 ![analysis error comparison chart](analysis/error_comparison.png)
 
+- Our Hypothesis is correct, The bar chart had a mean_log2_error of 1.6207195454545456, the stacked bar had 2.412196818181818, and pie chart had 2.5861522727272725, making the Bar chart the best for data comparison when isolated. 
 
 ## Technical achievements
 
@@ -105,6 +104,5 @@ Collect results from **10 participants**, with 20 trials per visualization per p
 ## References
 
 - [Cleveland and McGill (1984) - Graphical Perception](https://doi.org/10.1080/01621459.1984.10478080)
-- [Heer and Bostock (2010) - Crowdsourcing Graphical Perception](https://doi.org/10.1145/1753326.1753357)
 - [D3.js](https://d3js.org/)
 - [Canvas Confetti](https://github.com/catdad/canvas-confetti) - Used for the successful submission animation.
