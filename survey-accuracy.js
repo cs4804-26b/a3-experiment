@@ -1,14 +1,12 @@
 // survey-accuracy.js
-// Merges the color-alignment survey CSVs and plots response accuracy per
-// color set (gray / correct colors / incorrect colors) as a bar chart with
-// bootstrapped 95% confidence-interval error bars.
+// Merges the color-alignment survey CSVs and plots response accuracy per color set (gray / correct colors / incorrect colors) as a bar chart with bootstrapped 95% confidence-interval error bars.
 
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 
 
 
 // placeholder for the merged file the team will produce from each participant's CSV.
-const CSV_FILES = ["survey-merged.csv"]; 
+const CSV_FILES = ["survey2-merged.csv"]; 
 
 // Column headers in the merged file (trial, condition, question_type, subjects_left, subjects_right, value_left, value_right, answer, correct, response_time_ms)
 const COL = {
