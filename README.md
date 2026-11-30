@@ -40,17 +40,17 @@ different color schemes for the bar charts: all black, grayscale,
 correctly-associated colors, and random non-associated colors. We tracked the
 participant's response time and if their answer was correct or not.
 
-![Example of the black-colored chart.](black-chart.png)
-![Example of the gray-colored chart.](gray-chart.png)
-![Example of the correctly-colored chart.](correct-chart.png)
-![Example of the wrongly-colored chart.](wrong-chart.png)
+![Example of the black-colored chart.](img/black-chart.png)
+![Example of the gray-colored chart.](img/gray-chart.png)
+![Example of the correctly-colored chart.](img/correct-chart.png)
+![Example of the wrongly-colored chart.](img/wrong-chart.png)
 
 We visualized this data with bar charts that show average response time,
 including showing minimum and maximum response time with error bars. The results
 shown are the log response times calculated the same as Lin et. al., which is
 analagous to Cleveland and McGill's error.
 
-![Results from the readability experiment.](readability-results.png)
+![Results from the readability experiment.](img/readability-results.png)
 
 # Technical Achievements
 
