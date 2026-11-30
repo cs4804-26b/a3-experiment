@@ -1,0 +1,40 @@
+h1, p, label {
+    text-align: center;
+    font-family: Arial;
+    max-width: 75ch;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#script-container, .visibleSlider {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.chart {
+    padding: 3px;
+}
+
+#button {
+    font-size: 20px;
+    width: 110px;
+    margin: 5px;
+}
+
+#percentText {
+    width: 40px;
+    margin: 1px;
+}
+
+#description {
+    height: 50px;
+}
+
+#question {
+    height: 30px;
+}
