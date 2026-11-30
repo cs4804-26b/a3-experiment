@@ -17,7 +17,7 @@ body {
     width: 90%;
     max-width: 1600px;
     margin: 0 auto;
-    padding: 25px 20px;
+    padding: 25px 30px;
 }
 
 h1,h2,h3 {
@@ -31,11 +31,28 @@ h1 {
 }
 
 p {
-    color: #a1a7aa;
-    font-size: 20px;
+    color: #b5bbbe;
+    font-size: 18px;
+    margin: 0 0 8px;
 }
 
 /* buttons and links */
+
+#start-link {
+    display: block;
+    width: fit-content;
+    margin: 30px auto;
+    padding: 14px 32px;
+    background-color: #ff8a1f;
+    font-size: 1.15rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#start-link:hover {
+    background-color: #ffa04d;
+}
 
 .button {
     display: inline-block;
@@ -47,11 +64,19 @@ p {
     font-size: 1rem;
     text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.2s ease;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .button:hover {
     background-color: #465663;
+    transform: scale(1.03);
 }
+
+.button:active {
+    transform: scale(0.97);
+}
+
 
 /* chart layout */
 
@@ -104,9 +129,13 @@ p {
     margin: 0 auto;
 }
 
+.survey-accuracy-button-container{
+    text-align: center;
+}
+
 /* survey page */
 
-.survey-container {
+.survey-container, .survey-accuracy-container {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -118,11 +147,10 @@ p {
 
 #survey-start,
 #survey-question,
-#survey-complete {
-
+#survey-complete, #survey-accuracy-content {
     width: 90%;
     max-width: 800px;
-    margin: 40px auto;
+    margin: 0 auto;
     text-align: center;
 }
 
@@ -132,18 +160,40 @@ p {
 
 }
 
-#chart {
+/* Survey question chart */
+#survey-question #chart {
     display: flex;
     justify-content: center;
     width: 100%;
     margin: 25px auto;
 }
 
-#chart svg {
+#survey-question #chart svg {
     max-width: 100%;
     height: auto;
     background-color: white;
     padding: 10px;
+    border-radius: 8px;
+}
+
+/* Survey accuracy chart */
+#survey-accuracy-content #chart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 25px auto;
+}
+
+#survey-accuracy-content #chart svg {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    overflow: visible;
+    background-color: white;
+    padding: 30px;
     border-radius: 8px;
 }
 
@@ -168,7 +218,28 @@ p {
     display: none;
 }
 
-/* MOBILE ADJUSTMENTS */
+/* survey results */
+#survey-accuracy-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.accuracy-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.accuracy-controls p {
+    margin: 0;
+}
+
+/* mobile adjustments */
 
 @media (max-width: 600px) {
     .container {
