@@ -269,10 +269,15 @@ const generateChart = question => {
       throw new Error("Unknown color condition.");
   }
 
+  const indices = new Array(colors.length);
+  for (let i = 0; i < colors.length; ++i)
+    indices[i] = i;
+  shuffle(indices);
+
   return surveyBarChart(
-    categories,
-    values,
-    colors,
+    indices.map(e => categories[e]),
+    indices.map(e => values[e]),
+    indices.map(e => colors[e]),
     100
   );
 };
