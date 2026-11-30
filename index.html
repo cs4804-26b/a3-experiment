@@ -18,22 +18,27 @@
             <h1>A3: Graph Perception Experiment</h1>
             <p>
                 Welcome to our experiment and thank you for participating.
-                
+
             </p>
 
             <h2>How it works</h2>
 
             <p>
-                You will see differnt types of graphs containing two marked values.
+                You will see different types of graphs containing two marked values.
             </p>
             <p>
-                Your task will be to estimate what percentage the smalled marked value is of the larger marked value.
+                Your task will be to estimate what percentage the smaller marked value is of the larger marked value.
             </p>
 
             <p>
                 The full experiment consists of 60 trials, with 20 trials per visualization type.
                 It should take around 10-15 minutes, your answers will be recorded at the end!
             </p>
+
+            <div class="participant-field">
+                <label for="participant-id">Participant ID (Your Name Initials):</label>
+                <input id="participant-id" type="text" maxlength="40" placeholder="e.g. 'JS'" autocomplete="off">
+            </div>
 
             <button id="start-button">Start Experiment</button>
         </div>
@@ -68,15 +73,7 @@
 
                 <form id="response-form">
                     <label for="answer-input">Answer:</label>
-                    <input
-                        id="answer-input"
-                        type="number"
-                        min="0"
-                        max="100"
-                        step="any"
-                        placeholder="0-100"
-                        required
-                    >
+                    <input id="answer-input" type="number" min="0" max="100" step="1" placeholder="0-100" required>
 
                     <button type="submit" id="submit-button">
                         Next
@@ -108,7 +105,11 @@
 
             <p>
                 Your Results have been collected/downloaded!
+                If the download did not automatically start, click the button below to download your results.
             </p>
+            
+            <button id="download-button">Download Results</button>
+
             <!-- ADD user results here later -->
 
             <button id="restart-button">Restart</button>
@@ -116,5 +117,5 @@
     </section>
 
 </body>
-</html>
 
+</html>
