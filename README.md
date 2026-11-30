@@ -40,10 +40,10 @@ different color schemes for the bar charts: all black, grayscale,
 correctly-associated colors, and random non-associated colors. We tracked the
 participant's response time and if their answer was correct or not.
 
-![Example of the black-colored chart.](black-chart.svg)
-![Example of the gray-colored chart.](gray-chart.svg)
-![Example of the correctly-colored chart.](correct-chart.svg)
-![Example of the wrongly-colored chart.](wrong-chart.svg)
+![Example of the black-colored chart.](black-chart.png)
+![Example of the gray-colored chart.](gray-chart.png)
+![Example of the correctly-colored chart.](correct-chart.png)
+![Example of the wrongly-colored chart.](wrong-chart.png)
 
 We visualized this data with bar charts that show average response time,
 including showing minimum and maximum response time with error bars. The results
