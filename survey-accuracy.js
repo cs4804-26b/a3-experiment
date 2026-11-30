@@ -5,20 +5,15 @@
 
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 
-// ---------------------------------------------------------------------------
-// CONFIG: edit these to match your files
-// ---------------------------------------------------------------------------
 
-// Placeholder for the merged file the team will produce from each
-// participant's CSV. Change this name once the real file exists.
-const CSV_FILES = ["survey-merged.csv"]; // e.g. ["survey-1.csv", "survey-2.csv"]
 
-// Column headers in the merged file (trial, condition, question_type,
-// subjects_left, subjects_right, value_left, value_right, answer,
-// correct, response_time_ms)
+// placeholder for the merged file the team will produce from each participant's CSV.
+const CSV_FILES = ["survey-merged.csv"]; 
+
+// Column headers in the merged file (trial, condition, question_type, subjects_left, subjects_right, value_left, value_right, answer, correct, response_time_ms)
 const COL = {
-  colorSet: "condition",       // Correct | Grayscale | Wrong | Black
-  correct: "correct",         // TRUE / FALSE
+  colorSet: "condition",// Correct | Grayscale | Wrong | Black
+  correct: "correct",// TRUE / FALSE
 };
 
 // Left-to-right order of the bars. Anything else found in the data is appended.
@@ -26,9 +21,7 @@ const SET_ORDER = ["grayscale", "black", "correct", "wrong"];
 
 const BOOTSTRAP_ITERATIONS = 2000;
 
-// ---------------------------------------------------------------------------
-// 1. Load + merge
-// ---------------------------------------------------------------------------
+// Load + merge
 
 async function loadMerged() {
   const tables = await Promise.all(
@@ -40,9 +33,7 @@ async function loadMerged() {
   return d3.merge(tables);
 }
 
-// ---------------------------------------------------------------------------
-// 2. Parse into { colorSet, isCorrect } records
-// ---------------------------------------------------------------------------
+// Parse into { colorSet, isCorrect } records
 
 const TRUTHY = new Set(["true", "1", "yes", "y", "correct"]);
 const norm = (s) => String(s ?? "").trim().toLowerCase();
@@ -57,9 +48,7 @@ function toRecords(rows) {
     }));
 }
 
-// ---------------------------------------------------------------------------
-// 3. Stats: accuracy + bootstrapped 95% CI per color set
-// ---------------------------------------------------------------------------
+// Stats: accuracy + bootstrapped 95% CI per color set
 
 function bootstrapCI(values, iterations = BOOTSTRAP_ITERATIONS) {
   const n = values.length;
@@ -86,15 +75,13 @@ function summarize(records) {
   });
 }
 
-// ---------------------------------------------------------------------------
 // 4. Bar chart with error bars
-// ---------------------------------------------------------------------------
 
 const FILL = { grayscale: "#9e9e9e", black: "#000000", correct: "#2e7d32", wrong: "#c62828" };
 
 function drawChart(summary, container) {
   const margin = { top: 30, right: 20, bottom: 50, left: 60 };
-  const width = 560, height = 380;
+  const width = 840, height = 570;
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -110,7 +97,12 @@ function drawChart(summary, container) {
   const x = d3.scaleBand().domain(summary.map((d) => d.colorSet)).range([0, innerW]).padding(0.35);
   const y = d3.scaleLinear().domain([0, 1]).range([innerH, 0]);
 
-  g.append("g").attr("transform", `translate(0,${innerH})`).call(d3.axisBottom(x));
+  g.append("g")
+    .attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x))
+    .selectAll("text")
+    .attr("font-size", "18px");
+
   g.append("g").call(d3.axisLeft(y).ticks(5).tickFormat(d3.format(".0%")));
 
   g.append("text")
@@ -160,15 +152,14 @@ function drawChart(summary, container) {
 
   svg.append("text")
     .attr("x", width / 2)
-    .attr("y", 18)
+    .attr("y", 0)
     .attr("text-anchor", "middle")
     .attr("font-weight", "bold")
-    .text("Color alignment survey: accuracy by color set (error bars = bootstrapped 95% CI)");
+    .attr("font-size", 20)
+    .text("Color alignment Survey: Accuracy by Color Set (Error bars = Bootstrapped 95% CI)");
 }
 
-// ---------------------------------------------------------------------------
-// 5. Go
-// ---------------------------------------------------------------------------
+// Go
 
 async function main() {
   const status = document.getElementById("status");
@@ -182,7 +173,7 @@ async function main() {
     
     status.textContent = `${records.length} trials loaded from ${CSV_FILES.join(", ")}`;
 
-    // Download the merged CSV (handy to commit as one file).
+    // Download the merged CSV
     document.getElementById("download-merged").addEventListener("click", () => {
       const blob = new Blob([d3.csvFormat(merged)], { type: "text/csv" });
       const a = document.createElement("a");
