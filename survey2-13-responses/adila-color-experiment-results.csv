@@ -1,0 +1,17 @@
+trial,condition,question_type,subjects_left,subjects_right,value_left,value_right,answer,correct,response_time_ms
+1,Correct,single,MA,PE,22,29,PE,TRUE,181831
+2,Correct,grouped,ART + MUSIC,HIS + SOC,151,75,ART + MUSIC,TRUE,46067
+3,Grayscale,grouped,CS + SCI,HIS + MUSIC,149,116,CS + SCI,TRUE,30960
+4,Black,grouped,SCI + MA,SOC + ENG,79,84,SOC + ENG,TRUE,46024
+5,Wrong,single,SCI,MUSIC,11,35,MUSIC,TRUE,32800
+6,Wrong,single,SOC,MA,19,69,MA,TRUE,23777
+7,Correct,single,PE,HIS,79,67,PE,TRUE,18569
+8,Wrong,grouped,ART + HIS,SOC + PE,147,93,ART + HIS,TRUE,37714
+9,Black,single,MUSIC,SCI,25,69,SCI,TRUE,18241
+10,Black,grouped,MUSIC + PE,MA + SOC,46,82,MA + SOC,TRUE,22331
+11,Grayscale,single,SOC,ENG,38,57,ENG,TRUE,11776
+12,Grayscale,single,SOC,HIS,33,48,HIS,TRUE,25088
+13,Wrong,grouped,ENG + SOC,SCI + ART,100,58,ENG + SOC,TRUE,38427
+14,Black,single,ART,MUSIC,18,75,MUSIC,TRUE,12526
+15,Correct,grouped,MA + ART,MUSIC + SOC,33,86,MUSIC + SOC,TRUE,15871
+16,Grayscale,grouped,ENG + PE,SOC + ART,100,86,ENG + PE,TRUE,30961
