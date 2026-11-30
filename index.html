@@ -1,9 +1,592 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script type="module">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+    <title>Perception Lab | Graphical Perception Study</title>
 
-console.log(d3);
+    <link rel="stylesheet" href="style.css">
 
-</script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- D3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">
+                <i class="bi bi-bar-chart-fill"></i>
+            </div>
+
+            <div>
+                <h2>Perception Lab</h2>
+                <span>DATA VISUALIZATION</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <button class="nav-link active" data-page="overview">
+                <i class="bi bi-grid-fill"></i>
+                Overview
+            </button>
+
+            <button class="nav-link" data-page="experiment">
+                <i class="bi bi-bar-chart-line-fill"></i>
+                Experiment
+            </button>
+
+            <button class="nav-link" data-page="complete">
+                <i class="bi bi-file-earmark-bar-graph"></i>
+                Results
+            </button>
+
+            <button class="nav-link" data-page="about">
+                <i class="bi bi-info-circle"></i>
+                About
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="bi bi-mortarboard-fill"></i>
+            <div>
+                <strong>CS4804</strong>
+                <p>Assignment 3</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Navigation -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                Research Workspace
+                <i class="bi bi-chevron-right"></i>
+                <strong id="page-title">Overview</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="study-status">
+                    <span class="status-dot"></span>
+                    Study Session
+                </span>
+
+                <div class="user-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <!-- ================= OVERVIEW ================= -->
+
+            <section id="overview" class="page">
+
+                <div class="banner">
+
+                    <div class="eyebrow">
+                        CS4804 · GRAPHICAL PERCEPTION STUDY
+                    </div>
+
+                    <h1>How do we see data?</h1>
+
+                    <p>
+                        Explore how people interpret different visual
+                        representations of numerical information.
+                    </p>
+
+                    <button class="white-button" id="get-started">
+                        Get Started
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    <i class="bi bi-bar-chart-fill banner-icon"></i>
+
+                </div>
+
+                <!-- Dashboard Cards -->
+                <div class="stats-grid">
+
+                    <div class="stat-card light-blue">
+                        <div class="stat-icon">
+                            <i class="bi bi-pie-chart-fill"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>VISUALIZATION TYPES</p>
+                            <h2>3 Conditions</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card medium-blue">
+                        <div class="stat-icon">
+                            <i class="bi bi-list-check"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>TOTAL TRIALS</p>
+                            <h2>60 Trials</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card purple-blue">
+                        <div class="stat-icon">
+                            <i class="bi bi-clock-fill"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>ESTIMATED TIME</p>
+                            <h2>10–15 Min</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="overview-grid">
+
+                    <!-- Instructions -->
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <i class="bi bi-list-task"></i>
+                            <h2>Experiment Instructions</h2>
+                        </div>
+
+                        <div class="panel-body">
+
+                            <div class="instruction-step">
+                                <div class="step-number">1</div>
+
+                                <div>
+                                    <h3>Observe the visualization</h3>
+                                    <p>
+                                        Each trial displays a chart containing
+                                        several values. Two values will be
+                                        marked with black dots.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="instruction-step">
+                                <div class="step-number">2</div>
+
+                                <div>
+                                    <h3>Estimate the percentage</h3>
+                                    <p>
+                                        Determine what percentage the smaller
+                                        marked value is of the larger marked
+                                        value.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="instruction-step">
+                                <div class="step-number">3</div>
+
+                                <div>
+                                    <h3>Submit your response</h3>
+                                    <p>
+                                        Enter a percentage between 0 and 100.
+                                        Continue until all trials are completed.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="info-box">
+                                <i class="bi bi-info-circle-fill"></i>
+                                Please use your own visual judgment without
+                                measuring tools or calculators.
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Start Experiment -->
+                    <article class="panel" id="start-panel">
+
+                        <div class="panel-header">
+                            <i class="bi bi-play-circle"></i>
+                            <h2>Start Experiment</h2>
+                        </div>
+
+                        <div class="panel-body">
+
+                            <div class="welcome-icon">
+                                <i class="bi bi-person-check-fill"></i>
+                            </div>
+
+                            <h2 class="center-text">
+                                Ready to participate?
+                            </h2>
+
+                            <p class="muted center-text">
+                                Enter your participant ID to begin
+                                the graphical perception experiment.
+                            </p>
+
+                            <form id="start-form">
+
+                                <label for="participant">
+                                    Participant ID
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="participant"
+                                    placeholder="e.g. P01"
+                                    maxlength="40"
+                                    pattern="[A-Za-z0-9_\-]+"
+                                    required
+                                >
+
+                                <small class="muted">
+                                    Use the ID provided by your researcher.
+                                </small>
+
+                                <button type="submit" class="primary-button">
+                                    Start Experiment
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- ================= EXPERIMENT ================= -->
+
+            <section id="experiment" class="page" hidden>
+
+                <div class="banner compact-banner">
+
+                    <div class="eyebrow">PARTICIPANT SESSION</div>
+
+                    <h1>Graphical Perception Experiment</h1>
+
+                    <p>
+                        Compare the two marked values in each visualization.
+                    </p>
+
+                </div>
+
+                <!-- Progress Card -->
+                <article class="panel progress-panel">
+
+                    <div class="progress-heading">
+
+                        <div>
+                            <span class="muted">CURRENT PROGRESS</span>
+                            <h2 id="trial-label">Trial 1 of 60</h2>
+                        </div>
+
+                        <div class="progress-percentage"
+                             id="progress-label">
+                            0%
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progress-bar"></div>
+                    </div>
+
+                    <div class="progress-footer">
+                        <span id="participant-label">Participant: —</span>
+                        <span id="completed-label">0 of 60 completed</span>
+                    </div>
+
+                </article>
+
+                <div class="experiment-grid">
+
+                    <!-- Chart Card -->
+                    <article class="panel chart-panel">
+
+                        <div class="panel-header">
+                            <i class="bi bi-bar-chart"></i>
+                            <h2>Visual Comparison</h2>
+                        </div>
+
+                        <div class="chart-body">
+
+                            <div class="chart-instruction">
+                                Observe the two values marked with black dots.
+                            </div>
+
+                            <div id="chart"></div>
+
+                            <div class="chart-legend">
+                                <span class="black-dot"></span>
+                                Values to compare
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Response Card -->
+                    <article class="panel response-panel">
+
+                        <div class="panel-header">
+                            <i class="bi bi-pencil-square"></i>
+                            <h2>Your Response</h2>
+                        </div>
+
+                        <div class="panel-body">
+
+                            <span class="question-label">
+                                ESTIMATION QUESTION
+                            </span>
+
+                            <h2 class="question">
+                                What percentage is the smaller marked
+                                value of the larger marked value?
+                            </h2>
+
+                            <p class="muted">
+                                Enter your best estimate between 0 and 100.
+                            </p>
+
+                            <form id="answer-form">
+
+                                <label for="answer">
+                                    Estimated Percentage
+                                </label>
+
+                                <div class="percentage-input">
+                                    <input
+                                        type="number"
+                                        id="answer"
+                                        min="0"
+                                        max="100"
+                                        step="any"
+                                        placeholder="0–100"
+                                        required
+                                    >
+                                    <span>%</span>
+                                </div>
+
+                                <button type="submit" class="primary-button">
+                                    Submit & Continue
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
+
+                            </form>
+
+                            <div class="info-box">
+                                <i class="bi bi-lightbulb-fill"></i>
+                                Focus only on the two marked values.
+                                There is no time limit.
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- ================= COMPLETION ================= -->
+
+            <section id="complete" class="page" hidden>
+
+                <div class="banner compact-banner">
+
+                    <div class="eyebrow">EXPERIMENT RESULTS</div>
+
+                    <h1>Experiment Results</h1>
+
+                    <p>
+                        Download your recorded responses after
+                        completing the experiment.
+                    </p>
+
+                </div>
+
+                <article class="panel completion-panel">
+
+                    <div class="completion-icon" id="completion-icon">
+                        <i class="bi bi-clipboard-data"></i>
+                    </div>
+
+                    <h1 id="completion-title">
+                        No Completed Session
+                    </h1>
+
+                    <p class="muted" id="completion-message">
+                        Complete all experiment trials to download your results.
+                    </p>
+
+                    <div class="completion-stats">
+
+                        <div>
+                            <span>TRIALS COMPLETED</span>
+                            <h2 id="final-trials">0 / 60</h2>
+                        </div>
+
+                        <div>
+                            <span>PARTICIPANT ID</span>
+                            <h2 id="final-participant">—</h2>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-button"
+                            id="download"
+                            disabled>
+                        <i class="bi bi-download"></i>
+                        Download Results CSV
+                    </button>
+
+                    <button class="secondary-button" id="restart">
+                        <i class="bi bi-house"></i>
+                        Return to Overview
+                    </button>
+
+                </article>
+
+            </section>
+
+            <!-- ================= ABOUT ================= -->
+
+            <section id="about" class="page" hidden>
+
+                <div class="banner compact-banner">
+
+                    <div class="eyebrow">RESEARCH BACKGROUND</div>
+
+                    <h1>About the Study</h1>
+
+                    <p>
+                        Understanding how humans interpret visual information.
+                    </p>
+
+                </div>
+
+                <article class="panel">
+
+                    <div class="panel-header">
+                        <i class="bi bi-book"></i>
+                        <h2>Research Overview</h2>
+                    </div>
+
+                    <div class="panel-body">
+
+                        <h2>Graphical Perception</h2>
+
+                        <p>
+                            This experiment investigates how accurately
+                            people interpret numerical information presented
+                            through different types of data visualizations.
+                        </p>
+
+                        <p>
+                            Inspired by Cleveland and McGill's 1984 study
+                            and Heer and Bostock's 2010 replication,
+                            participants estimate the relative sizes of
+                            two marked graphical elements.
+                        </p>
+
+                        <h2>Experiment Conditions</h2>
+
+                        <div class="condition-grid">
+
+                            <div class="condition-card">
+                                <i class="bi bi-bar-chart-fill"></i>
+                                <h3>Bar Chart</h3>
+                                <p>Comparison of aligned lengths.</p>
+                            </div>
+
+                            <div class="condition-card">
+                                <i class="bi bi-pie-chart-fill"></i>
+                                <h3>Pie Chart</h3>
+                                <p>Comparison of angles and areas.</p>
+                            </div>
+
+                            <div class="condition-card">
+                                <i class="bi bi-bar-chart-steps"></i>
+                                <h3>Stacked Bar Chart</h3>
+                                <p>Comparison of unaligned lengths.</p>
+                            </div>
+
+                        </div>
+
+                        <h2>References</h2>
+
+                        <div class="reference">
+
+                            <a href="https://doi.org/10.1080/01621459.1984.10478080"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Cleveland & McGill (1984)
+                                <i class="bi bi-box-arrow-up-right"></i>
+
+                            </a>
+
+                            <p>
+                                Graphical Perception: Theory,
+                                Experimentation, and Application
+                                to the Development of Graphical Methods.
+                            </p>
+
+                        </div>
+
+                        <div class="reference">
+
+                            <a href="https://doi.org/10.1145/1753326.1753357"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Heer & Bostock (2010)
+                                <i class="bi bi-box-arrow-up-right"></i>
+
+                            </a>
+
+                            <p>Crowdsourcing Graphical Perception.</p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <footer>
+                Perception Lab &copy; 2026 |
+                CS4804 Data Visualization | WPI
+            </footer>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
