@@ -86,6 +86,7 @@ Collect results from **10 participants**, with 20 trials per visualization per p
 - Integrated Canvas Confetti to trigger a completion animation after the server confirms a successful submission.
 - Implemented dynamic completion screen styling based on the upload status.
 - Added reduced-motion support to respect participants' accessibility preferences.
+- Survey is hosted on Render, participants' responses are saved in a Supabase DB --> no longer need to manually download CSV and send it to interviewers after completion.
 
 ## Design achievements
 
