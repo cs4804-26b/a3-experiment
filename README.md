@@ -73,6 +73,14 @@ analogous to Cleveland and McGill's error.
 
 ![Results from the readability experiment.](img/readability-results.png)
 
+As can be seen in the chart above, there does not appear to be a significant
+difference in response time when comparing different coloration schemes. This
+could be due to the repetitive colors which appeared in the correctly-colored,
+incorrectly-colored, and black charts, though that would not explain why the
+grayscale charts also performed nearly equivalent to the rest. Correct colors
+have the worst accuracy, which is suspected to be because several subjects had
+similar dominant colors.
+
 # Limitations
 
 We didn't have that many survey responses for our color associations, and we
