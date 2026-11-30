@@ -1,3 +1,7 @@
+People often joke about what the correct color for school subjects are. We
+wanted to find out if there's an answer, and if there is does it actually matter
+when representing those subjects?
+
 # Color Associations of School Subjects
 
 We wanted to learn about what colors people associate with different school
@@ -29,12 +33,29 @@ grouped together. These clusters were visualized with bar charts per-subject.
 ![Three different color space visualizations and two of the color-association
 bar charts.](img/association-results.png)
 
+From the results, it is clear that the participants in our survey preferred
+brighter and more saturated colors. This is especially clear in the HSL color
+space visualization, where the maximum saturation side of the cube is where the
+vast majority of the participant's colors are. In the Lab visualization, this
+can be seen with how the colors cluster around the points most distant from the
+vertical central axis, and along lines between those points. It's also
+interesting to notice that there is a suspiciously straight line between white
+and black in the RGB color cube and in the LAB visualization which is likely an
+artifact of our color picker; it allowed users to select perfect grays by
+dragging a point to one side of a square.
+
+Several subjects have very strong color associations, most notably science,
+computer science, art, and social science. Curiously, PE also has a moderate
+bias towards an orange-red color, despite multiple participants saying they
+didn't strongly associate it with a color. Math is strongly biased towards
+*either* red or blue, both of which are about even in response count.
+
 ## Chart Readability
 
 During the second phase, we administered a
 [survey](https://simirian.github.io/a3-experiment/survey2.html) with randomly
 generated charts which asked the user to determine which of several bars or
-combinations of bars were larger, based on Experiment 1 in Lin et. al.'s paper
+combinations of bars were larger, based on Experiment 1 in Lin et al.'s paper
 *Selecting Semantically Resonant Colors*. Each bar chart had one of four
 different color schemes for the bar charts: all black, grayscale,
 correctly-associated colors, and random non-associated colors. We tracked the
@@ -47,10 +68,29 @@ participant's response time and if their answer was correct or not.
 
 We visualized this data with bar charts that show average response time,
 including showing minimum and maximum response time with error bars. The results
-shown are the log response times calculated the same as Lin et. al., which is
-analagous to Cleveland and McGill's error.
+shown are the log response times calculated the same as Lin et al., which is
+analogous to Cleveland and McGill's error.
 
 ![Results from the readability experiment.](img/readability-results.png)
+
+# Limitations
+
+We didn't have that many survey responses for our color associations, and we
+only tried a single clustering algorithm for the sake of time. If we spent more
+time to gather more responses and use a different clustering algorithm, we may
+have been able to get better results.
+
+In the chart readability survey, the colored charts can have similar colors for
+multiple bars. We did not have time to pick an optimal set of colors for the
+subjects algorithmically, but with more time we might have added some sort of
+repulsive force to separate the similar colors or selected less optimal colors
+for each subject.
+
+We initially intended to take into account subdomains like biology, chemistry,
+and physics for science, but we did not have the time to properly deal with this
+information in our presentation. We also intended for a viewer to be able to
+select one of the subjects on the first survey results page to filter the dots
+in the 3d visualizations, but we didn't have the time for that either.
 
 # Technical Achievements
 
