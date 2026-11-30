@@ -1,40 +1,51 @@
 <!DOCTYPE html>
 <html>
+
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>School Subject Color Associations</title>
+  <link rel="stylesheet" href="styles.css">
+
 
   <script src="cube.js" type="module"></script>
   <script src="barchart.js" type="module"></script>
   <script src="discrete.js" type="module"></script>
   <script src="data.js" type="module"></script>
 
-  <style>
-    section {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    #start-link {
-      display: inline-block;
-      padding: 10px 22px;
-      margin: 10px;
-      border: 2px solid #111;
-      border-radius: 6px;
-      background: #f4f4f4;
-      color: #111;
-      text-decoration: none;
-      font-size: 1.1rem;
-    }
-  </style>
 </head>
 
 <body>
-  <section id="scatters"></section>
-  <section id="subjects"></section>
+  <main class="container">
+    <header>
+      <h1>School Subject Color Associations</h1>
 
-  <a id="start-link" href="survey2.html">
-    Take the survey
-  </a>
+    </header>
+
+    <a class="button" id="start-link" href="survey2.html">
+      Take the survey
+    </a>
+
+
+    <section>
+      <h2>Color Distributions</h2>
+      <p>These 3D plots show the collected color responses represented in different color spaces.</p>
+      <div id="scatters">
+    </section>
+    </section>
+
+    <section>
+      <h2>Color Associations by Subject</h2>
+      <p>Each chart displays the most common color clusters associated with an individual subject.</p>
+      <div id="subjects"></div>
+
+    </section>
+
+  </main>
+
+
+
+
+
 </body>
+
 </html>
