@@ -1,4 +1,36 @@
 ﻿trial,condition,question_type,subjects_left,subjects_right,value_left,value_right,answer,correct,response_time_ms
+1,Wrong,grouped,HIS + PE,SOC + ENG,54,121,SOC + ENG,true,13156
+2,Correct,single,SCI,HIS,54,49,SCI,true,6883
+3,Black,single,SCI,SOC,62,31,SCI,true,8166
+4,Wrong,single,ENG,SCI,87,51,ENG,true,6898
+5,Correct,grouped,LANG + HIS,PE + SCI,116,107,PE + SCI,false,10496
+6,Correct,single,CS,ENG,48,77,CS,false,5191
+7,Grayscale,grouped,SOC + ART,CS + PE,81,66,SOC + ART,true,19564
+8,Grayscale,single,SCI,ENG,80,31,SCI,true,6275
+9,Black,single,SOC,HIS,76,86,HIS,true,4717
+10,Black,grouped,MUSIC + SOC,HIS + ART,59,71,MUSIC + SOC,false,447085
+11,Correct,grouped,CS + PE,MA + SOC,127,155,MA + SOC,true,14006
+12,Grayscale,grouped,MA + HIS,PE + CS,106,51,MA + HIS,true,13519
+13,Wrong,single,CS,MA,74,39,CS,true,5327
+14,Wrong,grouped,ENG + ART,SCI + LANG,49,110,SCI + LANG,true,7760
+15,Grayscale,single,ENG,HIS,54,19,ENG,true,6333
+16,Black,grouped,ENG + MUSIC,PE + MA,87,144,PE + MA,true,10742
+1,Grayscale,single,PE,MUSIC,18,72,MUSIC,true,11096
+2,Wrong,grouped,ART + MUSIC,HIS + ENG,148,130,ART + MUSIC,true,16075
+3,Black,grouped,SCI + MUSIC,HIS + CS,86,100,HIS + CS,true,18241
+4,Black,single,MUSIC,ART,53,66,ART,true,3451
+5,Wrong,grouped,HIS + MA,CS + SCI,122,108,HIS + MA,true,14813
+6,Black,single,MUSIC,SOC,44,20,MUSIC,true,9177
+7,Grayscale,single,MUSIC,ENG,35,58,ENG,true,5804
+8,Correct,grouped,CS + HIS,SOC + SCI,129,142,SOC + SCI,true,17106
+9,Correct,grouped,SOC + HIS,ART + CS,146,113,SOC + HIS,true,15705
+10,Grayscale,grouped,MUSIC + SOC,LANG + PE,120,98,MUSIC + SOC,true,14968
+11,Wrong,single,MA,PE,41,55,PE,true,7460
+12,Grayscale,grouped,ART + SOC,MA + HIS,90,42,ART + SOC,true,10322
+13,Correct,single,MA,LANG,55,64,LANG,true,6941
+14,Correct,single,HIS,CS,46,26,HIS,true,6079
+15,Wrong,single,HIS,ENG,63,38,HIS,true,6788
+16,Black,grouped,CS + PE,LANG + MA,130,118,CS + PE,true,16709
 1,Correct,single,MA,PE,22,29,PE,TRUE,181831
 2,Correct,grouped,ART + MUSIC,HIS + SOC,151,75,ART + MUSIC,TRUE,46067
 3,Grayscale,grouped,CS + SCI,HIS + MUSIC,149,116,CS + SCI,TRUE,30960
@@ -271,3 +303,19 @@
 14,Black,single,HIS,LANG,26,58,LANG,true,14467
 15,Grayscale,grouped,SOC + HIS,ART + ENG,29,132,ART + ENG,true,7916
 16,Correct,single,ART,HIS,25,82,HIS,true,6747
+1,Correct,grouped,SOC + HIS,LANG + SCI,98,86,SOC + HIS,true,309062
+2,Correct,single,ENG,CS,58,17,ENG,true,13758
+3,Black,grouped,MUSIC + CS,ART + MA,152,85,MUSIC + CS,true,167818
+4,Wrong,single,ENG,SOC,74,29,ENG,true,15042
+5,Correct,single,CS,MUSIC,50,67,MUSIC,true,3783
+6,Grayscale,grouped,PE + LANG,CS + SOC,56,85,CS + SOC,true,114814
+7,Grayscale,single,PE,MUSIC,40,30,PE,true,5883
+8,Wrong,grouped,ART + HIS,LANG + MA,32,120,LANG + MA,true,74079
+9,Black,single,MA,PE,14,26,PE,true,10780
+10,Grayscale,single,LANG,SOC,46,61,SOC,true,13018
+11,Grayscale,grouped,LANG + SOC,CS + MA,60,110,CS + MA,true,79263
+12,Wrong,grouped,PE + CS,MA + LANG,136,62,PE + CS,true,86148
+13,Black,single,SCI,ART,68,36,SCI,true,6249
+14,Correct,grouped,SCI + PE,SOC + MA,84,129,SOC + MA,true,80398
+15,Black,grouped,HIS + LANG,MUSIC + ART,113,122,MUSIC + ART,true,91030
+16,Wrong,single,SCI,LANG,63,81,LANG,true,12487
