@@ -1,5 +1,7 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 
+// NOTE: OLD FILE FOR RANDOMLY GENERATING BAR CHARTS
+
 import { surveyBarChart } from "./barchart.js";
 
 /**
