@@ -26,7 +26,7 @@ const shortNames = {
   "Computer Science": "CS",
   "Engineering": "ENG",
   "Art": "ART",
-  "Music": "MSC",
+  "Music": "MUSIC",
   "Social Science": "SOC",
   "P.E (Physical Education)": "PE"
 };
@@ -261,9 +261,9 @@ const generateChart = question => {
       );
       break;
     case "Correct":
-      colors = subjects.map(subject => {
+      colors = subjects.map(subject =>
         correctColors[subject][0] //index 0 = most common color cluster
-      });
+      );
       break;
     default:
       throw new Error("Unknown color condition.");
@@ -426,7 +426,6 @@ window.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("survey-start").hidden = true;
     document.getElementById("survey-question").hidden = false;
     displayQuestion();
-
   });
 
   // Left answer button

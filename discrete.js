@@ -49,7 +49,7 @@ export const labMean = hexes => {
   return d3.lab(d3.mean(L, c => c.l), d3.mean(L, c => c.a), d3.mean(L, c => c.b)).formatHex();
 };
 
-const CUTOFF = 25; // max average Lab distance for two groups to merge
+const CUTOFF = 45; // max average Lab distance for two groups to merge
 
 /**
  * Start with one group per answer and repeatedly merge the two closest groups
