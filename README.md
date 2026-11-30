@@ -55,7 +55,7 @@ Percentages are represented on the 0–100 scale, not the 0–1 scale.
 
 ## Experiment screenshots
 
-- Bar chart: ![bar chart experiment](img/bar_chart_exp.png.png)
+- Bar chart: ![bar chart experiment](img/bar_chart_exp.png)
 - Stacked bar: ![stacked bar chart experiment](img/stacked_bar_chart_exp.png)
 - Pie chart: ![pie chart experiment](img/pie_chart_exp.png)
 
