@@ -73,7 +73,7 @@ Collect results from **10 participants**, with 20 trials per visualization per p
 
 **[Complete this section after real data have been collected.]**
 
-`![Mean log2 error and 95% bootstrap confidence intervals](analysis/error_comparison.png)`
+![analysis error comparison chart](analysis/error_comparison.png)
 
 
 ## Technical achievements
