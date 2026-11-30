@@ -2,20 +2,39 @@
 <html>
 <head>
   <title>School Subject Color Associations</title>
+
   <script src="cube.js" type="module"></script>
   <script src="barchart.js" type="module"></script>
   <script src="discrete.js" type="module"></script>
   <script src="data.js" type="module"></script>
+
   <style>
     section {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
+
+    #start-link {
+      display: inline-block;
+      padding: 10px 22px;
+      margin: 10px;
+      border: 2px solid #111;
+      border-radius: 6px;
+      background: #f4f4f4;
+      color: #111;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
   </style>
 </head>
+
 <body>
   <section id="scatters"></section>
   <section id="subjects"></section>
+
+  <a id="start-link" href="survey2.html">
+    Take the survey
+  </a>
 </body>
 </html>

@@ -1,21 +1,23 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 
+// NOTE: OLD FILE FOR RANDOMLY GENERATING BAR CHARTS
+
 import { surveyBarChart } from "./barchart.js";
 
 /**
  * @type {Object.<string, string>}
  */
 const correctColors = {
-  "Math": "#ef1915",
-  "Science": "#3ef545",
-  "History": "#f8e837",
-  "Foreign Language": "#f7922d",
-  "Computer Science": "#6edff0",
-  "Engineering": "#e12122",
-  "Art": "#f53cc9",
-  "Music": "#7917ec",
-  "Social Science": "#f6e92c",
-  "P.E (Physical Education)": "#f02121",
+  "Math": "#e4251b",
+  "Science": "#36c436",
+  "History": "#f1631b",
+  "Foreign Language": "#b134e0",
+  "Computer Science": "#92d1e2",
+  "Engineering": "#d13021",
+  "Art": "#f057ca",
+  "Music": "#861aeb",
+  "Social Science": "#f7c62f",
+  "P.E (Physical Education)": "#de4823",
 };
 
 const shortNames = {
@@ -26,7 +28,7 @@ const shortNames = {
   "Computer Science": "CS",
   "Engineering": "ENG",
   "Art": "ART",
-  "Music": "MSC",
+  "Music": "MUSIC",
   "Social Science": "SOC",
   "P.E (Physical Education)": "PE",
 };
