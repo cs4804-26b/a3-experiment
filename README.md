@@ -1,6 +1,6 @@
 # CS 4804 A3: How Does Visual Encoding Affect Value Comparison?
 
-**Experiment link:** [Add Render Web Service URL]
+**Experiment link:** https://a3-experiment.onrender.com 
 
 ## Deployment
 
@@ -55,9 +55,9 @@ Percentages are represented on the 0–100 scale, not the 0–1 scale.
 
 ## Experiment screenshots
 
-- Bar chart: `img/bar.png`
-- Stacked bar: `img/stacked.png`
-- Pie chart: `img/pie.png`
+- Bar chart: ![bar chart experiment](img/bar_chart_exp.png.png)
+- Stacked bar: ![stacked bar chart experiment](img/stacked_bar_chart_exp.png)
+- Pie chart: ![pie chart experiment](img/pie_chart_exp.png)
 
 ## Participant data and analysis
 
@@ -86,6 +86,7 @@ Collect results from **10 participants**, with 20 trials per visualization per p
 - Integrated Canvas Confetti to trigger a completion animation after the server confirms a successful submission.
 - Implemented dynamic completion screen styling based on the upload status.
 - Added reduced-motion support to respect participants' accessibility preferences.
+- Survey is hosted on Render, participants' responses are saved in a Supabase DB --> no longer need to manually download CSV and send it to interviewers after completion.
 
 ## Design achievements
 
