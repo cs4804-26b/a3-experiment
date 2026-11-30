@@ -7,3 +7,25 @@ import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 console.log(d3);
 
 </script>
+
+<meta charset="utf-8">
+
+<!-- Load d3.js -->
+<script src="https://d3js.org/d3.v6.js"></script>
+
+<!-- Create a div where the graph will take place -->
+<div id="my_dataviz"></div>
+
+<script type="module">
+    import {RATIOS} from "./scripts/dataGenerator.js";
+
+    console.log("test");
+    import {drawPie} from "./scripts/pieChartGen.js";
+
+    console.log("here");
+
+
+    for (let i = 0; i < 20; i++) {
+       (drawPie(5, RATIOS[i % RATIOS.length]));
+    }
+</script>
