@@ -1,5 +1,71 @@
-Assignment 3 - Replicating a Classic Experiment  
-===
+# Assignment 3 - Replicating a Classic Experiment  
+
+CRAM: Carley Trudel, Ghav Rajkumar, Anna Towne, Maddie Shaw
+* submission name: a3-AnnaTowne-RaghavanRajkumar-MadisonShaw-CarleyTrudel
+* Github Pages: https://atowne-802.github.io/a3-Towne-Rajkumar-Shaw-Trudel/
+
+## Experiment
+
+#### Description:
+
+The experiment which we have created aims to find how participants can interpret data across three data visualization types. The visualization types are as follows: Radar Graphs, Stacked Bar Graphs, and Bubble Graphs. Participants were asked to estimate the percentage of a small value compared to a large one. Both of these values were marked and placed within a group of other values. The experiment was conducted across 10 participants, with each participant running 20 trials. This led to 200 total data points. The error of each trial was recorded and compiled in a csv file, where further analysis was completed about the accuracy of different data visualizations, and compared against our hypothesis. Each visualization had its own hypothesis, which are as follows.
+- Bubble: Participants will be able to estimate the area of the smaller bar compared to the larger bar within 10% error.
+- Radar: Participants will be able to estimate the area of the smaller bar compared to the larger bar within 25% error.
+- Stacked bar: Participants will be able to estimate the area of the smaller bar compared to the larger bar within 10% error.
+
+Our experiment is based off of the Cleveland-McGill Graphical Perception experiment. This study compares how people understand data through different visuals in a very similar way to our experiment. We compared the results of our experiment to that of Cleveland-McGraw to find if the data corroborated each other.
+
+#### Radar Graph
+![radarGraph](img/radarGraph.png)
+
+#### Stacked Bar Graph
+![stackedBarGraph](img/stackedBarGraph.png)
+
+#### Bubble Graph
+![bubbleGraph](img/bubbleGraph.png)
+
+
+
+## Results (Avg Error)
+
+#### Avg Error per Visualization 
+
+(ranked best to worst, rounded to four decimal places)
+
+| Rank | Visualization | Avg Error |
+| --- | --- | --- |
+| 1 | Stacked Bar Graph | 2.1171 |
+| 2 | Radar Graph | 2.7978 |
+| 3 | Bubble Graph | 3.0849 |
+
+#### Graph of Avg Error with Bootstrap 95% Confidence Intervals
+[Code to generate graph (R)](https://colab.research.google.com/drive/1By23_lvKQ3EOjmAjC-A9w7OH48XUezmD?usp=sharing):
+![error_graph](img/error_graph.png)
+
+## Conclusions
+
+Based on the results of our experiment, the participants were able to interpret the data best when it was presented as a stacked bar graph, followed by a radar graph and then a bubble graph. The average log2 error for the stacked bar was 2.1171, with radar having a 2.7978, and bubble having a 3.0849. When comparing to the Cleveland-McGill study and the recreation of it by Heer and Bostock, we found similar trends. Our stacked bar graph results fell in the same general range, and our bubble performed slightly worse, with it having a score of 2.6 in the replication study. This corroborates the findings that subjects can better interpret values through position and length rather than circular area. The radar graph was not previously tested, and while it was thought it would perform the worst, it ended up performing better than the bubble graph. This further shows that circular area is hard to interpret for the subjects. The 95% confidence intervals also showed overlap between the radar and bubble graphs, while the stacked bar had no overlap with the other graphs. Overall the experiment found results which corroborated the Cleveland-McGill study.
+
+## Design Achievements
+
+- Consistent Minimalistic Styling of UI: Kept all visualizations in the same minimalistic style of only black lines and white backgrounds as to not skew data with unknown variables.
+- Progress Bar: Implemented a Progress Bar so participants can see how much of the trial still needs to be completed.
+- Data Markers: Implemented a simple and easy to discern data marker so that subjects will be able to focus on the elements which are being compared without cluttering the chart.
+
+## Technical Achievements
+
+- Randomized Data Generation: Generated random values and placed them in random order so as to not introduce bias's to the experiment.
+- Radar Graph Implementation: Added the radar graph, a chart which was not in the original Cleveland-McGill study or its replication by Heer and Bostock.
+- Automatic Error Calculation: Implemented Cleveland-McGill's log2 error equation to automatically calculate the accuracy of each participant's response
+- Automatic CSV Creation: Automatically created and stored all participant data within separate csv files, which were later combined to do data analysis using R and bootstrapped 95% confidence intervals for easy comparison to previous works.
+
+## Resources
+- https://gist.github.com/mthh/7e17b680b35b83b49f1c22a3613bd89f
+- https://observablehq.com/@d3/bubble-chart/2
+- https://observablehq.com/@d3/stacked-bar-chart/2
+
+-----------------------------------
+# ORIGINAL INSTRUCTIONS (DELETE BEFORE SUBMITTING)
 
 For the scope of this project, assume the role of a scientist who runs experiments for a living.
 
