@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Alignment Survey Results</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="survey-accuracy.js" type="module"></script>
+</head>
+
+<body>
+
+  <main class="container survey-accuracy-container">
+
+    <section id="survey-accuracy-content">
+
+      <h1>Color Alignment Survey Results</h1>
+      <div class="accuracy-controls">
+        <button id="download-merged" class="button">
+          Download merged CSV
+        </button>
+        <p id="status">Loading...</p>
+      </div>
+
+      <div id="chart"></div>
+
+      <p>
+        The Y axis is a log<sub>10</sub> scale of the response time of
+        participants in our survey. The top of the bar is the median response
+        time, and the ends of the error bars are the 5 and 95 percentiles. The
+        number atop each bar is the percentage of correct responses.
+      </p>
+
+    </section>
+
+  </main>
+
+</body>
+
+</html>

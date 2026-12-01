@@ -1,9 +1,79 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script type="module">
+<html>
 
-import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Subject Color Associations</title>
+  <link rel="stylesheet" href="styles.css">
 
-console.log(d3);
 
-</script>
+  <script src="cube.js" type="module"></script>
+  <script src="barchart.js" type="module"></script>
+  <script src="discrete.js" type="module"></script>
+  <script src="data.js" type="module"></script>
+
+</head>
+
+<body>
+  <main class="container">
+    <header>
+      <h1>School Subject Color Associations</h1>
+    </header>
+    <p>&emsp;
+      We previously conducted a survey (Survey 1) asking people to pick the color using a color picker that they
+      associate with each school subject:
+      Math, science, history, foreign language, computer science, engineering, art, music, social science, and P.E. We
+      recieved about 59 responses.
+    </p>
+    <p>&emsp;
+      Using the results from Survey 1, we used clustering to get the "correct" colors for each subject (in other words,
+      the colors that best reflect what people associate with that subject).
+    </p>
+    <p>&emsp;
+      Survey 2 uses the most popular of those colors in bar charts and asks 16 questions about which bars are larger, to
+      measure whether matching colors affect how quickly and accurately people compare bars.
+      Click the button below to take Survey 2.
+    </p>
+
+    <a class="button" id="start-link" href="survey2.html">
+      Take the survey
+    </a>
+
+
+    <section>
+      <h2>Color Distributions</h2>
+      <p>Each dot is a survey response from Survey 1, plotted in three color spaces (RGB, HSL, and Lab) that you can
+        rotate.</p>
+      <p>Tight clumps of dots show colors that many people agreed on. Scattered dots show colors with no clear
+        consensus.</p>
+      <div id="scatters">
+    </section>
+    </section>
+
+    <section>
+      <h2>Color Associations by Subject</h2>
+      <p>Each chart below displays the most common color clusters associated with an individual subject.</p>
+      <div id="subjects"></div>
+    </section>
+
+    <section>
+      <h2>Survey 2 Results</h2>
+      <p>
+        Responses from Survey 2 are combined on a separate page. The chart there shows how accurately people compared bar sizes in each color condition: Black, Grayscale, Wrong, and Correct.
+      </p>
+      <div class="survey-accuracy-button-container">
+        <a class="button" href="survey-accuracy.html">View Survey 2 results</a>
+      </div>
+
+    </section>
+
+
+  </main>
+
+
+
+
+
+</body>
+
+</html>

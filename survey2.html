@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Color Association Experiment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="survey-container">
+
+    <section id="survey-start">
+        <h1>Color Association Experiment</h1>
+
+        <div id="survey-instructions">
+        <p>
+            In this experiment, you will see a series of bar charts representing different subjects.
+        </p>
+        <p>
+            For each question, select the subject or combination of subjects with the larger numerical value.
+        </p>
+        <p>
+            Answer as quickly and accurately as you can. There are no time limits.
+        </p>
+        <p>
+            Your responses and response times will be recorded for research purposes.
+        </p>
+        </div>
+
+        <button id="start-survey" disabled class="button">
+        Loading color data...
+        </button>
+
+        <p id="load-error"></p>
+    </section>
+
+    <section id="survey-question" hidden>
+        <p id="progress"></p>
+        <div id="chart"></div>
+        <p id="question-text"></p>
+        <button id="answer-left"></button>
+        <button id="answer-right"></button>
+    </section>
+
+    <section id="survey-complete" hidden>
+        <h1>Survey complete</h1>
+        <p>Your results downloaded automatically as a .csv.</p>
+        <p>Please send the .csv file to whoever sent you this survey so we can use them for our research.</p>
+        <button id="download-results" class="button">Download again</button>
+    </section>
+
+    <script type="module" src="./survey2.js"></script>
+    </div>
+
+</body>
+</html>
