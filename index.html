@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script type="module">
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chart Experiment</title>
+</head>
+<body>
+  <p>Two items are marked with a dot. What percent is the smaller of the larger? (0-100)</p>
 
-import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+  <div id="chart"></div>
 
-console.log(d3);
+  <input id="answer" type="text" readonly size="4">
+  <button id="submit">Submit</button>
+  <span id="message"></span>
 
-</script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
