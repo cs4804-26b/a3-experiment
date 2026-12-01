@@ -35,14 +35,78 @@
                 It should take around 10-15 minutes, your answers will be recorded at the end!
             </p>
 
-            <div class="participant-field">
-                <label for="participant-id">Participant ID (Your Name Initials):</label>
-                <input id="participant-id" type="text" maxlength="40" placeholder="e.g. 'JS'" autocomplete="off">
-            </div>
-
-            <button id="start-button">Start Experiment</button>
+            <button id="start-button">Continue to Tutorial</button>
         </div>
     </section>
+
+    <!-- TUTORIAL -->
+    <section id="tutorial-screen" hidden>
+        <div class="intro-content">
+            <h1>Experiment Tutorial</h1>
+
+            <h2>How to read the graphs</h2>
+
+            <p>
+                Each graph will contain two marked values identified by a dashed outline and a black dot.
+            </p>
+
+            <p>
+                Your task is to estimate what percentage the smaller marked value is of the larger.
+            </p>
+
+            <h2>Practice Example</h2>
+
+            <p>
+                The following example contains two marked values, 40 and 80.
+                The correct answer in this case is 50% since 40 is 50% of 80. Type in 50 to continue!
+            </p>
+
+            <div id="tutorial-chart"></div>
+
+            <p>
+                What percentage is the smaller marked value of the larger marked value?
+            </p>
+
+            <form id="tutorial-form">
+                <p>
+                    Please note that during the actual experiment you will NOT be shown numerical values.
+                    Try your best to guess the values based on the visualization alone!
+                </p>
+                <label for="tutorial-answer">Your Answer:</label>
+                <input id="tutorial-answer" type="number" min="50" max="50" step="1" placeholder="Enter 50" required>
+                <button type="submit">Check Answer & Continue</button>
+            </form>
+        </div>
+    </section>
+
+
+    <!-- PARTICIPANT SETUP -->
+    <section id="participant-screen" hidden>
+        <div class="intro-content">
+            <h1>Participant Setup</h1>
+
+            <p>
+                You have completed the tutorial, we will now begin the actual experiment
+            </p>
+
+            <p>
+                Before starting, please enter your participant
+                ID below. Use your initials as your ID.
+            </p>
+
+            <form id="participant-form">
+                <div class="participant-field">
+                    <label for="participant-id">Participant ID (Your Name Initials):</label>
+                    <input id="participant-id" type="text" maxlength="40" placeholder="e.g. 'JS'" autocomplete="off">
+                </div>
+
+                <button type="submit" id="begin-experiment-button">
+                    Begin Experiment
+                </button>
+            </form>
+        </div>
+    </section>
+
 
     <!-- EXPERIMENT -->
     <section id="experiment-screen" hidden>
@@ -84,9 +148,7 @@
 
             <!-- Right Chart Area -->
             <div class="chart-area">
-                <div id="chart-container">
-                    <!-- D3 chart gets inserted here -->
-                </div>
+                <div id="chart-container"></div>
             </div>
 
         </div>
@@ -109,8 +171,6 @@
             </p>
             
             <button id="download-button">Download Results</button>
-
-            <!-- ADD user results here later -->
 
             <button id="restart-button">Restart</button>
         </div>
