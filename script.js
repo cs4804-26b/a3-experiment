@@ -143,10 +143,12 @@ function shuffle(array) {
 // DATA GENERATION
 // ========================================
 const CHART_CONFIG = {
-    bar:     { stacks: 1, valuesPerStack: 5 },
-    pie:     { stacks: 1, valuesPerStack: 5 },
-    stacked: { stacks: 2, valuesPerStack: 5 }
+    bar:     { stacks: 1, valuesPerStack: 5, partOfWhole: false },
+    pie:     { stacks: 1, valuesPerStack: 5, partOfWhole: true },
+    stacked: { stacks: 2, valuesPerStack: 5, partOfWhole: true }
 };
+
+const WHOLE_TOTAL = 100;
 
 const MIN_VALUE = 3;
 
@@ -162,9 +164,37 @@ function randomValue(min, max) {
 
 }
 
+function fillWhole(items) {
+
+    const markedSum = items
+        .filter(d => d.marked)
+        .reduce((sum, d) => sum + d.value, 0);
+
+    const others = items.filter(d => !d.marked);
+
+    const slack = Math.max(
+        0,
+        WHOLE_TOTAL - markedSum - others.length * MIN_VALUE
+    );
+
+    const extra = slack * Math.random();
+
+    const weights = others.map(() => Math.random());
+    const weightSum = weights.reduce((sum, w) => sum + w, 0);
+
+    others.forEach((d, i) => {
+        // round down so rounding can never push the total over 100
+        d.value = Math.floor(
+            (MIN_VALUE + extra * weights[i] / weightSum) * 10
+        ) / 10;
+    });
+
+}
+
 function generateData(chartType, targetPercentage) {
 
-    const { stacks, valuesPerStack } = CHART_CONFIG[chartType];
+    const { stacks, valuesPerStack, partOfWhole } =
+        CHART_CONFIG[chartType];
 
     const data = [];
 
@@ -176,7 +206,7 @@ function generateData(chartType, targetPercentage) {
                 id: data.length,
                 stack: stack,
                 position: position,
-                value: randomValue(MIN_VALUE, 100),
+                value: partOfWhole ? 0 : randomValue(MIN_VALUE, 100),
                 marked: false
             });
 
@@ -209,7 +239,21 @@ function generateData(chartType, targetPercentage) {
         ) * 10
     ) / 10;
 
-    const largerValue = randomValue(largerMin, 100);
+    let largerMax = 100;
+
+    if (partOfWhole) {
+
+        const marksPerWhole = stacks === 1 ? 2 : 1;
+        const unmarkedPerWhole = valuesPerStack - marksPerWhole;
+
+        largerMax = Math.floor(
+            (WHOLE_TOTAL - unmarkedPerWhole * MIN_VALUE) /
+            (marksPerWhole === 2 ? 1 + targetPercentage / 100 : 1) * 10
+        ) / 10;
+
+    }
+
+    const largerValue = randomValue(largerMin, largerMax);
 
     const smallerValue =
         largerValue * targetPercentage / 100;
@@ -223,6 +267,14 @@ function generateData(chartType, targetPercentage) {
         data[index].value = markedValues[i];
         data[index].marked = true;
     });
+
+    if (partOfWhole) {
+
+        for (let stack = 0; stack < stacks; stack++) {
+            fillWhole(data.filter(d => d.stack === stack));
+        }
+
+    }
 
     return data;
 
@@ -557,13 +609,8 @@ function drawStackedBarChart(data) {
     const groups = d3.groups(data, d => d.stack)
         .map(([, items]) => items);
 
-    const maxTotal = d3.max(
-        groups,
-        group => d3.sum(group, d => d.value)
-    );
-
     const y = d3.scaleLinear()
-        .domain([0, maxTotal])
+        .domain([0, WHOLE_TOTAL])
         .range([310, 30]);
 
     const barWidth = 85;
@@ -677,12 +724,12 @@ document.getElementById("answer-form")
             Number(answerInput.value);
 
         if (
-            !Number.isFinite(reportedPercentage) ||
+            !Number.isInteger(reportedPercentage) ||
             reportedPercentage < 0 ||
             reportedPercentage > 100
         ) {
 
-            alert("Please enter a number between 0 and 100.");
+            alert("Please enter a whole number between 0 and 100.");
 
             return;
 
