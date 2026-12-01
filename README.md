@@ -1,4 +1,18 @@
 Assignment 3 - Replicating a Classic Experiment  
+### Param Amre, Victoria Pan, Alexa Saur, Garrett Campbell
+
+## Experiment Description
+
+
+
+## Technical Achievements
+- Deployment using cloud provider [Fastly](https://www.fastly.com/), to both serve the page and store data
+- Created api that makes each 'random' run through the survey deterministic, using a psuedorandom number generator ([PRNG](https://en.wikipedia.org/wiki/Pseudorandom_number_generator))
+  - API returns a 128 bit seed used by the client to generate random numbers when the survey is started. The client uses [this implementation of the sfc32 PRNG](https://github.com/bryc/code/blob/master/jshash/PRNGs.md#sfc32) to then generate data points, and the task type order within each visualization section
+  - API also includes a token that can be used to validate that the submission was completed in under 6 hours, using a SHA-3 checksum.
+  
+## Design Achievements
+
 ===
 
 For the scope of this project, assume the role of a scientist who runs experiments for a living.
