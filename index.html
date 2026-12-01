@@ -1,9 +1,202 @@
 <!DOCTYPE html>
-<div id="container"></div>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graphical Perception Experiment</title>
+  <style>
+    :root { --paper: #f4f2ed; --card: #fff; --ink: #222; --muted: #6b6b6b; --rule: #d9d6cf; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 20px 64px; background: var(--paper); color: var(--ink);
+           font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+    main { max-width: 620px; margin: 0 auto; }
+    h1 { font-family: Georgia, serif; font-weight: 600; font-size: 28px; margin: 0 0 12px; }
+    .card { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 24px; }
+    .screen[hidden] { display: none; }
+    .muted { color: var(--muted); font-size: 14px; }
+    label { display: block; font-weight: 600; margin: 16px 0 6px; }
+    input[type=text], input[type=number] { font: inherit; font-size: 18px; padding: 8px 10px;
+           border: 1px solid #999; border-radius: 4px; width: 140px; }
+    input:focus-visible, button:focus-visible { outline: 3px solid #999; outline-offset: 2px; }
+    button { font: inherit; font-weight: 600; font-size: 15px; padding: 9px 18px; border-radius: 4px;
+             border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; }
+    button:disabled { opacity: .4; cursor: default; }
+    button.secondary { background: #fff; color: var(--ink); }
+    .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+    .progress { height: 4px; background: var(--rule); border-radius: 2px; margin-bottom: 16px; }
+    .progress > div { height: 100%; background: var(--ink); border-radius: 2px; width: 0; transition: width .2s; }
+    .question { font-size: 17px; font-weight: 600; margin: 12px 0 0; }
+    .error { color: #a32d2d; font-size: 14px; min-height: 20px; margin-top: 6px; }
+    textarea { width: 100%; height: 140px; font-family: ui-monospace, monospace; font-size: 12px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+<main>
+
+  <!-- Start -->
+  <section id="screen-start" class="screen card">
+    <h1>How well can you read charts?</h1>
+    <p>You'll see 60 simple charts. In each one, two parts are marked <b>1</b> and <b>2</b>.</p>
+    <p>Your job: estimate <b>what percentage the smaller marked part is of the larger one</b>.
+       For example, if one is half the size of the other, answer 50.</p>
+    <p class="muted">Go with your gut. Don't measure the screen or use a calculator.
+       There's no time limit and no right/wrong feedback. Takes about 8 minutes.</p>
+    <label for="pid">Participant ID (given by the experimenter)</label>
+    <input id="pid" type="text" placeholder="P01" autocomplete="off">
+    <div class="error" id="pid-error"></div>
+    <div class="row"><button id="start-btn">Start</button></div>
+  </section>
+
+  <!-- Trial -->
+  <section id="screen-trial" class="screen card" hidden>
+    <div class="progress"><div id="progress-bar"></div></div>
+    <div class="muted" id="trial-count"></div>
+    <div id="chart"></div>
+    <p class="question">What percentage is the smaller marked part of the larger one?</p>
+    <form id="answer-form" class="row" autocomplete="off" novalidate>
+      <input id="answer" type="number" min="0" max="100" step="1" inputmode="numeric" aria-label="Your answer in percent">
+      <span>%</span>
+      <button type="submit">Next</button>
+    </form>
+    <div class="error" id="answer-error"></div>
+  </section>
+
+  <!-- Done -->
+  <section id="screen-done" class="screen card" hidden>
+    <h1>Done, thank you!</h1>
+    <p>Please download your results before closing this page.</p>
+    <div class="row">
+      <button id="download-btn">Download CSV</button>
+      <button id="copy-btn" class="secondary">Copy CSV</button>
+      <span class="muted" id="copy-msg"></span>
+    </div>
+    <textarea id="csv-box" readonly></textarea>
+  </section>
+
+</main>
+
 <script type="module">
+  import "./A3_datageneration.js";          // sets window.generateExperiment
+  import { renderChart } from "./A3_charts.js";
 
-import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+  const $ = (id) => document.getElementById(id);
+  const COLUMNS = ["participant_id", "trial_index", "condition", "true_percent",
+                   "reported_percent", "error", "response_time_ms", "values", "marked_indices"];
 
-console.log(d3);
+  let participantId = "";
+  let trials = [];
+  let results = [];
+  let current = 0;
+  let shownAt = 0;
 
+  // Cleveland & McGill (1984) error: log2(|reported - true| + 1/8), using whole
+  // percentages. An exact answer would give log2(1/8) = -3, so it is set to 0.
+  function log2Error(truePercent, reported) {
+    const t = Math.round(truePercent);
+    const r = Math.round(reported);
+    return r === t ? 0 : Math.log2(Math.abs(r - t) + 1 / 8);
+  }
+
+  function show(screen) {
+    for (const s of document.querySelectorAll(".screen")) s.hidden = s.id !== screen;
+  }
+
+  function showTrial() {
+    const trial = trials[current];
+    $("trial-count").textContent = `Trial ${current + 1} of ${trials.length}`;
+    $("progress-bar").style.width = `${(current / trials.length) * 100}%`;
+    renderChart($("chart"), trial);
+    $("answer").value = "";
+    $("answer-error").textContent = "";
+    $("answer").focus();
+    shownAt = performance.now();
+  }
+
+  // Save progress so an accidental refresh doesn't lose anything.
+  function saveProgress() {
+    try {
+      localStorage.setItem("a3-progress", JSON.stringify({ participantId, trials, results, current }));
+    } catch (e) { /* storage unavailable, carry on */ }
+  }
+
+  function toCsv() {
+    const esc = (v) => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
+    return [COLUMNS.join(","), ...results.map((r) => COLUMNS.map((c) => esc(r[c])).join(","))].join("\n");
+  }
+
+  function finish() {
+    $("progress-bar").style.width = "100%";
+    $("csv-box").value = toCsv();
+    show("screen-done");
+    try { localStorage.removeItem("a3-progress"); } catch (e) {}
+  }
+
+  $("start-btn").addEventListener("click", () => {
+    participantId = $("pid").value.trim();
+    if (!participantId) {
+      $("pid-error").textContent = "Enter a participant ID first";
+      return;
+    }
+    trials = window.generateExperiment();   // 60 shuffled trials
+    results = [];
+    current = 0;
+    show("screen-trial");
+    showTrial();
+  });
+  $("pid").addEventListener("input", () => { $("pid-error").textContent = ""; });
+  $("answer").addEventListener("input", () => { $("answer-error").textContent = ""; });
+
+  $("answer-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const raw = $("answer").value.trim();
+    const guess = Number(raw);
+    if (raw === "" || !Number.isInteger(guess) || guess < 0 || guess > 100) {
+      $("answer-error").textContent = "Enter a whole number from 0 to 100";
+      return;
+    }
+    const trial = trials[current];
+    results.push({
+      participant_id: participantId,
+      trial_index: current + 1,
+      condition: trial.chartType,
+      true_percent: trial.correctPercentage.toFixed(2),
+      reported_percent: guess,
+      error: log2Error(trial.correctPercentage, guess).toFixed(4),
+      response_time_ms: Math.round(performance.now() - shownAt),
+      values: trial.values.map((v) => v.toFixed(2)).join(";"),
+      marked_indices: trial.markedIndices.join(";"),
+    });
+    current++;
+    saveProgress();
+    if (current < trials.length) showTrial(); else finish();
+  });
+
+  $("download-btn").addEventListener("click", () => {
+    const blob = new Blob([toCsv()], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${participantId}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  $("copy-btn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(toCsv()); $("copy-msg").textContent = "Copied"; }
+    catch (e) { $("csv-box").select(); $("copy-msg").textContent = "Select all and copy from the box"; }
+  });
+
+  // Resume after a refresh, if a session was in progress.
+  try {
+    const saved = JSON.parse(localStorage.getItem("a3-progress") || "null");
+    if (saved && saved.current < saved.trials.length &&
+        confirm(`Resume ${saved.participantId}'s session at trial ${saved.current + 1}?`)) {
+      ({ participantId, trials, results, current } = saved);
+      show("screen-trial");
+      showTrial();
+    } else {
+      localStorage.removeItem("a3-progress");
+    }
+  } catch (e) {}
 </script>
+</body>
+</html>

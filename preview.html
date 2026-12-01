@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graphical Perception — Three Conditions</title>
+  <style>
+    :root {
+      --paper: #f4f2ed;
+      --card: #ffffff;
+      --ink: #222;
+      --muted: #6b6b6b;
+      --rule: #d9d6cf;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 40px 24px 64px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .lede b { color: var(--ink); }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #000; }
+    button:focus-visible { outline: 3px solid #999; outline-offset: 2px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      margin: 0;
+      padding: 18px 18px 10px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chart { width: 100%; }
+
+    .note {
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Graphical perception: three conditions</h1>
+        <p class="lede">
+          Each chart has two elements marked <b>1</b> and <b>2</b>. The task is to judge
+          what percentage the smaller is of the larger. Every panel is an independently
+          generated trial, as in the experiment.
+        </p>
+      </div>
+      <button id="new-trials" type="button">Generate new trials</button>
+    </header>
+
+    <section class="grid">
+      <figure class="card">
+        <figcaption>
+          <h2>Bar chart</h2>
+          <p>Common baseline; length and position encode the value.</p>
+        </figcaption>
+        <div class="chart" id="chart-bar"></div>
+      </figure>
+
+      <figure class="card">
+        <figcaption>
+          <h2>Pie chart</h2>
+          <p>Angle and arc length encode the value.</p>
+        </figcaption>
+        <div class="chart" id="chart-pie"></div>
+      </figure>
+
+      <figure class="card">
+        <figcaption>
+          <h2>Stacked bar chart</h2>
+          <p>Segments do not share a common baseline.</p>
+        </figcaption>
+        <div class="chart" id="chart-stacked"></div>
+      </figure>
+    </section>
+
+    <p class="note">
+      Grayscale only; no value labels, axes, or tooltips. Marks follow the
+      Cleveland &amp; McGill convention (thin line + number).
+    </p>
+  </main>
+
+  <script type="module">
+    // Importing for its side effect: it exposes window.generateExperiment.
+    import "./A3_datageneration.js";
+    import { renderChart } from "./A3_charts.js";
+
+    const panels = [
+      { type: "bar", selector: "#chart-bar" },
+      { type: "pie", selector: "#chart-pie" },
+      { type: "stacked-bar", selector: "#chart-stacked" },
+    ];
+
+    function draw() {
+      const trials = window.generateExperiment();
+
+      for (const panel of panels) {
+        const trial = trials.find((t) => t.chartType === panel.type);
+        renderChart(document.querySelector(panel.selector), trial);
+      }
+    }
+
+    document.getElementById("new-trials").addEventListener("click", draw);
+    draw();
+  </script>
+</body>
+</html>
