@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis</title>
+
+    <style>
+        :root {
+            color-scheme: light;
+            --accent: #433c78;
+            --accent-dark: #302956;
+            --ink: #252a32;
+            --line: #d7dce2;
+            --panel: #f0f3f6;
+            --task-panel: #e2e6eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            min-height: 100vh;
+            color: var(--ink);
+            background: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+        }
+
+        .experiment {
+            display: grid;
+            grid-template-columns: minmax(280px, 32.2%) minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: var(--panel);
+            border-right: 1px solid var(--line);
+        }
+
+        .task {
+            padding: 20px;
+            background: var(--task-panel);
+        }
+
+        .task-title {
+            margin: 0 0 7px;
+            color: var(--accent);
+            font-size: 16px;
+        }
+
+        .task-description {
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        .response {
+            padding: 20px;
+        }
+
+        .example {
+            display: none;
+        }
+
+        .example.active {
+            display: block;
+        }
+
+        .example h2 {
+            margin: 0 0 12px;
+            font-size: 20px;
+        }
+
+        .example p {
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        .button-row {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .button {
+            min-height: 38px;
+            padding: 0 14px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--accent);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .button-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .button-primary:hover:not(:disabled) {
+            background: var(--accent-dark);
+        }
+
+        .button:disabled {
+            color: #aeb6bf;
+            cursor: not-allowed;
+        }
+
+        .button-primary:disabled {
+            border-color: #e1e4e8;
+            background: #e1e4e8;
+            color: #9da5ae;
+        }
+
+        .visualization {
+            min-width: 0;
+            padding: 30px 34px;
+            overflow: auto;
+        }
+
+        .visualization img {
+            display: none;
+            width: 450px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .visualization img.active {
+            display: block;
+        }
+
+        /* Back to index button */
+        .back-button {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 10;
+            min-height: 38px;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: white;
+            color: var(--accent);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background: var(--panel);
+        }
+
+        .table-title {
+            margin: 0 0 15px;
+            color: var(--accent);
+            font-size: 22px;
+        }
+
+        .graphs-toggle-row {
+            padding: 80px 24px 0;
+        }
+
+        .graphs-panel {
+            margin: 20px 24px 0;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .graphs-panel h2,
+        .graphs-panel h3 {
+            margin: 0 0 12px;
+            color: var(--accent);
+        }
+
+        .graphs-panel .graph-examples-title {
+            margin-top: 24px;
+        }
+
+        .graphs-panel p {
+            margin: 0 0 16px;
+            line-height: 1.5;
+        }
+
+        .graph-placeholder {
+            display: grid;
+            min-height: 180px;
+            place-items: center;
+            padding: 20px;
+            border: 1px dashed #aeb6bf;
+            border-radius: 6px;
+            color: #59616b;
+            text-align: center;
+        }
+
+        #error-chart,
+        #raw-error-chart {
+            min-height: 420px;
+        }
+
+        #error-chart svg,
+        #raw-error-chart svg {
+            display: block;
+            width: 100%;
+            max-height: 420px;
+        }
+
+        .graph-examples {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .graph-examples figure {
+            min-width: 0;
+            margin: 0;
+        }
+
+        .graph-examples figcaption {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .graph-examples .graph-placeholder {
+            min-height: 140px;
+        }
+
+        .graph-examples .graph-placeholder img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .table-container {
+            padding-top: 24px;
+        }
+
+        th {
+            background: var(--panel);
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        th:hover {
+            background: var(--task-panel);
+        }
+
+        th .sort-indicator {
+            margin-left: 6px;
+            color: var(--accent);
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            padding: 80px 24px 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            text-align: left;
+        }
+
+        th {
+            background: var(--panel);
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 640px) {
+            .experiment {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto minmax(360px, 1fr);
+            }
+
+            .sidebar {
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .task {
+                padding: 18px 20px;
+            }
+
+            .response {
+                padding: 16px 20px 18px;
+            }
+
+            .button-row {
+                margin-top: 12px;
+            }
+
+            .visualization {
+                padding: 24px 20px;
+            }
+
+            .table-container {
+                padding: 24px 12px 20px;
+            }
+
+            .graphs-toggle-row {
+                padding: 75px 12px 0;
+            }
+
+            .graphs-panel {
+                margin: 16px 12px 0;
+                padding: 16px;
+            }
+
+            .graph-examples {
+                grid-template-columns: 1fr;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="back-button" onclick="window.location.href='index.html'">
+        Back
+    </button>
+
+    <div class="graphs-toggle-row">
+        <button
+            class="button button-primary"
+            id="toggle-graphs"
+            type="button"
+            aria-controls="graphs-panel"
+            aria-expanded="false">
+            Show graphs
+        </button>
+    </div>
+
+    <section class="graphs-panel" id="graphs-panel" aria-labelledby="graphs-title" hidden>
+        <h2 id="graphs-title">Required analysis figures</h2>
+        <p>
+            Ranked average log2 error by visualization, with bootstrapped 95% confidence intervals.
+        </p>
+        <div class="graph-placeholder" id="error-chart"></div>
+
+        <h3 class="graph-examples-title">Exact matches retain -3</h3>
+        <p>
+            This alternative graph keeps exact-match log2 errors at -3 when calculating the means and confidence intervals. The response table continues to show exact-match errors as 0.
+        </p>
+        <div class="graph-placeholder" id="raw-error-chart"></div>
+
+        <h3 class="graph-examples-title">Examples from the experiment</h3>
+        <div class="graph-examples">
+            <figure>
+                <figcaption>Dot chart</figcaption>
+                <div class="graph-placeholder" id="dot-chart-example"><img src="img/dots.png"></div>
+            </figure>
+            <figure>
+                <figcaption>Stacked-Bar chart</figcaption>
+                <div class="graph-placeholder" id="bar-chart-example"><img src="img/bar.png"></div>
+            </figure>
+            <figure>
+                <figcaption>Square chart</figcaption>
+                <div class="graph-placeholder" id="square-chart-example"><img src="img/squares.png"></div>
+            </figure>
+        </div>
+    </section>
+
+    <script>
+        const graphsPanel = document.getElementById("graphs-panel");
+        const graphsToggle = document.getElementById("toggle-graphs");
+
+        graphsToggle.addEventListener("click", () => {
+            const isExpanded = graphsToggle.getAttribute("aria-expanded") === "true";
+            graphsPanel.hidden = isExpanded;
+            graphsToggle.setAttribute("aria-expanded", String(!isExpanded));
+            graphsToggle.textContent = isExpanded ? "Show graphs" : "Hide graphs";
+        });
+    </script>
+
+    <div class="table-container">
+        <h2 class="table-title">All Responses</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Visualization</th>
+                    <th>True Percent</th>
+                    <th>Reported Percent</th>
+                    <th>Log Error</th>
+                </tr>
+            </thead>
+            <tbody id="responses-table">
+            </tbody>
+        </table>
+    </div>
+
+    <script type="module">
+        import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+
+        function renderLog2ErrorChart(responses, chartSelector, valueKey, chartTitle) {
+            const chartHost = d3.select(chartSelector);
+            chartHost.selectAll("*").remove();
+            chartHost.attr("title", chartTitle);
+
+            if (!responses.length) {
+                chartHost.text("No responses are available yet.");
+                return;
+            }
+
+            const labelNames = {
+                dot: "Dot chart",
+                bar: "Bar chart",
+                square: "Square chart"
+            };
+
+            const valuesByType = d3.rollups(
+                responses,
+                rows => rows.map(row => row[valueKey]),
+                row => row.vis
+            ).map(([vis, values]) => ({
+                vis,
+                label: labelNames[vis] || vis,
+                values,
+                mean: d3.mean(values)
+            })).sort((a, b) => d3.ascending(a.mean, b.mean));
+
+            const bootstrapCount = 2000;
+            valuesByType.forEach(group => {
+                const bootstrapMeans = [];
+                for (let i = 0; i < bootstrapCount; i++) {
+                    let total = 0;
+                    for (let j = 0; j < group.values.length; j++) {
+                        total += group.values[Math.floor(Math.random() * group.values.length)];
+                    }
+                    bootstrapMeans.push(total / group.values.length);
+                }
+                bootstrapMeans.sort(d3.ascending);
+                group.low = bootstrapMeans[Math.floor(bootstrapMeans.length * 0.025)];
+                group.high = bootstrapMeans[Math.floor(bootstrapMeans.length * 0.975)];
+            });
+
+            const width = 900;
+            const height = 420;
+            const margin = { top: 30, right: 30, bottom: 75, left: 70 };
+
+            const svg = chartHost
+                .append("svg")
+                .attr("viewBox", `0 0 ${width} ${height}`)
+                .attr("role", "img")
+                .attr("aria-label", chartTitle);
+
+            const x = d3.scaleBand()
+                .domain(valuesByType.map(group => group.label))
+                .range([margin.left, width - margin.right])
+                .padding(0.35);
+
+            const allValues = valuesByType.flatMap(group => [group.low, group.high, group.mean]);
+            const yExtent = d3.extent(allValues);
+            const yPadding = Math.max((yExtent[1] - yExtent[0]) * 0.12, 0.25);
+            const y = d3.scaleLinear()
+                .domain([yExtent[0] - yPadding, yExtent[1] + yPadding])
+                .nice()
+                .range([height - margin.bottom, margin.top]);
+
+            const yAxis = d3.axisLeft(y).ticks(8);
+            svg.append("g")
+                .attr("transform", `translate(${margin.left},0)`)
+                .call(yAxis)
+                .call(g => g.select(".domain").remove())
+                .call(g => g.selectAll(".tick line").attr("stroke", "#d7dce2"))
+                .call(g => g.selectAll(".tick text").attr("fill", "#59616b"));
+
+            svg.append("g")
+                .attr("transform", `translate(0,${height - margin.bottom})`)
+                .call(d3.axisBottom(x).tickSize(0))
+                .call(g => g.select(".domain").remove())
+                .call(g => g.selectAll(".tick text")
+                    .attr("fill", "#252a32")
+                    .attr("font-size", "14px"));
+
+            svg.append("text")
+                .attr("x", margin.left)
+                .attr("y", 16)
+                .attr("fill", "#252a32")
+                .attr("font-weight", "600")
+                .text("Average log2 error (lower is better)");
+
+            svg.append("g")
+                .selectAll("line")
+                .data(valuesByType)
+                .join("line")
+                .attr("x1", group => x(group.label) + x.bandwidth() / 2)
+                .attr("x2", group => x(group.label) + x.bandwidth() / 2)
+                .attr("y1", group => y(group.low))
+                .attr("y2", group => y(group.high))
+                .attr("stroke", "#433c78")
+                .attr("stroke-width", 3);
+
+            svg.append("g")
+                .selectAll("line")
+                .data(valuesByType)
+                .join("line")
+                .attr("x1", group => x(group.label) + x.bandwidth() / 2 - 8)
+                .attr("x2", group => x(group.label) + x.bandwidth() / 2 + 8)
+                .attr("y1", group => y(group.low))
+                .attr("y2", group => y(group.low))
+                .attr("stroke", "#433c78")
+                .attr("stroke-width", 2);
+
+            svg.append("g")
+                .selectAll("line")
+                .data(valuesByType)
+                .join("line")
+                .attr("x1", group => x(group.label) + x.bandwidth() / 2 - 8)
+                .attr("x2", group => x(group.label) + x.bandwidth() / 2 + 8)
+                .attr("y1", group => y(group.high))
+                .attr("y2", group => y(group.high))
+                .attr("stroke", "#433c78")
+                .attr("stroke-width", 2);
+
+            svg.append("g")
+                .selectAll("circle")
+                .data(valuesByType)
+                .join("circle")
+                .attr("cx", group => x(group.label) + x.bandwidth() / 2)
+                .attr("cy", group => y(group.mean))
+                .attr("r", 7)
+                .attr("fill", "#433c78")
+                .attr("stroke", "#fff")
+                .attr("stroke-width", 2)
+                .append("title")
+                .text(group =>
+                    `${group.label}: mean ${group.mean.toFixed(2)}, 95% CI ${group.low.toFixed(2)} to ${group.high.toFixed(2)}`
+                );
+        }
+
+        async function getResponsesWithLogErrors() {
+            let responses;
+            try {
+                const { getResponses } = await import("./supabase.js");
+                responses = await getResponses();
+            } catch (error) {
+                console.error("Could not load graph response data:", error);
+                d3.selectAll("#error-chart, #raw-error-chart")
+                    .text(`Could not load response data: ${error.message}`);
+                return;
+            }
+
+            responses.forEach(response => {
+                // Calculate log error
+                response.logError = Math.log2(
+                    Math.abs(response.reportedPercent - response.truePercent) + (1 / 8)
+                );
+                response.rawLogError = response.logError;
+                if (response.logError === -3) {
+                    response.logError = 0;
+                }
+            });
+
+            const columns = [
+                { key: "vis", label: "Visualization", type: "string" },
+                { key: "truePercent", label: "True Percent", type: "number" },
+                { key: "reportedPercent", label: "Reported Percent", type: "number" },
+                { key: "logError", label: "Log Error", type: "number" }
+            ];
+
+            const table = document.querySelector("table");
+            const tbody = document.getElementById("responses-table");
+            const headerRow = table.querySelector("thead tr");
+
+            let sortColumn = null;
+            let sortAscending = true;
+
+            // Make headers clickable and add sort indicators
+            columns.forEach((column, index) => {
+                const header = headerRow.children[index];
+                header.innerHTML = `${column.label} <span class="sort-indicator"></span>`;
+
+                header.addEventListener("click", () => {
+                    if (sortColumn === column.key) {
+                        sortAscending = !sortAscending;
+                    } else {
+                        sortColumn = column.key;
+                        sortAscending = true;
+                    }
+
+                    // Update sort indicators
+                    columns.forEach((col, i) => {
+                        const indicator = headerRow.children[i].querySelector(".sort-indicator");
+                        indicator.textContent = "";
+
+                        if (col.key === sortColumn) {
+                            indicator.textContent = sortAscending ? "▲" : "▼";
+                        }
+                    });
+
+                    // Sort responses
+                    responses.sort((a, b) => {
+                        let valueA = a[column.key];
+                        let valueB = b[column.key];
+
+                        if (column.type === "number") {
+                            valueA = Number(valueA);
+                            valueB = Number(valueB);
+                        } else {
+                            valueA = String(valueA).toLowerCase();
+                            valueB = String(valueB).toLowerCase();
+                        }
+
+                        if (valueA < valueB) return sortAscending ? -1 : 1;
+                        if (valueA > valueB) return sortAscending ? 1 : -1;
+                        return 0;
+                    });
+
+                    renderTable();
+                });
+            });
+
+            function renderTable() {
+                tbody.innerHTML = "";
+
+                responses.forEach(response => {
+                    const row = document.createElement("tr");
+
+                    [
+                        response.vis,
+                        Number(response.truePercent).toFixed(2),
+                        Number(response.reportedPercent).toFixed(2),
+                        Number(response.logError).toFixed(2)
+                    ].forEach(value => {
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        row.appendChild(cell);
+                    });
+
+                    tbody.appendChild(row);
+                });
+            }
+
+            renderTable();
+            renderLog2ErrorChart(
+                responses,
+                "#error-chart",
+                "logError",
+                "Ranked average log2 error with exact matches set to 0 and bootstrapped 95% confidence intervals"
+            );
+            renderLog2ErrorChart(
+                responses,
+                "#raw-error-chart",
+                "rawLogError",
+                "Ranked average log2 error with exact matches kept at -3 and bootstrapped 95% confidence intervals"
+            );
+        }
+
+        getResponsesWithLogErrors();
+    </script>
+
+</body>
+</html>
