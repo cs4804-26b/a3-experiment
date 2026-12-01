@@ -81,7 +81,9 @@ Our **hypothesis was not supported** by the analysis: the addition of color did 
   - API also includes a token that can be used to validate that the submission was completed in under 6 hours, using a SHA-3 checksum.
   
 ## **Design Achievements**
-
+- Plots are made with color scales and d3 does not have a built-in colorbar display for plots. Instead, we added repeating rectangles of color to create a color scale for the user to answer questions more easily
+- Questions about the plots use both clicking on dots in the plot as well as entering in a number so we could ask a broader range of questions in an intuitive way for the user
+- Plot color scales are randomized so that the user doesn't see only one gradient scale and one rainbow scale to better test our hypothesis
 
 ---
 ## References:
