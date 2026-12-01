@@ -43,7 +43,7 @@ Color does have an impact on a user’s ability to distinguish mins/maxes/averag
 * Calculations/analysis done in spreadsheet (data/analysis.csv)
 
 ### Metrics:
-* Raw error (percentage points): the gap between the clicked point's value and the true valye (0 if the right value was clicked)
+* Raw error (percentage points): the gap between the clicked point's value and the true value (0 if the right value was clicked)
 * Log2 error: set to 0 when the raw error is exactly 0
 * Click accuracy: 1 if the clicked value equals the true extreme (value equality, so ties count as correct).
 * Confidence intervals: bootstrapped 95% intervals
@@ -78,7 +78,8 @@ Our **hypothesis was not supported** by the analysis: the addition of color did 
 - Deployment using cloud provider [Fastly](https://www.fastly.com/), to both serve the page and store data
 - Created api that makes each 'random' run through the survey deterministic, using a psuedorandom number generator ([PRNG](https://en.wikipedia.org/wiki/Pseudorandom_number_generator))
   - API returns a 128 bit seed used by the client to generate random numbers when the survey is started. The client uses [this implementation of the sfc32 PRNG](https://github.com/bryc/code/blob/master/jshash/PRNGs.md#sfc32) to then generate data points, and the task type order within each visualization section
-  - API also includes a token that can be used to validate that the submission was completed in under 6 hours, using a SHA-3 checksum.
+- API includes a token that can be used to validate that the submission was completed in under 6 hours, using a SHA-3 checksum.
+  - Hash is generated from the a (32 bit, in standard base64) secret key, and the string "a3-survey-v1|*64 bit seed in base16*.*start time in UNIX Seconds*|*participant name*"
   
 ## **Design Achievements**
 - Plots are made with color scales and d3 does not have a built-in colorbar display for plots. Instead, we added repeating rectangles of color to create a color scale for the user to answer questions more easily
@@ -92,4 +93,3 @@ Our **hypothesis was not supported** by the analysis: the addition of color did 
 * Hong, Witt & Szafir 2022: https://arxiv.org/abs/2108.03766
 * Kim & Heer 2018: https://idl.cs.washington.edu/files/2018-TaskDataEffectiveness-EuroVis.pdf
 * Liu & Heer 2018: https://idl.cs.washington.edu/files/2018-QuantitativeColor-CHI.pdf
-* 
