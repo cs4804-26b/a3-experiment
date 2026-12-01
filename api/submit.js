@@ -1,6 +1,6 @@
 import { MongoClient } from 'mongodb';
 
-const VIS_IDS = ['bubble', 'treemap', 'pie'];
+const VIS_IDS = ['bubble', 'tree', 'pie'];
 
 let client;
 async function getDb() {
