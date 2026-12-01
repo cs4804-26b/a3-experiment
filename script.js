@@ -142,33 +142,56 @@ function shuffle(array) {
 // ========================================
 // DATA GENERATION
 // ========================================
+const CHART_CONFIG = {
+    bar:     { stacks: 1, valuesPerStack: 5 },
+    pie:     { stacks: 1, valuesPerStack: 5 },
+    stacked: { stacks: 2, valuesPerStack: 5 }
+};
 
-// Prototype stimulus generation.
-// Replace with your group's finalized research methodology.
+const MIN_VALUE = 3;
+
+// Lower bound for the larger marked value
+const MIN_LARGER_VALUE = 20;
+
+function randomValue(min, max) {
+
+    // One decimal place gives smooth variation without long floats.
+    return Math.round(
+        (min + Math.random() * (max - min)) * 10
+    ) / 10;
+
+}
 
 function generateData(chartType, targetPercentage) {
 
-    const numberOfPoints = 6;
+    const { stacks, valuesPerStack } = CHART_CONFIG[chartType];
 
-    const data = Array.from(
-        { length: numberOfPoints },
-        (_, index) => ({
-            id: index,
-            value: randomInteger(10, 100),
-            marked: false
-        })
-    );
+    const data = [];
+
+    for (let stack = 0; stack < stacks; stack++) {
+
+        for (let position = 0; position < valuesPerStack; position++) {
+
+            data.push({
+                id: data.length,
+                stack: stack,
+                position: position,
+                value: randomValue(MIN_VALUE, 100),
+                marked: false
+            });
+
+        }
+
+    }
 
     let markedIndices;
 
     if (chartType === "stacked") {
 
-        // Select non-bottom segments from different stacks.
-
-        markedIndices = [
-            randomInteger(1, 2),
-            randomInteger(4, 5)
-        ];
+        markedIndices = [0, 1].map(stack =>
+            stack * valuesPerStack +
+            randomInteger(1, valuesPerStack - 1)
+        );
 
     } else {
 
@@ -178,7 +201,15 @@ function generateData(chartType, targetPercentage) {
 
     }
 
-    const largerValue = randomInteger(50, 100);
+    // picks larger value so smaller one stays less than min value
+    const largerMin = Math.ceil(
+        Math.max(
+            MIN_LARGER_VALUE,
+            MIN_VALUE * 100 / targetPercentage
+        ) * 10
+    ) / 10;
+
+    const largerValue = randomValue(largerMin, 100);
 
     const smallerValue =
         largerValue * targetPercentage / 100;
@@ -188,11 +219,10 @@ function generateData(chartType, targetPercentage) {
         smallerValue
     ]);
 
-    data[markedIndices[0]].value = markedValues[0];
-    data[markedIndices[1]].value = markedValues[1];
-
-    data[markedIndices[0]].marked = true;
-    data[markedIndices[1]].marked = true;
+    markedIndices.forEach((index, i) => {
+        data[index].value = markedValues[i];
+        data[index].marked = true;
+    });
 
     return data;
 
@@ -202,45 +232,40 @@ function generateData(chartType, targetPercentage) {
 // ========================================
 // GENERATE ALL TRIALS
 // ========================================
+const MIN_PERCENT = 5;
+const MAX_PERCENT = 95;
+
+function generateTargetPercentages(count) {
+
+    const span = MAX_PERCENT - MIN_PERCENT + 1;
+
+    const edges = Array.from(
+        { length: count + 1 },
+        (_, i) => Math.round(MIN_PERCENT + span * i / count)
+    );
+
+    return edges.slice(0, -1).map((start, i) =>
+        randomInteger(start, edges[i + 1] - 1)
+    );
+
+}
 
 function generateTrials() {
 
     const generatedTrials = [];
 
-    // Cover percentages from 5% to 95%.
-    // Repeat 50% to produce 20 trials per condition.
-
-    const percentages = [
-        5, 10, 15, 20, 25,
-        30, 35, 40, 45, 50,
-        55, 60, 65, 70, 75,
-        80, 85, 90, 95, 50
-    ];
-
     CHART_TYPES.forEach(chartType => {
 
-        percentages.forEach(percentage => {
+        generateTargetPercentages(TRIALS_PER_TYPE)
+            .forEach(percentage => {
 
-            const data = generateData(
-                chartType,
-                percentage
-            );
+                generatedTrials.push({
+                    chartType: chartType,
+                    data: generateData(chartType, percentage),
+                    truePercentage: percentage
+                });
 
-            const markedValues = data
-                .filter(d => d.marked)
-                .map(d => d.value);
-
-            const truePercentage =
-                Math.min(...markedValues) /
-                Math.max(...markedValues) * 100;
-
-            generatedTrials.push({
-                chartType: chartType,
-                data: data,
-                truePercentage: truePercentage
             });
-
-        });
 
     });
 
@@ -529,10 +554,8 @@ function drawStackedBarChart(data) {
 
     const svg = createSVG();
 
-    const groups = [
-        data.slice(0, 3),
-        data.slice(3, 6)
-    ];
+    const groups = d3.groups(data, d => d.stack)
+        .map(([, items]) => items);
 
     const maxTotal = d3.max(
         groups,
@@ -754,6 +777,17 @@ function finishExperiment() {
 // ========================================
 // DOWNLOAD CSV
 // ========================================
+function csvEscape(value) {
+
+    const text = String(value);
+
+    if (/[",\r\n]/.test(text)) {
+        return `"${text.replace(/"/g, '""')}"`;
+    }
+
+    return text;
+
+}
 
 function downloadCSV() {
 
@@ -790,9 +824,9 @@ function downloadCSV() {
 
     const csvContent = [
 
-        headers.join(","),
+        headers.map(csvEscape).join(","),
 
-        ...rows.map(row => row.join(","))
+        ...rows.map(row => row.map(csvEscape).join(","))
 
     ].join("\n");
 
@@ -807,8 +841,11 @@ function downloadCSV() {
 
     link.href = url;
 
+    const safeId =
+        participantId.replace(/[^a-zA-Z0-9_-]+/g, "_");
+
     link.download =
-        `perception-lab-${participantId}.csv`;
+        `perception-lab-${safeId}.csv`;
 
     document.body.appendChild(link);
 
