@@ -67,8 +67,10 @@
 <div id="doneModal" class="overlay hidden">
   <div class="modal">
     <h2>All done — thank you!</h2>
+    <p id="submitStatus" class="muted">Saving your responses…</p>
+    <button id="retryBtn" class="hidden">Try again</button>
   </div>
-</div> 
+</div>
 
 <script type="module">
 
@@ -146,14 +148,34 @@ $('answerForm').onsubmit = e => {
   state.index < state.trials.length ? showTrial() : finish();
 };
 
-// TODO
-// CSV or Integrate express & MongoDB / External DB
+
+async function submitResults() {
+  const status = $('submitStatus');
+  $('retryBtn').classList.add('hidden');
+  status.textContent = 'Saving your responses…';
+
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ participant_id: state.id, results: state.results }),
+    });
+    if (!res.ok) throw new Error(`Server returned ${res.status}`);
+    status.textContent = 'Your responses were saved. You can close this page.';
+  } catch (err) {
+    console.error(err);
+    status.textContent = 'We could not save your responses. Please try again.';
+    $('retryBtn').classList.remove('hidden');
+  }
+}
 
 function finish() {
   $('progressBar').style.width = '100%';
   $('doneModal').classList.remove('hidden');
-  // TODO: send state.results to mongo
+  submitResults();
 }
+
+$('retryBtn').onclick = submitResults;
 
 </script>
 </body>
