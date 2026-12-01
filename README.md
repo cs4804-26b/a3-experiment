@@ -1,113 +1,64 @@
-Assignment 3 - Replicating a Classic Experiment  
-===
+# Assignment 3 - Experiment
 
-For the scope of this project, assume the role of a scientist who runs experiments for a living.
+Team Members: William Hanlon, Jack Hagerty, John Perveiler, Cole Lentini  
+Project link: https://Wjhanlon.github.io/a3-experiment/
 
-For example: 
+We wanted to see how chart type affects how accurately people can judge the ratio between two values. We chose regular bar charts, stacked bar charts, and pie charts because all three can display the same kind of data while giving viewers different ways to compare values. Additionally, these visualizations are extremely popular and recognizable. By choosing these three visualizations we can test exactly how much better each of them are. We expected the regular bar chart to have the lowest error because its bars start at a shared baseline and can be compared side by side.
 
-Q: How do we know that bar charts are "better" than pie charts?  
-A: Controlled experiments!
+## Experiment Setup
 
-In this assignment you'll implement a simple controlled experiment using some of the visualizations you’ve been building in this class. 
-You'll need to develop support code for the experiment sequence, results file output, and other experiment components. 
-(These are all simple with Javascript buttons and forms.)
-The main goals for you are to a) test at least three competing visualizations or experiment conditions, b) implement data/stimuli generation and error calculation functions (if following the baseline, use Cleveland and McGill's 1984 paper and Heer and Bostock's 2010 replication), c) run the experiment with 10 participants (or equivalent number of trials), and d) do basic analysis and reporting of the results.
+On each trial, participants saw one chart with two values marked by black dots. They estimated the smaller marked value as a percentage of the larger one and clicked Next. For example, if the marked values were 12 and 30, the correct answer would be 40%.
 
-For this assignment you should aim to write everything from scratch. For experimentation it is often necessary to control all elements of the chart.
-You should definitely *reference* demo programs from books or the web, and if you do please provide a References section with links at the end of your Readme.
+Each of our 10 participants completed 60 trials, with 20 of each chart. We shuffled the order of trials at the start, so participants saw a mix of chart types, instead of all of the same in a row.
 
-Going Beyond Cleveland-McGill
----
+### Data Generation
 
-Several have expressed interest in conducting surveys of various sorts. I encourage you to move beyond Cleveland and McGill if you can think of other interesting visualization experiment designs and corresponding analyses. 
+Each visualization type was chosen at random for each trial. The number of groups in each trial is randomly generated between [5, 10]. All groups add up to 100, with each group value being randomly generated using normalized fair and random weights. Two different chart elements were then randomly selected to be marked.
 
-You might study how people interpret COVID visualizations or design an experiment on shapes or color, for example.
-If you decide to go in a custom route, do plan to sync with staff so we can help you set acceptable parameters that would be fair to folks following the original route.
+### Error
 
-(Basically, we still want you to do a multi-trial study with each participant, to raise the chance that you get solid results.)
+We divided the smaller marked value by the larger marked value and multiplied by 100 to get the true percentage. We measured estimation error using the Cleveland and McGill formula, `log₂(|reported percentage − true percentage| + 0.125)`. We kept the true percentage at full decimal precision and recorded an error of zero for an exact match.
 
-How you measure "error" and similar facets also matter. But you can't go wrong with finding a good visualization study online to start from :)
+## Results and Conclusion
 
-Requirements
----
+The regular bar chart had the lowest mean log₂ error, followed by the stacked bar chart and then the pie chart.
 
-- Look over Cleveland and McGill's original experiment (see the section below) and [watch this video](https://www.loom.com/share/636660b72d00436a8ae910f91d67a0c7) to get a sense of the experiment structure and where your visualizations will go.
-- When viewing the example experiment video, note the following:
-    - Trials are in random order.  
-    - Each trial has a randomly generated set of 5-10 data points.  
-    - Two of these data points are marked.  
-    - (Note: the experiment UI and User Experience could be better. Plenty of design achievements here).
-- Implement the data generation code **as described in the Cleveland & McGill and Heer & Bostock papers**. 
-    - The goal is to generate a set of random datapoints (usually 5 or 10, with values be between 0 and 100) and to mark two of them for comparison in the trial. 
-- Add 3 visualizations (i.e. conditions) to your experiment. When you are adding these visualizations, think about *why* these visualizations are interesting to test. In other words, keep in mind a *testable hypothesis* for each of the added visualization. Some good options include bar charts, pie charts, stacked-bar charts, and treemaps. You can also rotate your bar chart to be horizontal or upside-down as one of your conditions. You are encouraged to test unorthodox charts -- radar charts come to mind, but there are MANY possibilities here-- feel free to be creative!
-    - Follow the style from Cleveland and McGill closely (e.g. no color, simple lines) unless you are specifically testing a hypothesis (e.g. color versus no color). Pay attention to spacing between elements like bars. Do not mark bars for comparison using color-- this makes the perceptual task too easy.
-- After each trial, implement code that grades and stores participant’s responses.
-- At the end of the experiment, to get the data, one easy option use Javascript to show the data from the current experiment\* (i.e. a comma separated list in a text box) and copy it into your master datafile. See the Background section below for an example of what this file should look like. (\*Alternately implement a server, if you're experienced with that sort of thing.)
+![Error Chart](./img/master-results.png)
 
-** DATA SCIENTISTS! IT IS YOUR TIME TO SHINE **
+The regular bar chart’s shared baseline makes it possible to compare the heights of the two marked bars side by side. In the stacked bar chart, the marked segments start at different heights, so participants have to judge each segment’s length on its own. In the pie chart, participants compare the sizes of two slices, which can be in different parts of the circle.
 
-- Figure out how to calculate "Error", the difference between the true percentage and the reported percentage.
-- Scale this error using Cleveland and McGill’s log-base-2 error equation. For details, see the background section (there’s a figure with the equation). This becomes your “Error” column in the output. Make sure you use whole percentages (not decimal) in the log-base-2 equation. Make sure you handle the case of when a person gets the exact percentage correct (log-base-2 of 1/8 is -3, it is better to set this to 0). 
-- Run your experiment with 10 or more participants, or-- make sure you get at least 200 trials **per visualization type** in total.  
-    - Grab friends or people in the class.   
-    - Run at least 20 trials per visualization type, per participant. This is to ensure that you cover the range of possible answers (e.g. 5%, 10%, ..., 95%)
-- Make sure to save the resulting CSV after each participant. Compile the results into a master csv file (all participants, all trials).
-- Produce a README with figures that shows the visualizations you tested and results, ordered by best performance to worst performance. Follow the modern Cleveland-McGill figure below -- though note that using names instead of icons is fine.
-- To obtain the ranking, calculate and report the average log2Error for each visualization across all trials and participants. This should be straightforward to do in a spreadsheet.
-- Use Bootstrapped 95\% confidence intervals for your error upper and lower bounds. Include these in your figures. Bootstrapped confidence intervals are easily implemented in R + ggplot2 using the `stat_summary` geom. You can also use Excel, Python, or many many other tools. Bootstrapped 95% CIs are **very** useful in modern experiment practice.
-- Include example images of each visualization as they appeared in your experiment (i.e. if you used a pie chart show the actual pie chart you used in the experiment along with the markings, not an example from Google Images).
+The regular bar chart’s performance supports our hypothesis. The bar-versus-pie result also follows the general pattern reported by Cleveland and McGill and by Heer and Bostock. In our experiment, the regular bar chart was the most accurate option on average for estimating how large one value was relative to another.
 
-## General Requirements
+These results make sense, if you think about it. With the bar chart, you can pretty easily compare sizes horizontally. With a stacked bar chart, it's a bit harder, as there is a degree of separation, and you're not able to compare the height side by side. And finally the pie chart, not only are the sections not necessarily next to one another, but they also can be rotated, which makes it even more difficult to compare. This is why pie charts are often accompanied by percentage labels, and bar charts are one of the better tools for very specific visual comparisons.
 
-1. Your code should be forked from the GitHub repo and published with GitHub Pages.
-2. Your project should use d3 to build visualizations.
-3. Your writeup (readme.md in the repo) should contain the following:
+## Chart Examples
 
-- Working link to the experiment hosted on GitHub Pages or some other site.
-- Concise description and screenshot of your experiment.
-- Description of the technical achievements you attempted with this project.
-- Description of the design achievements you attempted with this project.
+### Bar Chart
 
-Background
----
+![Bar Chart](./img/bar-chart.png)
 
-In 1984, William Cleveland and Robert McGill published the results of several controlled experiments that pitted bar charts against pies and stacked-bar variants. 
-Their paper, [Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods](https://doi.org/10.1080/01621459.1984.10478080) (Journal of the American Statistical Association, 1984), is considered a key paper in data visualization.
-Heer and Bostock replicated it online in 2010: [Crowdsourcing Graphical Perception](https://doi.org/10.1145/1753326.1753357) (CHI 2010).
-In particular, they ran a psychology-style experiment where users were shown a series of randomly-generated charts with two graphical elements marked like this:
+### Stacked Bar Chart
 
-![cleveland bar chart](img/cleveland-bar.png)
+![Stacked Bar Chart](./img/stacked-bar-chart.png)
 
-Participants were then asked, "What percentage is the smaller of the larger?". 
-This was repeated hundreds of time with varying data and charts. 
-By the end of the study, Cleveland and McGill had amassed a large dataset that looked like this:
+### Pie Chart
 
-![cleveland table](img/cleveland-table.png)
+![Pie Chart](./img/pie-chart.png)
 
-__Log-base-2 or "cm-error"__: The true percent is the actual percentage of the smaller to the larger, while the reported percent is what participants reported. 
-Cleveland and McGill recognized that their analyses would be biased if they took `abs(ReportedPercent – TruePercent)` as their score for error. 
-To compensate, they came up with a logarithmic scale for error with this equation:
+### Technical Achievements
 
-![cleveland equation](img/cleveland-equation.png)
+- **Shared D3 chart code.** All three chart types use the same data-generation and marking logic. The chart code returns the two values it marked, so the experiment scores each response against the pair the participant actually saw.
+- **Balanced, randomized trials.** We schedule 20 trials per chart type and shuffle their order for each session. The page validates that the estimate is between 0 and 100, records it, and then draws the next chart.
+- **Automatic scoring and CSV export.** The experiment calculates log₂ error as answers are submitted. Each session gets a randomly generated participant ID, and participants can view, copy, or download their results as a CSV.
+- **Personal results summary.** After the final trial, the site displays each participant’s average log₂ error for the regular bar, stacked bar, and pie charts.
 
-You’ll be implementing this error score as part of the lab. 
-(Hint: it’s not a trick question, this is just to familiarize you with the experiment protocol). 
-With this Cleveland-McGill error score you can better compare the performance of the charts you test to figure out which one performs the best.
+### Design Achievements
 
-As a baseline, compare your average Error scores to the following chart, which include both Cleveland and McGill’s results as well as more recent extensions of this experiment (lower error indicates better performance, and error bars are bootstrapped [95% confidence intervals](https://en.wikipedia.org/wiki/Confidence_interval)):
+- **Consistent chart styling.** We used black outlines, white fills, and two black dots across all three chart types. Participants could find the values they needed to compare the same way on every trial.
+- **Simplified axes.** We removed intermediate vertical tick marks from the regular and stacked bar charts to keep the focus on the marked shapes.
+- **Clear trial progression.** The prompt and answer field stay in the same place as the chart changes. A trial counter shows how far along the participant is, and the answer field clears and regains focus after each submission.
+- **Visual progress bar.** We added a progress bar below the trial counter. It fills after each submitted answer so participants can see how close they are to finishing.
 
-![cleveland results](img/cleveland-results.png)
+## Limitations
 
-GitHub Details
----
-
-- [Fork the GitHub repository](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo). You now have a copy associated with your username.
-- Make changes to index.html to fulfill the project requirements.
-- Turn on GitHub Pages for your fork and publish from the `main` branch (Settings → Pages; see [configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)).
-- Edit this README.md with a link to your GitHub Pages site, e.g. https://YourUsernameGoesHere.github.io/a3-experiment/
-- Replace this file (README.md) with your writeup and Design/Technical achievements.
-- To submit, make a [pull request from your fork](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork) on the original repository.
-- Name your submission using the following scheme: 
-```
-a3-FirstLastnameMember1-FirstLastnameMember2-FirstLastnameMember3-...
-```
+We balanced the number of trials per chart type. Because we generated the values and marked pairs independently for each trial, one chart type could receive more comparisons at ratios that were easier to estimate. A follow-up experiment could use the same datasets and marked pairs across all three chart types to help control for that difference.
