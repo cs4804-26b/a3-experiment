@@ -1,11 +1,12 @@
-// ratios found in G&M paper, and with the posted requirements
-export const RATIOS = [17.8, 26.1, 38.3, 56.2, 82.5];
+// Constrains form the referenced paper
 const MIN_VALUE = 3;
 const MAX_VALUE = 100;
 const MIN_GAP = 0.5; // gap between the selected numbers, changed form .1 in the paper
 
 // generate random number between the values
-const rand = (low, high) => low + Math.random() * (high - low);
+const rand = (low, high) => low + Math.random() * (high - low);4
+
+const round3 = x => Math.round(x * 1000) / 1000;
 
 // shuffle arrays fucntion
 export function shuffle(array) {
@@ -18,32 +19,26 @@ export function shuffle(array) {
     return array;
 }
 
+function hasMinGap(values) {
+  const s = [...values].sort((a, b) => a - b);
+  return s.every((v, i) => i === 0 || v - s[i - 1] > MIN_GAP);
+}
+
 // One trial: n values in [0,100], two marked with a given smaller/larger ratio (%)
-export function generateTrial(n, ratioPct) {
-  const ratio = ratioPct / 100;
-  const largeVal = rand(Math.max(MIN_VALUE / ratio, MIN_VALUE + MIN_GAP), MAX_VALUE);
+export function generateTrial(n) {
+  let values;
+  do {
+   values = Array.from({ length: n }, () => round3(rand(MIN_VALUE, MAX_VALUE)));
+  } while (!hasMinGap(values));
 
-  // select the two values the higher one and the smaller one with the desired ratio
-  const items = [{ val: largeVal, marked: true }, { val: largeVal * ratio, marked: true }];
-
-  // generate items with the minimum gap between all the other values in the set
-  let valCheck = 0;
-  while (items.length < n) {
-    const val = rand(MIN_VALUE, MAX_VALUE);
-    if (items.every(item => Math.abs(item.val - val) >= MIN_GAP)) items.push({ val, marked: false });
-    if (++valCheck > 5000) throw new Error('Could not generate distinct values');
-  }
-  const shuffledArray = shuffle(items);
-  const marked = shuffledArray.flatMap((currObj, idx) => (currObj.marked ? [idx] : []));
-
-  const markedVal = marked.map(idx => shuffledArray[idx].val);
+  const marked = shuffle([...values.keys()]).slice(0, 2).sort((a, b) => a - b);
+  const [a, b] = marked.map(i => values[i]);
 
   return { 
-    values: shuffledArray.map(curr => curr.val),
+    values,
     marked,
     PointsCount: n, 
-    ratioTarget: ratioPct,
-    truePct: (Math.min(...markedVal) / Math.max(...markedVal)) * 100 };
+    truePct: (Math.min(a,b) / Math.max(a,b)) * 100 };
 }
 
 function randomDataCount(min = 5, max = 10) {
@@ -55,7 +50,7 @@ export function generateTrialSet(count = 20) {
   const trials = [];
   for (let i = 0; i < count; i++) {
     const randPointsCount = randomDataCount(5, 10);
-    trials.push(generateTrial(randPointsCount, RATIOS[i % RATIOS.length]));
+    trials.push(generateTrial(randPointsCount));
   }
   return shuffle(trials);
 }

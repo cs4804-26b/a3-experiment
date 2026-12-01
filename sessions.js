@@ -2,7 +2,7 @@ import { generateTrialSet, shuffle } from './scripts/dataGenerator.js';
 import { VIS_IDS } from './visualizations/index.js';
 
 // 20 visualizations, split 5 evenly and redistribute the rest
-export function buildSession(perVisCount = 5, extra = 5) {
+export function buildSession(perVisCount = 20, extra = 0) {
   const distribute = VIS_IDS.map(id =>
     generateTrialSet(perVisCount).map(t => ({ ...t, vis: id }))
   );
