@@ -1,113 +1,66 @@
-Assignment 3 - Replicating a Classic Experiment  
-===
+# Description
+**Team members**: Allyson Sterling, Catherine Foley, Logan Kippnick, Kamala Greenwood
+**Survey link**: https://wpi.qualtrics.com/jfe/form/SV_9Hr4D2j1pTUAGnY
 
-For the scope of this project, assume the role of a scientist who runs experiments for a living.
+Our team designed a survey to study perception of pie charts in various conditions. We picked a range of percentages, and surveyed participants on different alignments and directions of the pie chart.
 
-For example: 
+## Survey Data Visualization
+![Whisker plot: log2 error per pie chart configuration](img/log2Error.png)
 
-Q: How do we know that bar charts are "better" than pie charts?  
-A: Controlled experiments!
+_Log2 error per pie chart alignment surveyed_
 
-In this assignment you'll implement a simple controlled experiment using some of the visualizations you’ve been building in this class. 
-You'll need to develop support code for the experiment sequence, results file output, and other experiment components. 
-(These are all simple with Javascript buttons and forms.)
-The main goals for you are to a) test at least three competing visualizations or experiment conditions, b) implement data/stimuli generation and error calculation functions (if following the baseline, use Cleveland and McGill's 1984 paper and Heer and Bostock's 2010 replication), c) run the experiment with 10 participants (or equivalent number of trials), and d) do basic analysis and reporting of the results.
+![Bar chart: average correctness by question](img/avgCorrectnessByQuestion.png)
 
-For this assignment you should aim to write everything from scratch. For experimentation it is often necessary to control all elements of the chart.
-You should definitely *reference* demo programs from books or the web, and if you do please provide a References section with links at the end of your Readme.
+_Average correctness per survey question_
 
-Going Beyond Cleveland-McGill
----
+## Sample Pie Charts: 5 configurations representing 35%
+![Pie chart: 35% top aligned and clockwise](charts/top_cw_35.svg)
 
-Several have expressed interest in conducting surveys of various sorts. I encourage you to move beyond Cleveland and McGill if you can think of other interesting visualization experiment designs and corresponding analyses. 
+_Top aligned, clockwise_
 
-You might study how people interpret COVID visualizations or design an experiment on shapes or color, for example.
-If you decide to go in a custom route, do plan to sync with staff so we can help you set acceptable parameters that would be fair to folks following the original route.
+![Pie chart: 35% top aligned and counterclockwise](charts/top_ccw_35.svg)
 
-(Basically, we still want you to do a multi-trial study with each participant, to raise the chance that you get solid results.)
+_Top aligned, counterclockwise_
 
-How you measure "error" and similar facets also matter. But you can't go wrong with finding a good visualization study online to start from :)
+![Pie chart: 35% right aligned and clockwise](charts/right_cw_35.svg)
 
-Requirements
----
+_Right aligned, clockwise_
 
-- Look over Cleveland and McGill's original experiment (see the section below) and [watch this video](https://www.loom.com/share/636660b72d00436a8ae910f91d67a0c7) to get a sense of the experiment structure and where your visualizations will go.
-- When viewing the example experiment video, note the following:
-    - Trials are in random order.  
-    - Each trial has a randomly generated set of 5-10 data points.  
-    - Two of these data points are marked.  
-    - (Note: the experiment UI and User Experience could be better. Plenty of design achievements here).
-- Implement the data generation code **as described in the Cleveland & McGill and Heer & Bostock papers**. 
-    - The goal is to generate a set of random datapoints (usually 5 or 10, with values be between 0 and 100) and to mark two of them for comparison in the trial. 
-- Add 3 visualizations (i.e. conditions) to your experiment. When you are adding these visualizations, think about *why* these visualizations are interesting to test. In other words, keep in mind a *testable hypothesis* for each of the added visualization. Some good options include bar charts, pie charts, stacked-bar charts, and treemaps. You can also rotate your bar chart to be horizontal or upside-down as one of your conditions. You are encouraged to test unorthodox charts -- radar charts come to mind, but there are MANY possibilities here-- feel free to be creative!
-    - Follow the style from Cleveland and McGill closely (e.g. no color, simple lines) unless you are specifically testing a hypothesis (e.g. color versus no color). Pay attention to spacing between elements like bars. Do not mark bars for comparison using color-- this makes the perceptual task too easy.
-- After each trial, implement code that grades and stores participant’s responses.
-- At the end of the experiment, to get the data, one easy option use Javascript to show the data from the current experiment\* (i.e. a comma separated list in a text box) and copy it into your master datafile. See the Background section below for an example of what this file should look like. (\*Alternately implement a server, if you're experienced with that sort of thing.)
+![Pie chart: 35% random aligned and clockwise (1)](charts/rand1_cw_35.svg) ![Pie chart: 35% random aligned and clockwise (2)](charts/rand2_cw_35.svg)
 
-** DATA SCIENTISTS! IT IS YOUR TIME TO SHINE **
+_Two different random alignments, clockwise_
 
-- Figure out how to calculate "Error", the difference between the true percentage and the reported percentage.
-- Scale this error using Cleveland and McGill’s log-base-2 error equation. For details, see the background section (there’s a figure with the equation). This becomes your “Error” column in the output. Make sure you use whole percentages (not decimal) in the log-base-2 equation. Make sure you handle the case of when a person gets the exact percentage correct (log-base-2 of 1/8 is -3, it is better to set this to 0). 
-- Run your experiment with 10 or more participants, or-- make sure you get at least 200 trials **per visualization type** in total.  
-    - Grab friends or people in the class.   
-    - Run at least 20 trials per visualization type, per participant. This is to ensure that you cover the range of possible answers (e.g. 5%, 10%, ..., 95%)
-- Make sure to save the resulting CSV after each participant. Compile the results into a master csv file (all participants, all trials).
-- Produce a README with figures that shows the visualizations you tested and results, ordered by best performance to worst performance. Follow the modern Cleveland-McGill figure below -- though note that using names instead of icons is fine.
-- To obtain the ranking, calculate and report the average log2Error for each visualization across all trials and participants. This should be straightforward to do in a spreadsheet.
-- Use Bootstrapped 95\% confidence intervals for your error upper and lower bounds. Include these in your figures. Bootstrapped confidence intervals are easily implemented in R + ggplot2 using the `stat_summary` geom. You can also use Excel, Python, or many many other tools. Bootstrapped 95% CIs are **very** useful in modern experiment practice.
-- Include example images of each visualization as they appeared in your experiment (i.e. if you used a pie chart show the actual pie chart you used in the experiment along with the markings, not an example from Google Images).
 
-## General Requirements
+# Achievements
+## Technical Achievements
+We used JavaScript and the d3 library to generate the pie charts for this experiment. JavaScript, however, is designed to run in a browser, and downloading 50 SVGs from a browser is a little crazy. Instead, we used NodeJS to run the program as a script locally and export the generated image paths as files directly into the directory.
 
-1. Your code should be forked from the GitHub repo and published with GitHub Pages.
-2. Your project should use d3 to build visualizations.
-3. Your writeup (readme.md in the repo) should contain the following:
+The script generates 55 different pie charts, 5 for each configuration of the 11 different percentages we tested. The script ensures that the random alignments generated are at least 10% away from any multiple of 25%. This ensures that the starting edge of the slice is far enough away from any possible orthoginal reference point.
 
-- Working link to the experiment hosted on GitHub Pages or some other site.
-- Concise description and screenshot of your experiment.
-- Description of the technical achievements you attempted with this project.
-- Description of the design achievements you attempted with this project.
+We then designed our survey using Qualtrics. While none of us had experience using Qualtrics, we decided that it would be a reliable source, and a few brief internet sources told us that we would be able to get some particularly useful information quite easily, such as how late into the survey a participant responded to a particular question. Using Although we were unable to automate the generation of questions, Qualtrics saved us a lot of time and will continue to save us time in analysis, and made our survey look more official due to the WPI branding.
 
-Background
----
+After starting to populate our questions, we quickly discovered that Qualtrics does not accept SVG files as images, so we had to convert all of them to PNGs using an in-browser converter that does not require uploading and downloading the images. While we did not design this converter, we found it to be a particularly helpful use of WebAssembly.
 
-In 1984, William Cleveland and Robert McGill published the results of several controlled experiments that pitted bar charts against pies and stacked-bar variants. 
-Their paper, [Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods](https://doi.org/10.1080/01621459.1984.10478080) (Journal of the American Statistical Association, 1984), is considered a key paper in data visualization.
-Heer and Bostock replicated it online in 2010: [Crowdsourcing Graphical Perception](https://doi.org/10.1145/1753326.1753357) (CHI 2010).
-In particular, they ran a psychology-style experiment where users were shown a series of randomly-generated charts with two graphical elements marked like this:
+Qualtrics allows us to export our data as CSV files, which we then used Excel to process. We automated many parts of the processing, such as calculating average answers, average correctness, standard deviation, and log2 errors per person per question.
 
-![cleveland bar chart](img/cleveland-bar.png)
+## Design Achievements
+We were able to design a survey that looked official and people were willing to take. We got 15 responses, which was nice because it meant we were able to remove our own responses while still meeting our requirements, reducing bias in the data sheet.
 
-Participants were then asked, "What percentage is the smaller of the larger?". 
-This was repeated hundreds of time with varying data and charts. 
-By the end of the study, Cleveland and McGill had amassed a large dataset that looked like this:
+Our pie chart generator script was also designed in such a way that it was easy to customize, so we could easily change their appearance and agree as a team on how they should look at the survey. We were deciding between the slice having a dot or being shaded, and we ended up finding the shaded version easier, so all we had to do was change a few constants and we were good to go.
 
-![cleveland table](img/cleveland-table.png)
+In the responses, we noticed that some participants had flipped which slice of the pie chart they were measuring (although the question clearly asked for the shaded section), so we developed a heuristic to detect when such a phenomenon occurred, which we plan to automate to flip values to process on a second Excel sheet. We changed user’s answers when the absolute value of their answer minus the correct answer was smaller than 40, |input - correct_- anwser| >40. We input their answer as the compliment of their input. For example, if the correct answer was 85% and the user said 10% we changed their answer to 90%.
 
-__Log-base-2 or "cm-error"__: The true percent is the actual percentage of the smaller to the larger, while the reported percent is what participants reported. 
-Cleveland and McGill recognized that their analyses would be biased if they took `abs(ReportedPercent – TruePercent)` as their score for error. 
-To compensate, they came up with a logarithmic scale for error with this equation:
 
-![cleveland equation](img/cleveland-equation.png)
+# Room for Improvement
+- We noticed that some people struggled to understand which slice they were being asked to measure. We had debated adding the Clevland McGill dot but thought the shaded slice might have been more clear. In retrospect, maybe the dot would have been useful.
+- It would be interesting to measure if people tended to switch the slices when the shaded (target) slice is larger than 50%. We hypothesized that some people, when rushing or exhausted after many questions, may tend to default measuring the smaller slice.
+- If we had more time, it would be interesting to duplicate our analysis with the data that was not corrected for reading the wrong slice.
+- We wanted to be able to make a graph of a person’s accuracy over time, but with the questions being randomized we were not able to figure out how to collect order data. Qualtrics may offer support for this.
+- Due to our short timeline after creating the survey, our workflow involved working with an exported .xlsx file. Moving forward, it would be better to move to Python to be able to automate more processes and work with larger data.
 
-You’ll be implementing this error score as part of the lab. 
-(Hint: it’s not a trick question, this is just to familiarize you with the experiment protocol). 
-With this Cleveland-McGill error score you can better compare the performance of the charts you test to figure out which one performs the best.
+# Future Work
+We plan to continue collecting and visualizing this data as our final project. We believe the results on this survey can lead us to many interesting conclusions. Our simple interpretations from the Excel spreadsheet proved to us that there is much a story to tell if we’re able to more effectively visualize this data in different ways. For example, certain percentages tended to have more accuracy over others. This was also a very long survey, so we may be able to study accuracy over the duration of the study per participant to study survey fatigue, and possibly offer an explanation for the participants who measured the wrong slice.
 
-As a baseline, compare your average Error scores to the following chart, which include both Cleveland and McGill’s results as well as more recent extensions of this experiment (lower error indicates better performance, and error bars are bootstrapped [95% confidence intervals](https://en.wikipedia.org/wiki/Confidence_interval)):
 
-![cleveland results](img/cleveland-results.png)
-
-GitHub Details
----
-
-- [Fork the GitHub repository](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo). You now have a copy associated with your username.
-- Make changes to index.html to fulfill the project requirements.
-- Turn on GitHub Pages for your fork and publish from the `main` branch (Settings → Pages; see [configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)).
-- Edit this README.md with a link to your GitHub Pages site, e.g. https://YourUsernameGoesHere.github.io/a3-experiment/
-- Replace this file (README.md) with your writeup and Design/Technical achievements.
-- To submit, make a [pull request from your fork](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork) on the original repository.
-- Name your submission using the following scheme: 
-```
-a3-FirstLastnameMember1-FirstLastnameMember2-FirstLastnameMember3-...
-```
+# Script Usage: Pie Chart Generation
+To generate the pie charts, run `npm install` then `npm run generate`. This will overwrite any existing `.svg` files in the `/charts` directory.
