@@ -1,0 +1,4 @@
+github.com/alexedwards/flow v1.2.0 h1:+tBDNBaKSKk765qTjpzxvkwN+6P8vUQ7JlqqWZYW/8s=
+github.com/alexedwards/flow v1.2.0/go.mod h1:DwbobKI6HQD1iMu4/wRgtD4WbmISV8KM3owR9KSSsOQ=
+github.com/fastly/compute-sdk-go v1.11.0 h1:/Go4YBGjwxYBFitostTwB628UYQ+nTijqxG/BU+b+GU=
+github.com/fastly/compute-sdk-go v1.11.0/go.mod h1:lpMbU4uglYjfPpKFpibAwAl9xCM9s8NKpYxAEj5DTXM=

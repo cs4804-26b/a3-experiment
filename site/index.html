@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>a3-experiment</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <style>
+  p {
+      font-size: 1.2rem;
+      white-space: pre-line;
+  }
+  button, label {
+      font-size: 1rem;
+      padding: 0.4rem 1.2rem;
+      margin: 0.5rem;
+  }
+  #full {
+      margin: 2rem;
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+  }
+  </style>
+</head>
+
+<body>
+  <div id="full">
+    <div id="display"></div>
+  </div>
+
+  <script type="module">
+  import { showIntro, runTrials } from "./index.js"
+
+  showIntro("#display", () =>
+    runTrials("#display", () => {
+      document.querySelector("#display").textContent = "Thank you for participating, your responses were submitted.";
+    })
+  );
+</script>
+</body>
+</html>

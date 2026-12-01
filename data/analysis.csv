@@ -1,0 +1,661 @@
+participant,trialN,vizId,response,actual,cType,task,cond,ptype,abs_error,log2_error,correct,signed,block_pos
+resp-055b49e5cf4e09b5,0,none:max,90.0,97.0,none,max,Size only,click,7.0,2.8328900141647417,0.0,,0
+resp-055b49e5cf4e09b5,1,none:max,97.0,99.0,none,max,Size only,click,2.0,1.0874628412503393,0.0,,1
+resp-055b49e5cf4e09b5,2,none:max,81.0,99.0,none,max,Size only,click,18.0,4.1799090900149345,0.0,,2
+resp-055b49e5cf4e09b5,3,none:min,4.0,2.0,none,min,Size only,click,2.0,1.0874628412503393,0.0,,3
+resp-055b49e5cf4e09b5,4,none:min,0.0,0.0,none,min,Size only,click,0.0,0.0,1.0,,4
+resp-055b49e5cf4e09b5,5,none:mean,60.0,47.75,none,mean,Size only,typed,12.25,3.6293566200796095,,12.25,5
+resp-055b49e5cf4e09b5,6,none:mean,60.0,51.61,none,mean,Size only,typed,8.39,3.090006529903818,,8.39,6
+resp-055b49e5cf4e09b5,7,none:median,65.0,48.5,none,median,Size only,typed,16.5,4.05528243550119,,16.5,7
+resp-055b49e5cf4e09b5,8,none:max,92.0,99.0,none,max,Size only,click,7.0,2.8328900141647417,0.0,,8
+resp-055b49e5cf4e09b5,9,none:mean,70.0,52.43,none,mean,Size only,typed,17.57,4.145269856650506,,17.57,9
+resp-055b49e5cf4e09b5,10,none:median,45.0,47.0,none,median,Size only,typed,2.0,1.0874628412503393,,-2.0,10
+resp-055b49e5cf4e09b5,11,none:min,1.0,1.0,none,min,Size only,click,0.0,0.0,1.0,,11
+resp-055b49e5cf4e09b5,12,none:median,45.0,56.5,none,median,Size only,typed,11.5,3.5391588111080314,,-11.5,12
+resp-055b49e5cf4e09b5,13,none:max,98.0,99.0,none,max,Size only,click,1.0,0.16992500144231237,0.0,,13
+resp-055b49e5cf4e09b5,14,none:mean,60.0,48.42,none,mean,Size only,typed,11.579999999999998,3.549053029337288,,11.579999999999998,14
+resp-055b49e5cf4e09b5,15,none:mean,40.0,48.51,none,mean,Size only,typed,8.509999999999998,3.110196177754199,,-8.509999999999998,15
+resp-055b49e5cf4e09b5,16,none:median,50.0,43.5,none,median,Size only,typed,6.5,2.727920454563199,,6.5,16
+resp-055b49e5cf4e09b5,17,none:median,65.0,46.0,none,median,Size only,typed,19.0,4.257387842692652,,19.0,17
+resp-055b49e5cf4e09b5,18,none:min,3.0,0.0,none,min,Size only,click,3.0,1.6438561897747246,0.0,,18
+resp-055b49e5cf4e09b5,19,none:min,7.0,3.0,none,min,Size only,click,4.0,2.0443941193584534,0.0,,19
+resp-055b49e5cf4e09b5,20,rainbow:median,60.0,46.5,rainbow,median,Size + rainbow-ish,typed,13.5,3.7681843247769264,,13.5,0
+resp-055b49e5cf4e09b5,21,rainbow:min,1.0,1.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,1
+resp-055b49e5cf4e09b5,22,rainbow:min,2.0,0.0,rainbow,min,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,2
+resp-055b49e5cf4e09b5,23,rainbow:min,0.0,0.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,3
+resp-055b49e5cf4e09b5,24,rainbow:median,63.0,48.0,rainbow,median,Size + rainbow-ish,typed,15.0,3.9188632372745946,,15.0,4
+resp-055b49e5cf4e09b5,25,rainbow:mean,50.0,49.44,rainbow,mean,Size + rainbow-ish,typed,0.5600000000000023,-0.5458241068141932,,0.5600000000000023,5
+resp-055b49e5cf4e09b5,26,rainbow:max,94.0,99.0,rainbow,max,Size + rainbow-ish,click,5.0,2.357552004618084,0.0,,6
+resp-055b49e5cf4e09b5,27,rainbow:max,96.0,98.0,rainbow,max,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,7
+resp-055b49e5cf4e09b5,28,rainbow:mean,55.0,53.04,rainbow,mean,Size + rainbow-ish,typed,1.9600000000000009,1.0600473836699396,,1.9600000000000009,8
+resp-055b49e5cf4e09b5,29,rainbow:mean,58.0,50.89,rainbow,mean,Size + rainbow-ish,typed,7.109999999999999,2.8549930167569997,,7.109999999999999,9
+resp-055b49e5cf4e09b5,30,rainbow:median,60.0,54.5,rainbow,median,Size + rainbow-ish,typed,5.5,2.4918530963296748,,5.5,10
+resp-055b49e5cf4e09b5,31,rainbow:mean,45.0,44.79,rainbow,mean,Size + rainbow-ish,typed,0.21000000000000085,-1.5777669993169485,,0.21000000000000085,11
+resp-055b49e5cf4e09b5,32,rainbow:max,79.0,96.0,rainbow,max,Size + rainbow-ish,click,17.0,4.098032082960526,0.0,,12
+resp-055b49e5cf4e09b5,33,rainbow:median,55.0,57.5,rainbow,median,Size + rainbow-ish,typed,2.5,1.3923174227787602,,-2.5,13
+resp-055b49e5cf4e09b5,34,rainbow:mean,68.0,46.69,rainbow,mean,Size + rainbow-ish,typed,21.310000000000002,4.421896512042248,,21.310000000000002,14
+resp-055b49e5cf4e09b5,35,rainbow:min,3.0,1.0,rainbow,min,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,15
+resp-055b49e5cf4e09b5,36,rainbow:median,70.0,50.5,rainbow,median,Size + rainbow-ish,typed,19.5,4.294620748891627,,19.5,16
+resp-055b49e5cf4e09b5,37,rainbow:max,96.0,98.0,rainbow,max,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,17
+resp-055b49e5cf4e09b5,38,rainbow:max,90.0,98.0,rainbow,max,Size + rainbow-ish,click,8.0,3.0223678130284544,0.0,,18
+resp-055b49e5cf4e09b5,39,rainbow:min,2.0,0.0,rainbow,min,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,19
+resp-055b49e5cf4e09b5,40,gradient:max,12.0,99.0,gradient,max,Size + basic gradient,click,87.0,6.445014845868423,0.0,,0
+resp-055b49e5cf4e09b5,41,gradient:median,60.0,54.5,gradient,median,Size + basic gradient,typed,5.5,2.4918530963296748,,5.5,1
+resp-055b49e5cf4e09b5,42,gradient:median,60.0,54.0,gradient,median,Size + basic gradient,typed,6.0,2.6147098441152083,,6.0,2
+resp-055b49e5cf4e09b5,43,gradient:median,60.0,54.5,gradient,median,Size + basic gradient,typed,5.5,2.4918530963296748,,5.5,3
+resp-055b49e5cf4e09b5,44,gradient:max,93.0,99.0,gradient,max,Size + basic gradient,click,6.0,2.6147098441152083,0.0,,4
+resp-055b49e5cf4e09b5,45,gradient:max,98.0,99.0,gradient,max,Size + basic gradient,click,1.0,0.16992500144231237,0.0,,5
+resp-055b49e5cf4e09b5,46,gradient:min,6.0,0.0,gradient,min,Size + basic gradient,click,6.0,2.6147098441152083,0.0,,6
+resp-055b49e5cf4e09b5,47,gradient:mean,60.0,48.8,gradient,mean,Size + basic gradient,typed,11.200000000000003,3.501439145158873,,11.200000000000003,7
+resp-055b49e5cf4e09b5,48,gradient:max,95.0,99.0,gradient,max,Size + basic gradient,click,4.0,2.0443941193584534,0.0,,8
+resp-055b49e5cf4e09b5,49,gradient:max,97.0,99.0,gradient,max,Size + basic gradient,click,2.0,1.0874628412503393,0.0,,9
+resp-055b49e5cf4e09b5,50,gradient:mean,60.0,51.61,gradient,mean,Size + basic gradient,typed,8.39,3.090006529903818,,8.39,10
+resp-055b49e5cf4e09b5,51,gradient:median,65.0,49.0,gradient,median,Size + basic gradient,typed,16.0,4.011227255423254,,16.0,11
+resp-055b49e5cf4e09b5,52,gradient:mean,55.0,48.14,gradient,mean,Size + basic gradient,typed,6.859999999999999,2.8042601156347384,,6.859999999999999,12
+resp-055b49e5cf4e09b5,53,gradient:min,7.0,0.0,gradient,min,Size + basic gradient,click,7.0,2.8328900141647417,0.0,,13
+resp-055b49e5cf4e09b5,54,gradient:min,8.0,0.0,gradient,min,Size + basic gradient,click,8.0,3.0223678130284544,0.0,,14
+resp-055b49e5cf4e09b5,55,gradient:min,5.0,1.0,gradient,min,Size + basic gradient,click,4.0,2.0443941193584534,0.0,,15
+resp-055b49e5cf4e09b5,56,gradient:mean,55.0,55.36,gradient,mean,Size + basic gradient,typed,0.35999999999999943,-1.0439433475875988,,-0.35999999999999943,16
+resp-055b49e5cf4e09b5,57,gradient:mean,50.0,53.4,gradient,mean,Size + basic gradient,typed,3.3999999999999986,1.8176232575114306,,-3.3999999999999986,17
+resp-055b49e5cf4e09b5,58,gradient:min,12.0,0.0,gradient,min,Size + basic gradient,click,12.0,3.599912842187128,0.0,,18
+resp-055b49e5cf4e09b5,59,gradient:median,60.0,43.0,gradient,median,Size + basic gradient,typed,17.0,4.098032082960526,,17.0,19
+resp-1226c27792116b67,0,none:min,0.0,0.0,none,min,Size only,click,0.0,0.0,1.0,,0
+resp-1226c27792116b67,1,none:mean,60.0,51.47,none,mean,Size only,typed,8.530000000000001,3.113533819591914,,8.530000000000001,1
+resp-1226c27792116b67,2,none:mean,30.0,50.17,none,mean,Size only,typed,20.17,4.343052434922969,,-20.17,2
+resp-1226c27792116b67,3,none:mean,55.0,49.17,none,mean,Size only,typed,5.829999999999998,2.574101508089389,,5.829999999999998,3
+resp-1226c27792116b67,4,none:mean,67.0,50.17,none,mean,Size only,typed,16.83,4.083638879250706,,16.83,4
+resp-1226c27792116b67,5,none:median,50.0,50.0,none,median,Size only,typed,0.0,0.0,,0.0,5
+resp-1226c27792116b67,6,none:mean,60.0,53.83,none,mean,Size only,typed,6.170000000000002,2.654206377944292,,6.170000000000002,6
+resp-1226c27792116b67,7,none:max,57.0,98.0,none,max,Size only,click,41.0,5.361943773735241,0.0,,7
+resp-1226c27792116b67,8,none:min,7.0,0.0,none,min,Size only,click,7.0,2.8328900141647417,0.0,,8
+resp-1226c27792116b67,9,none:max,62.0,99.0,none,max,Size only,click,37.0,5.2143191208007655,0.0,,9
+resp-1226c27792116b67,10,none:max,83.0,98.0,none,max,Size only,click,15.0,3.9188632372745946,0.0,,10
+resp-1226c27792116b67,11,none:max,83.0,98.0,none,max,Size only,click,15.0,3.9188632372745946,0.0,,11
+resp-1226c27792116b67,12,none:min,15.0,1.0,none,min,Size only,click,14.0,3.820178962415188,0.0,,12
+resp-1226c27792116b67,13,none:max,93.0,99.0,none,max,Size only,click,6.0,2.6147098441152083,0.0,,13
+resp-1226c27792116b67,14,none:median,60.0,49.0,none,median,Size only,typed,11.0,3.4757334309663976,,11.0,14
+resp-1226c27792116b67,15,none:median,40.0,42.5,none,median,Size only,typed,2.5,1.3923174227787602,,-2.5,15
+resp-1226c27792116b67,16,none:min,36.0,1.0,none,min,Size only,click,35.0,5.134426320220926,0.0,,16
+resp-1226c27792116b67,17,none:min,6.0,0.0,none,min,Size only,click,6.0,2.6147098441152083,0.0,,17
+resp-1226c27792116b67,18,none:median,60.0,53.5,none,median,Size only,typed,6.5,2.727920454563199,,6.5,18
+resp-1226c27792116b67,19,none:median,70.0,48.0,none,median,Size only,typed,22.0,4.467605550082998,,22.0,19
+resp-1226c27792116b67,20,rainbow:median,60.0,47.0,rainbow,median,Size + rainbow-ish,typed,13.0,3.7142455176661224,,13.0,0
+resp-1226c27792116b67,21,rainbow:mean,50.0,47.98,rainbow,mean,Size + rainbow-ish,typed,2.020000000000003,1.100977647724823,,2.020000000000003,1
+resp-1226c27792116b67,22,rainbow:min,7.0,0.0,rainbow,min,Size + rainbow-ish,click,7.0,2.8328900141647417,0.0,,2
+resp-1226c27792116b67,23,rainbow:min,3.0,0.0,rainbow,min,Size + rainbow-ish,click,3.0,1.6438561897747246,0.0,,3
+resp-1226c27792116b67,24,rainbow:max,98.0,99.0,rainbow,max,Size + rainbow-ish,click,1.0,0.16992500144231237,0.0,,4
+resp-1226c27792116b67,25,rainbow:mean,70.0,50.1,rainbow,mean,Size + rainbow-ish,typed,19.9,4.323730337521348,,19.9,5
+resp-1226c27792116b67,26,rainbow:min,5.0,0.0,rainbow,min,Size + rainbow-ish,click,5.0,2.357552004618084,0.0,,6
+resp-1226c27792116b67,27,rainbow:max,92.0,99.0,rainbow,max,Size + rainbow-ish,click,7.0,2.8328900141647417,0.0,,7
+resp-1226c27792116b67,28,rainbow:median,70.0,53.0,rainbow,median,Size + rainbow-ish,typed,17.0,4.098032082960526,,17.0,8
+resp-1226c27792116b67,29,rainbow:max,71.0,99.0,rainbow,max,Size + rainbow-ish,click,28.0,4.813781191217037,0.0,,9
+resp-1226c27792116b67,30,rainbow:min,4.0,0.0,rainbow,min,Size + rainbow-ish,click,4.0,2.0443941193584534,0.0,,10
+resp-1226c27792116b67,31,rainbow:max,95.0,99.0,rainbow,max,Size + rainbow-ish,click,4.0,2.0443941193584534,0.0,,11
+resp-1226c27792116b67,32,rainbow:mean,50.0,46.9,rainbow,mean,Size + rainbow-ish,typed,3.1000000000000014,1.6892991605358925,,3.1000000000000014,12
+resp-1226c27792116b67,33,rainbow:median,65.0,50.0,rainbow,median,Size + rainbow-ish,typed,15.0,3.9188632372745946,,15.0,13
+resp-1226c27792116b67,34,rainbow:mean,50.0,51.43,rainbow,mean,Size + rainbow-ish,typed,1.4299999999999997,0.6369145803558776,,-1.4299999999999997,14
+resp-1226c27792116b67,35,rainbow:median,70.0,48.5,rainbow,median,Size + rainbow-ish,typed,21.5,4.434628227636725,,21.5,15
+resp-1226c27792116b67,36,rainbow:mean,50.0,52.77,rainbow,mean,Size + rainbow-ish,typed,2.770000000000003,1.5335633482145135,,-2.770000000000003,16
+resp-1226c27792116b67,37,rainbow:median,90.0,50.0,rainbow,median,Size + rainbow-ish,typed,40.0,5.3264294871223035,,40.0,17
+resp-1226c27792116b67,38,rainbow:min,6.0,0.0,rainbow,min,Size + rainbow-ish,click,6.0,2.6147098441152083,0.0,,18
+resp-1226c27792116b67,39,rainbow:max,93.0,98.0,rainbow,max,Size + rainbow-ish,click,5.0,2.357552004618084,0.0,,19
+resp-1226c27792116b67,40,gradient:median,40.0,48.0,gradient,median,Size + basic gradient,typed,8.0,3.0223678130284544,,-8.0,0
+resp-1226c27792116b67,41,gradient:max,94.0,98.0,gradient,max,Size + basic gradient,click,4.0,2.0443941193584534,0.0,,1
+resp-1226c27792116b67,42,gradient:median,60.0,53.5,gradient,median,Size + basic gradient,typed,6.5,2.727920454563199,,6.5,2
+resp-1226c27792116b67,43,gradient:mean,60.0,48.54,gradient,mean,Size + basic gradient,typed,11.46,3.5341861390900973,,11.46,3
+resp-1226c27792116b67,44,gradient:mean,50.0,50.33,gradient,mean,Size + basic gradient,typed,0.3299999999999983,-1.1360615495760338,,-0.3299999999999983,4
+resp-1226c27792116b67,45,gradient:min,19.0,0.0,gradient,min,Size + basic gradient,click,19.0,4.257387842692652,0.0,,5
+resp-1226c27792116b67,46,gradient:min,20.0,0.0,gradient,min,Size + basic gradient,click,20.0,4.330916878114617,0.0,,6
+resp-1226c27792116b67,47,gradient:median,65.0,54.5,gradient,median,Size + basic gradient,typed,10.5,3.4093909361377017,,10.5,7
+resp-1226c27792116b67,48,gradient:min,9.0,0.0,gradient,min,Size + basic gradient,click,9.0,3.189824558880017,0.0,,8
+resp-1226c27792116b67,49,gradient:mean,70.0,45.39,gradient,mean,Size + basic gradient,typed,24.61,4.628481994383899,,24.61,9
+resp-1226c27792116b67,50,gradient:mean,65.0,49.85,gradient,mean,Size + basic gradient,typed,15.149999999999999,3.933100474931367,,15.149999999999999,10
+resp-1226c27792116b67,51,gradient:mean,70.0,50.59,gradient,mean,Size + basic gradient,typed,19.409999999999997,4.287989350408948,,19.409999999999997,11
+resp-1226c27792116b67,52,gradient:max,97.0,99.0,gradient,max,Size + basic gradient,click,2.0,1.0874628412503393,0.0,,12
+resp-1226c27792116b67,53,gradient:min,25.0,0.0,gradient,min,Size + basic gradient,click,25.0,4.651051691178929,0.0,,13
+resp-1226c27792116b67,54,gradient:max,92.0,99.0,gradient,max,Size + basic gradient,click,7.0,2.8328900141647417,0.0,,14
+resp-1226c27792116b67,55,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,15
+resp-1226c27792116b67,56,gradient:median,49.0,41.5,gradient,median,Size + basic gradient,typed,7.5,2.9307373375628862,,7.5,16
+resp-1226c27792116b67,57,gradient:median,40.0,45.0,gradient,median,Size + basic gradient,typed,5.0,2.357552004618084,,-5.0,17
+resp-1226c27792116b67,58,gradient:min,16.0,0.0,gradient,min,Size + basic gradient,click,16.0,4.011227255423254,0.0,,18
+resp-1226c27792116b67,59,gradient:max,97.0,98.0,gradient,max,Size + basic gradient,click,1.0,0.16992500144231237,0.0,,19
+resp-17d0a0f0ab8fe422,0,none:max,99.0,99.0,none,max,Size only,click,0.0,0.0,1.0,,0
+resp-17d0a0f0ab8fe422,1,none:median,65.0,48.0,none,median,Size only,typed,17.0,4.098032082960526,,17.0,1
+resp-17d0a0f0ab8fe422,2,none:min,2.0,0.0,none,min,Size only,click,2.0,1.0874628412503393,0.0,,2
+resp-17d0a0f0ab8fe422,3,none:median,55.0,46.5,none,median,Size only,typed,8.5,3.108524456778169,,8.5,3
+resp-17d0a0f0ab8fe422,4,none:max,94.0,99.0,none,max,Size only,click,5.0,2.357552004618084,0.0,,4
+resp-17d0a0f0ab8fe422,5,none:mean,70.0,50.11,none,mean,Size only,typed,19.89,4.323009710612814,,19.89,5
+resp-17d0a0f0ab8fe422,6,none:median,60.0,58.5,none,median,Size only,typed,1.5,0.7004397181410922,,1.5,6
+resp-17d0a0f0ab8fe422,7,none:max,99.0,99.0,none,max,Size only,click,0.0,0.0,1.0,,7
+resp-17d0a0f0ab8fe422,8,none:max,98.0,98.0,none,max,Size only,click,0.0,0.0,1.0,,8
+resp-17d0a0f0ab8fe422,9,none:mean,60.0,50.33,none,mean,Size only,typed,9.670000000000002,3.2920454924928624,,9.670000000000002,9
+resp-17d0a0f0ab8fe422,10,none:min,9.0,0.0,none,min,Size only,click,9.0,3.189824558880017,0.0,,10
+resp-17d0a0f0ab8fe422,11,none:min,4.0,0.0,none,min,Size only,click,4.0,2.0443941193584534,0.0,,11
+resp-17d0a0f0ab8fe422,12,none:mean,70.0,49.72,none,mean,Size only,typed,20.28,4.350850805483376,,20.28,12
+resp-17d0a0f0ab8fe422,13,none:max,92.0,99.0,none,max,Size only,click,7.0,2.8328900141647417,0.0,,13
+resp-17d0a0f0ab8fe422,14,none:mean,60.0,52.92,none,mean,Size only,typed,7.079999999999998,2.8489984304000227,,7.079999999999998,14
+resp-17d0a0f0ab8fe422,15,none:median,50.0,45.5,none,median,Size only,typed,4.5,2.2094533656289497,,4.5,15
+resp-17d0a0f0ab8fe422,16,none:min,2.0,1.0,none,min,Size only,click,1.0,0.16992500144231237,0.0,,16
+resp-17d0a0f0ab8fe422,17,none:median,55.0,47.5,none,median,Size only,typed,7.5,2.9307373375628862,,7.5,17
+resp-17d0a0f0ab8fe422,18,none:min,11.0,0.0,none,min,Size only,click,11.0,3.4757334309663976,0.0,,18
+resp-17d0a0f0ab8fe422,19,none:mean,60.0,48.76,none,mean,Size only,typed,11.240000000000002,3.5065257790431232,,11.240000000000002,19
+resp-17d0a0f0ab8fe422,20,rainbow:min,7.0,1.0,rainbow,min,Size + rainbow-ish,click,6.0,2.6147098441152083,0.0,,0
+resp-17d0a0f0ab8fe422,21,rainbow:median,55.0,38.0,rainbow,median,Size + rainbow-ish,typed,17.0,4.098032082960526,,17.0,1
+resp-17d0a0f0ab8fe422,22,rainbow:min,5.0,0.0,rainbow,min,Size + rainbow-ish,click,5.0,2.357552004618084,0.0,,2
+resp-17d0a0f0ab8fe422,23,rainbow:max,88.0,98.0,rainbow,max,Size + rainbow-ish,click,10.0,3.3398500028846247,0.0,,3
+resp-17d0a0f0ab8fe422,24,rainbow:max,98.0,98.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,4
+resp-17d0a0f0ab8fe422,25,rainbow:max,86.0,98.0,rainbow,max,Size + rainbow-ish,click,12.0,3.599912842187128,0.0,,5
+resp-17d0a0f0ab8fe422,26,rainbow:min,4.0,0.0,rainbow,min,Size + rainbow-ish,click,4.0,2.0443941193584534,0.0,,6
+resp-17d0a0f0ab8fe422,27,rainbow:median,60.0,45.5,rainbow,median,Size + rainbow-ish,typed,14.5,3.8703647195834043,,14.5,7
+resp-17d0a0f0ab8fe422,28,rainbow:min,3.0,0.0,rainbow,min,Size + rainbow-ish,click,3.0,1.6438561897747246,0.0,,8
+resp-17d0a0f0ab8fe422,29,rainbow:mean,55.0,50.04,rainbow,mean,Size + rainbow-ish,typed,4.960000000000001,2.3462477740827756,,4.960000000000001,9
+resp-17d0a0f0ab8fe422,30,rainbow:mean,48.0,47.27,rainbow,mean,Size + rainbow-ish,typed,0.7299999999999969,-0.2260036748888321,,0.7299999999999969,10
+resp-17d0a0f0ab8fe422,31,rainbow:median,60.0,49.5,rainbow,median,Size + rainbow-ish,typed,10.5,3.4093909361377017,,10.5,11
+resp-17d0a0f0ab8fe422,32,rainbow:max,98.0,98.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,12
+resp-17d0a0f0ab8fe422,33,rainbow:max,95.0,98.0,rainbow,max,Size + rainbow-ish,click,3.0,1.6438561897747246,0.0,,13
+resp-17d0a0f0ab8fe422,34,rainbow:median,50.0,49.5,rainbow,median,Size + rainbow-ish,typed,0.5,-0.6780719051126377,,0.5,14
+resp-17d0a0f0ab8fe422,35,rainbow:mean,60.0,47.65,rainbow,mean,Size + rainbow-ish,typed,12.350000000000001,3.6409679104498984,,12.350000000000001,15
+resp-17d0a0f0ab8fe422,36,rainbow:median,80.0,43.5,rainbow,median,Size + rainbow-ish,typed,36.5,5.1947568544222475,,36.5,16
+resp-17d0a0f0ab8fe422,37,rainbow:mean,55.0,51.53,rainbow,mean,Size + rainbow-ish,typed,3.469999999999999,1.8459917706645728,,3.469999999999999,17
+resp-17d0a0f0ab8fe422,38,rainbow:mean,60.0,52.37,rainbow,mean,Size + rainbow-ish,typed,7.630000000000003,2.9551267812613666,,7.630000000000003,18
+resp-17d0a0f0ab8fe422,39,rainbow:min,13.0,0.0,rainbow,min,Size + rainbow-ish,click,13.0,3.7142455176661224,0.0,,19
+resp-17d0a0f0ab8fe422,40,gradient:median,50.0,48.0,gradient,median,Size + basic gradient,typed,2.0,1.0874628412503393,,2.0,0
+resp-17d0a0f0ab8fe422,41,gradient:max,97.0,99.0,gradient,max,Size + basic gradient,click,2.0,1.0874628412503393,0.0,,1
+resp-17d0a0f0ab8fe422,42,gradient:min,11.0,0.0,gradient,min,Size + basic gradient,click,11.0,3.4757334309663976,0.0,,2
+resp-17d0a0f0ab8fe422,43,gradient:min,10.0,0.0,gradient,min,Size + basic gradient,click,10.0,3.3398500028846247,0.0,,3
+resp-17d0a0f0ab8fe422,44,gradient:max,89.0,99.0,gradient,max,Size + basic gradient,click,10.0,3.3398500028846247,0.0,,4
+resp-17d0a0f0ab8fe422,45,gradient:mean,60.0,46.74,gradient,mean,Size + basic gradient,typed,13.259999999999998,3.742545233866053,,13.259999999999998,5
+resp-17d0a0f0ab8fe422,46,gradient:mean,66.0,47.99,gradient,mean,Size + basic gradient,typed,18.009999999999998,4.180704840195554,,18.009999999999998,6
+resp-17d0a0f0ab8fe422,47,gradient:median,50.0,36.5,gradient,median,Size + basic gradient,typed,13.5,3.7681843247769264,,13.5,7
+resp-17d0a0f0ab8fe422,48,gradient:min,25.0,1.0,gradient,min,Size + basic gradient,click,24.0,4.592457037268081,0.0,,8
+resp-17d0a0f0ab8fe422,49,gradient:median,55.0,53.0,gradient,median,Size + basic gradient,typed,2.0,1.0874628412503393,,2.0,9
+resp-17d0a0f0ab8fe422,50,gradient:median,60.0,51.5,gradient,median,Size + basic gradient,typed,8.5,3.108524456778169,,8.5,10
+resp-17d0a0f0ab8fe422,51,gradient:max,93.0,95.0,gradient,max,Size + basic gradient,click,2.0,1.0874628412503393,0.0,,11
+resp-17d0a0f0ab8fe422,52,gradient:mean,55.0,48.9,gradient,mean,Size + basic gradient,typed,6.100000000000001,2.638073837180719,,6.100000000000001,12
+resp-17d0a0f0ab8fe422,53,gradient:mean,60.0,46.09,gradient,mean,Size + basic gradient,typed,13.909999999999997,3.8109571587377995,,13.909999999999997,13
+resp-17d0a0f0ab8fe422,54,gradient:mean,50.0,50.02,gradient,mean,Size + basic gradient,typed,0.020000000000003126,-2.7858751946471214,,-0.020000000000003126,14
+resp-17d0a0f0ab8fe422,55,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,15
+resp-17d0a0f0ab8fe422,56,gradient:median,50.0,55.0,gradient,median,Size + basic gradient,typed,5.0,2.357552004618084,,-5.0,16
+resp-17d0a0f0ab8fe422,57,gradient:min,38.0,0.0,gradient,min,Size + basic gradient,click,38.0,5.252665432450248,0.0,,17
+resp-17d0a0f0ab8fe422,58,gradient:min,26.0,1.0,gradient,min,Size + basic gradient,click,25.0,4.651051691178929,0.0,,18
+resp-17d0a0f0ab8fe422,59,gradient:max,91.0,99.0,gradient,max,Size + basic gradient,click,8.0,3.0223678130284544,0.0,,19
+resp-30123bdfb4218154,0,none:min,3.0,0.0,none,min,Size only,click,3.0,1.6438561897747246,0.0,,0
+resp-30123bdfb4218154,1,none:max,97.0,98.0,none,max,Size only,click,1.0,0.16992500144231237,0.0,,1
+resp-30123bdfb4218154,2,none:median,50.0,60.0,none,median,Size only,typed,10.0,3.3398500028846247,,-10.0,2
+resp-30123bdfb4218154,3,none:mean,30.0,49.03,none,mean,Size only,typed,19.03,4.259649120649155,,-19.03,3
+resp-30123bdfb4218154,4,none:median,70.0,54.5,none,median,Size only,typed,15.5,3.965784284662087,,15.5,4
+resp-30123bdfb4218154,5,none:median,70.0,54.0,none,median,Size only,typed,16.0,4.011227255423254,,16.0,5
+resp-30123bdfb4218154,6,none:mean,50.0,47.31,none,mean,Size only,typed,2.6899999999999977,1.4931349223055037,,2.6899999999999977,6
+resp-30123bdfb4218154,7,none:min,1.0,1.0,none,min,Size only,click,0.0,0.0,1.0,,7
+resp-30123bdfb4218154,8,none:median,65.0,50.0,none,median,Size only,typed,15.0,3.9188632372745946,,15.0,8
+resp-30123bdfb4218154,9,none:max,82.0,99.0,none,max,Size only,click,17.0,4.098032082960526,0.0,,9
+resp-30123bdfb4218154,10,none:max,79.0,99.0,none,max,Size only,click,20.0,4.330916878114617,0.0,,10
+resp-30123bdfb4218154,11,none:min,2.0,0.0,none,min,Size only,click,2.0,1.0874628412503393,0.0,,11
+resp-30123bdfb4218154,12,none:mean,59.0,50.36,none,mean,Size only,typed,8.64,3.1317540909848134,,8.64,12
+resp-30123bdfb4218154,13,none:mean,50.0,49.46,none,mean,Size only,typed,0.5399999999999991,-0.588573754273537,,0.5399999999999991,13
+resp-30123bdfb4218154,14,none:min,2.0,1.0,none,min,Size only,click,1.0,0.16992500144231237,0.0,,14
+resp-30123bdfb4218154,15,none:median,70.0,58.0,none,median,Size only,typed,12.0,3.599912842187128,,12.0,15
+resp-30123bdfb4218154,16,none:max,95.0,99.0,none,max,Size only,click,4.0,2.0443941193584534,0.0,,16
+resp-30123bdfb4218154,17,none:max,94.0,96.0,none,max,Size only,click,2.0,1.0874628412503393,0.0,,17
+resp-30123bdfb4218154,18,none:min,12.0,1.0,none,min,Size only,click,11.0,3.4757334309663976,0.0,,18
+resp-30123bdfb4218154,19,none:mean,50.0,47.76,none,mean,Size only,typed,2.240000000000002,1.2418401835646717,,2.240000000000002,19
+resp-30123bdfb4218154,20,rainbow:mean,50.0,46.71,rainbow,mean,Size + rainbow-ish,typed,3.289999999999999,1.7718855785153653,,3.289999999999999,0
+resp-30123bdfb4218154,21,rainbow:median,60.0,52.5,rainbow,median,Size + rainbow-ish,typed,7.5,2.9307373375628862,,7.5,1
+resp-30123bdfb4218154,22,rainbow:mean,70.0,47.17,rainbow,mean,Size + rainbow-ish,typed,22.83,4.520736526937641,,22.83,2
+resp-30123bdfb4218154,23,rainbow:mean,50.0,49.5,rainbow,mean,Size + rainbow-ish,typed,0.5,-0.6780719051126377,,0.5,3
+resp-30123bdfb4218154,24,rainbow:min,5.0,0.0,rainbow,min,Size + rainbow-ish,click,5.0,2.357552004618084,0.0,,4
+resp-30123bdfb4218154,25,rainbow:min,7.0,0.0,rainbow,min,Size + rainbow-ish,click,7.0,2.8328900141647417,0.0,,5
+resp-30123bdfb4218154,26,rainbow:max,99.0,99.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,6
+resp-30123bdfb4218154,27,rainbow:max,98.0,98.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,7
+resp-30123bdfb4218154,28,rainbow:max,96.0,99.0,rainbow,max,Size + rainbow-ish,click,3.0,1.6438561897747246,0.0,,8
+resp-30123bdfb4218154,29,rainbow:median,70.0,54.5,rainbow,median,Size + rainbow-ish,typed,15.5,3.965784284662087,,15.5,9
+resp-30123bdfb4218154,30,rainbow:max,98.0,98.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,10
+resp-30123bdfb4218154,31,rainbow:max,98.0,99.0,rainbow,max,Size + rainbow-ish,click,1.0,0.16992500144231237,0.0,,11
+resp-30123bdfb4218154,32,rainbow:median,40.0,51.0,rainbow,median,Size + rainbow-ish,typed,11.0,3.4757334309663976,,-11.0,12
+resp-30123bdfb4218154,33,rainbow:min,0.0,0.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,13
+resp-30123bdfb4218154,34,rainbow:median,50.0,46.0,rainbow,median,Size + rainbow-ish,typed,4.0,2.0443941193584534,,4.0,14
+resp-30123bdfb4218154,35,rainbow:mean,50.0,51.23,rainbow,mean,Size + rainbow-ish,typed,1.2299999999999969,0.43829285157914355,,-1.2299999999999969,15
+resp-30123bdfb4218154,36,rainbow:mean,70.0,45.14,rainbow,mean,Size + rainbow-ish,typed,24.86,4.642990312961163,,24.86,16
+resp-30123bdfb4218154,37,rainbow:min,6.0,1.0,rainbow,min,Size + rainbow-ish,click,5.0,2.357552004618084,0.0,,17
+resp-30123bdfb4218154,38,rainbow:median,40.0,56.0,rainbow,median,Size + rainbow-ish,typed,16.0,4.011227255423254,,-16.0,18
+resp-30123bdfb4218154,39,rainbow:min,10.0,0.0,rainbow,min,Size + rainbow-ish,click,10.0,3.3398500028846247,0.0,,19
+resp-30123bdfb4218154,40,gradient:min,6.0,0.0,gradient,min,Size + basic gradient,click,6.0,2.6147098441152083,0.0,,0
+resp-30123bdfb4218154,41,gradient:median,60.0,41.5,gradient,median,Size + basic gradient,typed,18.5,4.219168520462161,,18.5,1
+resp-30123bdfb4218154,42,gradient:mean,50.0,44.73,gradient,mean,Size + basic gradient,typed,5.270000000000003,2.4316229597132932,,5.270000000000003,2
+resp-30123bdfb4218154,43,gradient:max,98.0,98.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,3
+resp-30123bdfb4218154,44,gradient:mean,50.0,46.88,gradient,mean,Size + basic gradient,typed,3.1199999999999974,1.6982184782244127,,3.1199999999999974,4
+resp-30123bdfb4218154,45,gradient:min,7.0,0.0,gradient,min,Size + basic gradient,click,7.0,2.8328900141647417,0.0,,5
+resp-30123bdfb4218154,46,gradient:mean,70.0,52.84,gradient,mean,Size + basic gradient,typed,17.159999999999997,4.111448698487673,,17.159999999999997,6
+resp-30123bdfb4218154,47,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,7
+resp-30123bdfb4218154,48,gradient:min,17.0,0.0,gradient,min,Size + basic gradient,click,17.0,4.098032082960526,0.0,,8
+resp-30123bdfb4218154,49,gradient:max,93.0,93.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,9
+resp-30123bdfb4218154,50,gradient:max,95.0,99.0,gradient,max,Size + basic gradient,click,4.0,2.0443941193584534,0.0,,10
+resp-30123bdfb4218154,51,gradient:mean,70.0,49.01,gradient,mean,Size + basic gradient,typed,20.990000000000002,4.400196342026578,,20.990000000000002,11
+resp-30123bdfb4218154,52,gradient:median,70.0,45.5,gradient,median,Size + basic gradient,typed,24.5,4.622051819456376,,24.5,12
+resp-30123bdfb4218154,53,gradient:max,96.0,96.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,13
+resp-30123bdfb4218154,54,gradient:mean,70.0,51.66,gradient,mean,Size + basic gradient,typed,18.340000000000003,4.206721357430889,,18.340000000000003,14
+resp-30123bdfb4218154,55,gradient:median,55.0,52.5,gradient,median,Size + basic gradient,typed,2.5,1.3923174227787602,,2.5,15
+resp-30123bdfb4218154,56,gradient:median,50.0,44.0,gradient,median,Size + basic gradient,typed,6.0,2.6147098441152083,,6.0,16
+resp-30123bdfb4218154,57,gradient:median,70.0,49.5,gradient,median,Size + basic gradient,typed,20.5,4.366322214245816,,20.5,17
+resp-30123bdfb4218154,58,gradient:min,5.0,0.0,gradient,min,Size + basic gradient,click,5.0,2.357552004618084,0.0,,18
+resp-30123bdfb4218154,59,gradient:min,6.0,0.0,gradient,min,Size + basic gradient,click,6.0,2.6147098441152083,0.0,,19
+resp-31a1ab022542c9e9,0,none:min,0.0,0.0,none,min,Size only,click,0.0,0.0,1.0,,0
+resp-31a1ab022542c9e9,1,none:max,98.0,99.0,none,max,Size only,click,1.0,0.16992500144231237,0.0,,1
+resp-31a1ab022542c9e9,2,none:min,3.0,0.0,none,min,Size only,click,3.0,1.6438561897747246,0.0,,2
+resp-31a1ab022542c9e9,3,none:mean,37.0,46.62,none,mean,Size only,typed,9.619999999999997,3.284662185483165,,-9.619999999999997,3
+resp-31a1ab022542c9e9,4,none:median,50.0,44.5,none,median,Size only,typed,5.5,2.4918530963296748,,5.5,4
+resp-31a1ab022542c9e9,5,none:max,91.0,92.0,none,max,Size only,click,1.0,0.16992500144231237,0.0,,5
+resp-31a1ab022542c9e9,6,none:max,96.0,99.0,none,max,Size only,click,3.0,1.6438561897747246,0.0,,6
+resp-31a1ab022542c9e9,7,none:median,55.0,54.5,none,median,Size only,typed,0.5,-0.6780719051126377,,0.5,7
+resp-31a1ab022542c9e9,8,none:mean,45.0,49.19,none,mean,Size only,typed,4.189999999999998,2.1093605594042297,,-4.189999999999998,8
+resp-31a1ab022542c9e9,9,none:mean,40.0,50.14,none,mean,Size only,typed,10.14,3.359661722333877,,-10.14,9
+resp-31a1ab022542c9e9,10,none:min,3.0,2.0,none,min,Size only,click,1.0,0.16992500144231237,0.0,,10
+resp-31a1ab022542c9e9,11,none:median,37.0,49.0,none,median,Size only,typed,12.0,3.599912842187128,,-12.0,11
+resp-31a1ab022542c9e9,12,none:median,38.0,43.5,none,median,Size only,typed,5.5,2.4918530963296748,,-5.5,12
+resp-31a1ab022542c9e9,13,none:min,0.0,0.0,none,min,Size only,click,0.0,0.0,1.0,,13
+resp-31a1ab022542c9e9,14,none:max,94.0,99.0,none,max,Size only,click,5.0,2.357552004618084,0.0,,14
+resp-31a1ab022542c9e9,15,none:mean,42.0,49.33,none,mean,Size only,typed,7.329999999999998,2.8982083525087172,,-7.329999999999998,15
+resp-31a1ab022542c9e9,16,none:mean,32.0,47.44,none,mean,Size only,typed,15.439999999999998,3.960233671694455,,-15.439999999999998,16
+resp-31a1ab022542c9e9,17,none:min,2.0,0.0,none,min,Size only,click,2.0,1.0874628412503393,0.0,,17
+resp-31a1ab022542c9e9,18,none:max,98.0,98.0,none,max,Size only,click,0.0,0.0,1.0,,18
+resp-31a1ab022542c9e9,19,none:median,35.0,44.0,none,median,Size only,typed,9.0,3.189824558880017,,-9.0,19
+resp-31a1ab022542c9e9,20,rainbow:max,96.0,98.0,rainbow,max,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,0
+resp-31a1ab022542c9e9,21,rainbow:max,95.0,98.0,rainbow,max,Size + rainbow-ish,click,3.0,1.6438561897747246,0.0,,1
+resp-31a1ab022542c9e9,22,rainbow:mean,44.0,46.85,rainbow,mean,Size + rainbow-ish,typed,2.8500000000000014,1.5728896684205818,,-2.8500000000000014,2
+resp-31a1ab022542c9e9,23,rainbow:max,98.0,98.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,3
+resp-31a1ab022542c9e9,24,rainbow:max,91.0,99.0,rainbow,max,Size + rainbow-ish,click,8.0,3.0223678130284544,0.0,,4
+resp-31a1ab022542c9e9,25,rainbow:mean,32.0,46.07,rainbow,mean,Size + rainbow-ish,typed,14.07,3.827310943949667,,-14.07,5
+resp-31a1ab022542c9e9,26,rainbow:mean,36.0,47.29,rainbow,mean,Size + rainbow-ish,typed,11.29,3.512858954449977,,-11.29,6
+resp-31a1ab022542c9e9,27,rainbow:mean,28.0,51.46,rainbow,mean,Size + rainbow-ish,typed,23.46,4.559797695754872,,-23.46,7
+resp-31a1ab022542c9e9,28,rainbow:min,6.0,0.0,rainbow,min,Size + rainbow-ish,click,6.0,2.6147098441152083,0.0,,8
+resp-31a1ab022542c9e9,29,rainbow:median,28.0,47.0,rainbow,median,Size + rainbow-ish,typed,19.0,4.257387842692652,,-19.0,9
+resp-31a1ab022542c9e9,30,rainbow:min,2.0,1.0,rainbow,min,Size + rainbow-ish,click,1.0,0.16992500144231237,0.0,,10
+resp-31a1ab022542c9e9,31,rainbow:min,4.0,2.0,rainbow,min,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,11
+resp-31a1ab022542c9e9,32,rainbow:median,39.0,54.5,rainbow,median,Size + rainbow-ish,typed,15.5,3.965784284662087,,-15.5,12
+resp-31a1ab022542c9e9,33,rainbow:median,43.0,47.5,rainbow,median,Size + rainbow-ish,typed,4.5,2.2094533656289497,,-4.5,13
+resp-31a1ab022542c9e9,34,rainbow:median,33.0,46.0,rainbow,median,Size + rainbow-ish,typed,13.0,3.7142455176661224,,-13.0,14
+resp-31a1ab022542c9e9,35,rainbow:min,3.0,1.0,rainbow,min,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,15
+resp-31a1ab022542c9e9,36,rainbow:mean,28.0,49.74,rainbow,mean,Size + rainbow-ish,typed,21.740000000000002,4.450551443306483,,-21.740000000000002,16
+resp-31a1ab022542c9e9,37,rainbow:min,4.0,2.0,rainbow,min,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,17
+resp-31a1ab022542c9e9,38,rainbow:median,45.0,54.5,rainbow,median,Size + rainbow-ish,typed,9.5,3.2667865406949015,,-9.5,18
+resp-31a1ab022542c9e9,39,rainbow:max,96.0,96.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,19
+resp-31a1ab022542c9e9,40,gradient:max,90.0,99.0,gradient,max,Size + basic gradient,click,9.0,3.189824558880017,0.0,,0
+resp-31a1ab022542c9e9,41,gradient:mean,49.0,45.62,gradient,mean,Size + basic gradient,typed,3.3800000000000026,1.8094144442358995,,3.3800000000000026,1
+resp-31a1ab022542c9e9,42,gradient:min,7.0,0.0,gradient,min,Size + basic gradient,click,7.0,2.8328900141647417,0.0,,2
+resp-31a1ab022542c9e9,43,gradient:median,51.0,49.5,gradient,median,Size + basic gradient,typed,1.5,0.7004397181410922,,1.5,3
+resp-31a1ab022542c9e9,44,gradient:mean,54.0,43.1,gradient,mean,Size + basic gradient,typed,10.899999999999999,3.462706750670158,,10.899999999999999,4
+resp-31a1ab022542c9e9,45,gradient:min,8.0,2.0,gradient,min,Size + basic gradient,click,6.0,2.6147098441152083,0.0,,5
+resp-31a1ab022542c9e9,46,gradient:median,53.0,48.0,gradient,median,Size + basic gradient,typed,5.0,2.357552004618084,,5.0,6
+resp-31a1ab022542c9e9,47,gradient:max,95.0,95.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,7
+resp-31a1ab022542c9e9,48,gradient:mean,48.0,50.3,gradient,mean,Size + basic gradient,typed,2.299999999999997,1.2779847472997636,,-2.299999999999997,8
+resp-31a1ab022542c9e9,49,gradient:median,46.0,47.0,gradient,median,Size + basic gradient,typed,1.0,0.16992500144231237,,-1.0,9
+resp-31a1ab022542c9e9,50,gradient:min,99.0,0.0,gradient,min,Size + basic gradient,click,99.0,6.631177055703978,0.0,,10
+resp-31a1ab022542c9e9,51,gradient:min,5.0,0.0,gradient,min,Size + basic gradient,click,5.0,2.357552004618084,0.0,,11
+resp-31a1ab022542c9e9,52,gradient:max,94.0,98.0,gradient,max,Size + basic gradient,click,4.0,2.0443941193584534,0.0,,12
+resp-31a1ab022542c9e9,53,gradient:max,92.0,98.0,gradient,max,Size + basic gradient,click,6.0,2.6147098441152083,0.0,,13
+resp-31a1ab022542c9e9,54,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,14
+resp-31a1ab022542c9e9,55,gradient:mean,56.0,45.7,gradient,mean,Size + basic gradient,typed,10.299999999999997,3.381975478557301,,10.299999999999997,15
+resp-31a1ab022542c9e9,56,gradient:min,5.0,2.0,gradient,min,Size + basic gradient,click,3.0,1.6438561897747246,0.0,,16
+resp-31a1ab022542c9e9,57,gradient:mean,59.0,48.63,gradient,mean,Size + basic gradient,typed,10.369999999999997,3.391630261517429,,10.369999999999997,17
+resp-31a1ab022542c9e9,58,gradient:median,56.0,52.0,gradient,median,Size + basic gradient,typed,4.0,2.0443941193584534,,4.0,18
+resp-31a1ab022542c9e9,59,gradient:median,52.0,54.0,gradient,median,Size + basic gradient,typed,2.0,1.0874628412503393,,-2.0,19
+resp-8675cd6da54148ac,0,none:mean,50.0,51.5,none,mean,Size only,typed,1.5,0.7004397181410922,,-1.5,0
+resp-8675cd6da54148ac,1,none:min,7.0,2.0,none,min,Size only,click,5.0,2.357552004618084,0.0,,1
+resp-8675cd6da54148ac,2,none:max,92.0,99.0,none,max,Size only,click,7.0,2.8328900141647417,0.0,,2
+resp-8675cd6da54148ac,3,none:max,87.0,98.0,none,max,Size only,click,11.0,3.4757334309663976,0.0,,3
+resp-8675cd6da54148ac,4,none:median,50.0,47.0,none,median,Size only,typed,3.0,1.6438561897747246,,3.0,4
+resp-8675cd6da54148ac,5,none:min,31.0,1.0,none,min,Size only,click,30.0,4.912889336229962,0.0,,5
+resp-8675cd6da54148ac,6,none:min,4.0,1.0,none,min,Size only,click,3.0,1.6438561897747246,0.0,,6
+resp-8675cd6da54148ac,7,none:max,86.0,96.0,none,max,Size only,click,10.0,3.3398500028846247,0.0,,7
+resp-8675cd6da54148ac,8,none:mean,70.0,45.55,none,mean,Size only,typed,24.450000000000003,4.619119511453219,,24.450000000000003,8
+resp-8675cd6da54148ac,9,none:median,45.0,61.5,none,median,Size only,typed,16.5,4.05528243550119,,-16.5,9
+resp-8675cd6da54148ac,10,none:mean,50.0,48.4,none,mean,Size only,typed,1.6000000000000014,0.786596361890808,,1.6000000000000014,10
+resp-8675cd6da54148ac,11,none:median,60.0,48.5,none,median,Size only,typed,11.5,3.5391588111080314,,11.5,11
+resp-8675cd6da54148ac,12,none:min,13.0,0.0,none,min,Size only,click,13.0,3.7142455176661224,0.0,,12
+resp-8675cd6da54148ac,13,none:mean,55.0,51.59,none,mean,Size only,typed,3.4099999999999966,1.8217102150346727,,3.4099999999999966,13
+resp-8675cd6da54148ac,14,none:max,99.0,99.0,none,max,Size only,click,0.0,0.0,1.0,,14
+resp-8675cd6da54148ac,15,none:max,93.0,99.0,none,max,Size only,click,6.0,2.6147098441152083,0.0,,15
+resp-8675cd6da54148ac,16,none:median,44.0,46.0,none,median,Size only,typed,2.0,1.0874628412503393,,-2.0,16
+resp-8675cd6da54148ac,17,none:min,10.0,0.0,none,min,Size only,click,10.0,3.3398500028846247,0.0,,17
+resp-8675cd6da54148ac,18,none:median,50.0,55.0,none,median,Size only,typed,5.0,2.357552004618084,,-5.0,18
+resp-8675cd6da54148ac,19,none:mean,13.0,49.85,none,mean,Size only,typed,36.85,5.208478242211705,,-36.85,19
+resp-8675cd6da54148ac,20,rainbow:mean,55.0,50.3,rainbow,mean,Size + rainbow-ish,typed,4.700000000000003,2.270528942380719,,4.700000000000003,0
+resp-8675cd6da54148ac,21,rainbow:min,2.0,1.0,rainbow,min,Size + rainbow-ish,click,1.0,0.16992500144231237,0.0,,1
+resp-8675cd6da54148ac,22,rainbow:max,92.0,98.0,rainbow,max,Size + rainbow-ish,click,6.0,2.6147098441152083,0.0,,2
+resp-8675cd6da54148ac,23,rainbow:min,11.0,5.0,rainbow,min,Size + rainbow-ish,click,6.0,2.6147098441152083,0.0,,3
+resp-8675cd6da54148ac,24,rainbow:mean,50.0,50.06,rainbow,mean,Size + rainbow-ish,typed,0.060000000000002274,-2.4344028241457574,,-0.060000000000002274,4
+resp-8675cd6da54148ac,25,rainbow:median,45.0,53.5,rainbow,median,Size + rainbow-ish,typed,8.5,3.108524456778169,,-8.5,5
+resp-8675cd6da54148ac,26,rainbow:median,70.0,62.0,rainbow,median,Size + rainbow-ish,typed,8.0,3.0223678130284544,,8.0,6
+resp-8675cd6da54148ac,27,rainbow:min,10.0,0.0,rainbow,min,Size + rainbow-ish,click,10.0,3.3398500028846247,0.0,,7
+resp-8675cd6da54148ac,28,rainbow:max,96.0,98.0,rainbow,max,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,8
+resp-8675cd6da54148ac,29,rainbow:mean,60.0,55.25,rainbow,mean,Size + rainbow-ish,typed,4.75,2.2854022188622483,,4.75,9
+resp-8675cd6da54148ac,30,rainbow:mean,55.0,48.54,rainbow,mean,Size + rainbow-ish,typed,6.460000000000001,2.71918344048179,,6.460000000000001,10
+resp-8675cd6da54148ac,31,rainbow:min,11.0,0.0,rainbow,min,Size + rainbow-ish,click,11.0,3.4757334309663976,0.0,,11
+resp-8675cd6da54148ac,32,rainbow:median,50.0,51.5,rainbow,median,Size + rainbow-ish,typed,1.5,0.7004397181410922,,-1.5,12
+resp-8675cd6da54148ac,33,rainbow:max,89.0,98.0,rainbow,max,Size + rainbow-ish,click,9.0,3.189824558880017,0.0,,13
+resp-8675cd6da54148ac,34,rainbow:min,17.0,1.0,rainbow,min,Size + rainbow-ish,click,16.0,4.011227255423254,0.0,,14
+resp-8675cd6da54148ac,35,rainbow:max,90.0,99.0,rainbow,max,Size + rainbow-ish,click,9.0,3.189824558880017,0.0,,15
+resp-8675cd6da54148ac,36,rainbow:median,60.0,47.0,rainbow,median,Size + rainbow-ish,typed,13.0,3.7142455176661224,,13.0,16
+resp-8675cd6da54148ac,37,rainbow:max,96.0,99.0,rainbow,max,Size + rainbow-ish,click,3.0,1.6438561897747246,0.0,,17
+resp-8675cd6da54148ac,38,rainbow:mean,50.0,50.07,rainbow,mean,Size + rainbow-ish,typed,0.07000000000000028,-2.3584539709124743,,-0.07000000000000028,18
+resp-8675cd6da54148ac,39,rainbow:median,50.0,51.5,rainbow,median,Size + rainbow-ish,typed,1.5,0.7004397181410922,,-1.5,19
+resp-8675cd6da54148ac,40,gradient:max,94.0,99.0,gradient,max,Size + basic gradient,click,5.0,2.357552004618084,0.0,,0
+resp-8675cd6da54148ac,41,gradient:mean,50.0,50.92,gradient,mean,Size + basic gradient,typed,0.9200000000000017,0.06350294230616041,,-0.9200000000000017,1
+resp-8675cd6da54148ac,42,gradient:max,96.0,99.0,gradient,max,Size + basic gradient,click,3.0,1.6438561897747246,0.0,,2
+resp-8675cd6da54148ac,43,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,3
+resp-8675cd6da54148ac,44,gradient:median,50.0,57.0,gradient,median,Size + basic gradient,typed,7.0,2.8328900141647417,,-7.0,4
+resp-8675cd6da54148ac,45,gradient:min,30.0,0.0,gradient,min,Size + basic gradient,click,30.0,4.912889336229962,0.0,,5
+resp-8675cd6da54148ac,46,gradient:min,9.0,0.0,gradient,min,Size + basic gradient,click,9.0,3.189824558880017,0.0,,6
+resp-8675cd6da54148ac,47,gradient:median,60.0,57.0,gradient,median,Size + basic gradient,typed,3.0,1.6438561897747246,,3.0,7
+resp-8675cd6da54148ac,48,gradient:min,11.0,0.0,gradient,min,Size + basic gradient,click,11.0,3.4757334309663976,0.0,,8
+resp-8675cd6da54148ac,49,gradient:min,4.0,1.0,gradient,min,Size + basic gradient,click,3.0,1.6438561897747246,0.0,,9
+resp-8675cd6da54148ac,50,gradient:mean,55.0,50.56,gradient,mean,Size + basic gradient,typed,4.439999999999998,2.1906148602094966,,4.439999999999998,10
+resp-8675cd6da54148ac,51,gradient:mean,60.0,44.11,gradient,mean,Size + basic gradient,typed,15.89,4.001351892999959,,15.89,11
+resp-8675cd6da54148ac,52,gradient:median,55.0,47.5,gradient,median,Size + basic gradient,typed,7.5,2.9307373375628862,,7.5,12
+resp-8675cd6da54148ac,53,gradient:median,50.0,56.5,gradient,median,Size + basic gradient,typed,6.5,2.727920454563199,,-6.5,13
+resp-8675cd6da54148ac,54,gradient:mean,50.0,51.29,gradient,mean,Size + basic gradient,typed,1.2899999999999991,0.5008020530571567,,-1.2899999999999991,14
+resp-8675cd6da54148ac,55,gradient:median,60.0,53.5,gradient,median,Size + basic gradient,typed,6.5,2.727920454563199,,6.5,15
+resp-8675cd6da54148ac,56,gradient:mean,70.0,43.9,gradient,mean,Size + basic gradient,typed,26.1,4.712870867689905,,26.1,16
+resp-8675cd6da54148ac,57,gradient:max,94.0,99.0,gradient,max,Size + basic gradient,click,5.0,2.357552004618084,0.0,,17
+resp-8675cd6da54148ac,58,gradient:min,8.0,0.0,gradient,min,Size + basic gradient,click,8.0,3.0223678130284544,0.0,,18
+resp-8675cd6da54148ac,59,gradient:max,94.0,99.0,gradient,max,Size + basic gradient,click,5.0,2.357552004618084,0.0,,19
+resp-8d5d7219b902bbaa,0,none:median,60.0,45.0,none,median,Size only,typed,15.0,3.9188632372745946,,15.0,0
+resp-8d5d7219b902bbaa,1,none:mean,40.0,48.07,none,mean,Size only,typed,8.07,3.034743949324734,,-8.07,1
+resp-8d5d7219b902bbaa,2,none:max,98.0,98.0,none,max,Size only,click,0.0,0.0,1.0,,2
+resp-8d5d7219b902bbaa,3,none:max,98.0,99.0,none,max,Size only,click,1.0,0.16992500144231237,0.0,,3
+resp-8d5d7219b902bbaa,4,none:mean,55.0,47.44,none,mean,Size only,typed,7.560000000000002,2.942045259916047,,7.560000000000002,4
+resp-8d5d7219b902bbaa,5,none:median,45.0,51.5,none,median,Size only,typed,6.5,2.727920454563199,,-6.5,5
+resp-8d5d7219b902bbaa,6,none:mean,70.0,52.75,none,mean,Size only,typed,17.25,4.118941072723508,,17.25,6
+resp-8d5d7219b902bbaa,7,none:min,3.0,0.0,none,min,Size only,click,3.0,1.6438561897747246,0.0,,7
+resp-8d5d7219b902bbaa,8,none:mean,43.0,50.28,none,mean,Size only,typed,7.280000000000001,2.8884997355141233,,-7.280000000000001,8
+resp-8d5d7219b902bbaa,9,none:min,0.0,0.0,none,min,Size only,click,0.0,0.0,1.0,,9
+resp-8d5d7219b902bbaa,10,none:median,60.0,54.0,none,median,Size only,typed,6.0,2.6147098441152083,,6.0,10
+resp-8d5d7219b902bbaa,11,none:max,90.0,98.0,none,max,Size only,click,8.0,3.0223678130284544,0.0,,11
+resp-8d5d7219b902bbaa,12,none:median,35.0,53.5,none,median,Size only,typed,18.5,4.219168520462161,,-18.5,12
+resp-8d5d7219b902bbaa,13,none:max,95.0,99.0,none,max,Size only,click,4.0,2.0443941193584534,0.0,,13
+resp-8d5d7219b902bbaa,14,none:mean,34.0,54.38,none,mean,Size only,typed,20.380000000000003,4.357903838552492,,-20.380000000000003,14
+resp-8d5d7219b902bbaa,15,none:max,99.0,99.0,none,max,Size only,click,0.0,0.0,1.0,,15
+resp-8d5d7219b902bbaa,16,none:min,1.0,0.0,none,min,Size only,click,1.0,0.16992500144231237,0.0,,16
+resp-8d5d7219b902bbaa,17,none:min,0.0,0.0,none,min,Size only,click,0.0,0.0,1.0,,17
+resp-8d5d7219b902bbaa,18,none:median,45.0,47.5,none,median,Size only,typed,2.5,1.3923174227787602,,-2.5,18
+resp-8d5d7219b902bbaa,19,none:min,1.0,0.0,none,min,Size only,click,1.0,0.16992500144231237,0.0,,19
+resp-8d5d7219b902bbaa,20,rainbow:mean,65.0,53.42,rainbow,mean,Size + rainbow-ish,typed,11.579999999999998,3.549053029337288,,11.579999999999998,0
+resp-8d5d7219b902bbaa,21,rainbow:median,70.0,51.5,rainbow,median,Size + rainbow-ish,typed,18.5,4.219168520462161,,18.5,1
+resp-8d5d7219b902bbaa,22,rainbow:max,99.0,99.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,2
+resp-8d5d7219b902bbaa,23,rainbow:median,40.0,48.5,rainbow,median,Size + rainbow-ish,typed,8.5,3.108524456778169,,-8.5,3
+resp-8d5d7219b902bbaa,24,rainbow:min,0.0,0.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,4
+resp-8d5d7219b902bbaa,25,rainbow:max,98.0,98.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,5
+resp-8d5d7219b902bbaa,26,rainbow:min,1.0,1.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,6
+resp-8d5d7219b902bbaa,27,rainbow:mean,30.0,45.48,rainbow,mean,Size + rainbow-ish,typed,15.479999999999997,3.9639364521444853,,-15.479999999999997,7
+resp-8d5d7219b902bbaa,28,rainbow:max,96.0,96.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,8
+resp-8d5d7219b902bbaa,29,rainbow:median,55.0,50.0,rainbow,median,Size + rainbow-ish,typed,5.0,2.357552004618084,,5.0,9
+resp-8d5d7219b902bbaa,30,rainbow:min,0.0,0.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,10
+resp-8d5d7219b902bbaa,31,rainbow:mean,50.0,44.95,rainbow,mean,Size + rainbow-ish,typed,5.049999999999997,2.371558862611962,,5.049999999999997,11
+resp-8d5d7219b902bbaa,32,rainbow:max,97.0,97.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,12
+resp-8d5d7219b902bbaa,33,rainbow:mean,40.0,51.49,rainbow,mean,Size + rainbow-ish,typed,11.490000000000002,3.5379172490340833,,-11.490000000000002,13
+resp-8d5d7219b902bbaa,34,rainbow:min,1.0,1.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,14
+resp-8d5d7219b902bbaa,35,rainbow:median,35.0,46.5,rainbow,median,Size + rainbow-ish,typed,11.5,3.5391588111080314,,-11.5,15
+resp-8d5d7219b902bbaa,36,rainbow:median,30.0,45.0,rainbow,median,Size + rainbow-ish,typed,15.0,3.9188632372745946,,-15.0,16
+resp-8d5d7219b902bbaa,37,rainbow:min,2.0,2.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,17
+resp-8d5d7219b902bbaa,38,rainbow:mean,65.0,48.48,rainbow,mean,Size + rainbow-ish,typed,16.520000000000003,4.057016965365539,,16.520000000000003,18
+resp-8d5d7219b902bbaa,39,rainbow:max,98.0,98.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,19
+resp-8d5d7219b902bbaa,40,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,0
+resp-8d5d7219b902bbaa,41,gradient:min,0.0,0.0,gradient,min,Size + basic gradient,click,0.0,0.0,1.0,,1
+resp-8d5d7219b902bbaa,42,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,2
+resp-8d5d7219b902bbaa,43,gradient:mean,56.0,51.11,gradient,mean,Size + basic gradient,typed,4.890000000000001,2.3262497008374563,,4.890000000000001,3
+resp-8d5d7219b902bbaa,44,gradient:mean,60.0,48.05,gradient,mean,Size + basic gradient,typed,11.950000000000003,3.593951283948411,,11.950000000000003,4
+resp-8d5d7219b902bbaa,45,gradient:median,70.0,46.0,gradient,median,Size + basic gradient,typed,24.0,4.592457037268081,,24.0,5
+resp-8d5d7219b902bbaa,46,gradient:median,50.0,56.0,gradient,median,Size + basic gradient,typed,6.0,2.6147098441152083,,-6.0,6
+resp-8d5d7219b902bbaa,47,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,7
+resp-8d5d7219b902bbaa,48,gradient:min,5.0,0.0,gradient,min,Size + basic gradient,click,5.0,2.357552004618084,0.0,,8
+resp-8d5d7219b902bbaa,49,gradient:mean,45.0,53.08,gradient,mean,Size + basic gradient,typed,8.079999999999998,3.0365033337389877,,-8.079999999999998,9
+resp-8d5d7219b902bbaa,50,gradient:mean,57.0,48.11,gradient,mean,Size + basic gradient,typed,8.89,3.172327491657617,,8.89,10
+resp-8d5d7219b902bbaa,51,gradient:mean,70.0,53.11,gradient,mean,Size + basic gradient,typed,16.89,4.088735246190284,,16.89,11
+resp-8d5d7219b902bbaa,52,gradient:median,65.0,54.0,gradient,median,Size + basic gradient,typed,11.0,3.4757334309663976,,11.0,12
+resp-8d5d7219b902bbaa,53,gradient:min,5.0,0.0,gradient,min,Size + basic gradient,click,5.0,2.357552004618084,0.0,,13
+resp-8d5d7219b902bbaa,54,gradient:max,96.0,98.0,gradient,max,Size + basic gradient,click,2.0,1.0874628412503393,0.0,,14
+resp-8d5d7219b902bbaa,55,gradient:median,69.0,49.5,gradient,median,Size + basic gradient,typed,19.5,4.294620748891627,,19.5,15
+resp-8d5d7219b902bbaa,56,gradient:min,9.0,2.0,gradient,min,Size + basic gradient,click,7.0,2.8328900141647417,0.0,,16
+resp-8d5d7219b902bbaa,57,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,17
+resp-8d5d7219b902bbaa,58,gradient:median,30.0,43.5,gradient,median,Size + basic gradient,typed,13.5,3.7681843247769264,,-13.5,18
+resp-8d5d7219b902bbaa,59,gradient:min,0.0,0.0,gradient,min,Size + basic gradient,click,0.0,0.0,1.0,,19
+resp-dd2208bc1628d2e8,0,none:min,0.0,0.0,none,min,Size only,click,0.0,0.0,1.0,,0
+resp-dd2208bc1628d2e8,1,none:min,0.0,0.0,none,min,Size only,click,0.0,0.0,1.0,,1
+resp-dd2208bc1628d2e8,2,none:min,4.0,3.0,none,min,Size only,click,1.0,0.16992500144231237,0.0,,2
+resp-dd2208bc1628d2e8,3,none:max,98.0,98.0,none,max,Size only,click,0.0,0.0,1.0,,3
+resp-dd2208bc1628d2e8,4,none:median,50.0,51.5,none,median,Size only,typed,1.5,0.7004397181410922,,-1.5,4
+resp-dd2208bc1628d2e8,5,none:min,0.0,0.0,none,min,Size only,click,0.0,0.0,1.0,,5
+resp-dd2208bc1628d2e8,6,none:max,89.0,99.0,none,max,Size only,click,10.0,3.3398500028846247,0.0,,6
+resp-dd2208bc1628d2e8,7,none:mean,50.0,45.64,none,mean,Size only,typed,4.359999999999999,2.1651079851445365,,4.359999999999999,7
+resp-dd2208bc1628d2e8,8,none:median,50.0,44.0,none,median,Size only,typed,6.0,2.6147098441152083,,6.0,8
+resp-dd2208bc1628d2e8,9,none:max,87.0,99.0,none,max,Size only,click,12.0,3.599912842187128,0.0,,9
+resp-dd2208bc1628d2e8,10,none:min,1.0,1.0,none,min,Size only,click,0.0,0.0,1.0,,10
+resp-dd2208bc1628d2e8,11,none:mean,50.0,54.75,none,mean,Size only,typed,4.75,2.2854022188622483,,-4.75,11
+resp-dd2208bc1628d2e8,12,none:mean,60.0,52.88,none,mean,Size only,typed,7.119999999999997,2.856985689782204,,7.119999999999997,12
+resp-dd2208bc1628d2e8,13,none:median,50.0,45.5,none,median,Size only,typed,4.5,2.2094533656289497,,4.5,13
+resp-dd2208bc1628d2e8,14,none:mean,50.0,49.23,none,mean,Size only,typed,0.7700000000000031,-0.16004041251046322,,0.7700000000000031,14
+resp-dd2208bc1628d2e8,15,none:max,99.0,99.0,none,max,Size only,click,0.0,0.0,1.0,,15
+resp-dd2208bc1628d2e8,16,none:max,99.0,99.0,none,max,Size only,click,0.0,0.0,1.0,,16
+resp-dd2208bc1628d2e8,17,none:median,50.0,52.5,none,median,Size only,typed,2.5,1.3923174227787602,,-2.5,17
+resp-dd2208bc1628d2e8,18,none:mean,50.0,51.24,none,mean,Size only,typed,1.240000000000002,0.44890095114512985,,-1.240000000000002,18
+resp-dd2208bc1628d2e8,19,none:median,50.0,52.0,none,median,Size only,typed,2.0,1.0874628412503393,,-2.0,19
+resp-dd2208bc1628d2e8,20,rainbow:max,99.0,99.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,0
+resp-dd2208bc1628d2e8,21,rainbow:mean,50.0,50.52,rainbow,mean,Size + rainbow-ish,typed,0.5200000000000031,-0.6326289343514636,,-0.5200000000000031,1
+resp-dd2208bc1628d2e8,22,rainbow:max,99.0,99.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,2
+resp-dd2208bc1628d2e8,23,rainbow:max,95.0,99.0,rainbow,max,Size + rainbow-ish,click,4.0,2.0443941193584534,0.0,,3
+resp-dd2208bc1628d2e8,24,rainbow:median,50.0,50.5,rainbow,median,Size + rainbow-ish,typed,0.5,-0.6780719051126377,,-0.5,4
+resp-dd2208bc1628d2e8,25,rainbow:mean,50.0,50.66,rainbow,mean,Size + rainbow-ish,typed,0.6599999999999966,-0.34923544088310393,,-0.6599999999999966,5
+resp-dd2208bc1628d2e8,26,rainbow:min,0.0,0.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,6
+resp-dd2208bc1628d2e8,27,rainbow:mean,50.0,51.95,rainbow,mean,Size + rainbow-ish,typed,1.9500000000000028,1.0531113364595643,,-1.9500000000000028,7
+resp-dd2208bc1628d2e8,28,rainbow:median,50.0,53.5,rainbow,median,Size + rainbow-ish,typed,3.5,1.857980995127572,,-3.5,8
+resp-dd2208bc1628d2e8,29,rainbow:min,4.0,0.0,rainbow,min,Size + rainbow-ish,click,4.0,2.0443941193584534,0.0,,9
+resp-dd2208bc1628d2e8,30,rainbow:min,1.0,1.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,10
+resp-dd2208bc1628d2e8,31,rainbow:max,96.0,98.0,rainbow,max,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,11
+resp-dd2208bc1628d2e8,32,rainbow:mean,50.0,48.51,rainbow,mean,Size + rainbow-ish,typed,1.490000000000002,0.6915341649192019,,1.490000000000002,12
+resp-dd2208bc1628d2e8,33,rainbow:min,3.0,0.0,rainbow,min,Size + rainbow-ish,click,3.0,1.6438561897747246,0.0,,13
+resp-dd2208bc1628d2e8,34,rainbow:min,0.0,0.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,14
+resp-dd2208bc1628d2e8,35,rainbow:median,50.0,45.5,rainbow,median,Size + rainbow-ish,typed,4.5,2.2094533656289497,,4.5,15
+resp-dd2208bc1628d2e8,36,rainbow:mean,50.0,47.08,rainbow,mean,Size + rainbow-ish,typed,2.9200000000000017,1.6064422281316084,,2.9200000000000017,16
+resp-dd2208bc1628d2e8,37,rainbow:median,50.0,43.0,rainbow,median,Size + rainbow-ish,typed,7.0,2.8328900141647417,,7.0,17
+resp-dd2208bc1628d2e8,38,rainbow:median,50.0,33.5,rainbow,median,Size + rainbow-ish,typed,16.5,4.05528243550119,,16.5,18
+resp-dd2208bc1628d2e8,39,rainbow:max,95.0,97.0,rainbow,max,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,19
+resp-dd2208bc1628d2e8,40,gradient:max,96.0,99.0,gradient,max,Size + basic gradient,click,3.0,1.6438561897747246,0.0,,0
+resp-dd2208bc1628d2e8,41,gradient:max,95.0,99.0,gradient,max,Size + basic gradient,click,4.0,2.0443941193584534,0.0,,1
+resp-dd2208bc1628d2e8,42,gradient:median,50.0,52.0,gradient,median,Size + basic gradient,typed,2.0,1.0874628412503393,,-2.0,2
+resp-dd2208bc1628d2e8,43,gradient:min,2.0,0.0,gradient,min,Size + basic gradient,click,2.0,1.0874628412503393,0.0,,3
+resp-dd2208bc1628d2e8,44,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,4
+resp-dd2208bc1628d2e8,45,gradient:median,50.0,50.0,gradient,median,Size + basic gradient,typed,0.0,0.0,,0.0,5
+resp-dd2208bc1628d2e8,46,gradient:max,95.0,98.0,gradient,max,Size + basic gradient,click,3.0,1.6438561897747246,0.0,,6
+resp-dd2208bc1628d2e8,47,gradient:mean,50.0,43.03,gradient,mean,Size + basic gradient,typed,6.969999999999999,2.8268026842858265,,6.969999999999999,7
+resp-dd2208bc1628d2e8,48,gradient:mean,50.0,53.91,gradient,mean,Size + basic gradient,typed,3.9099999999999966,2.0125686735030546,,-3.9099999999999966,8
+resp-dd2208bc1628d2e8,49,gradient:min,13.0,0.0,gradient,min,Size + basic gradient,click,13.0,3.7142455176661224,0.0,,9
+resp-dd2208bc1628d2e8,50,gradient:min,3.0,2.0,gradient,min,Size + basic gradient,click,1.0,0.16992500144231237,0.0,,10
+resp-dd2208bc1628d2e8,51,gradient:mean,50.0,51.05,gradient,mean,Size + basic gradient,typed,1.0499999999999972,0.23266075679027154,,-1.0499999999999972,11
+resp-dd2208bc1628d2e8,52,gradient:max,93.0,97.0,gradient,max,Size + basic gradient,click,4.0,2.0443941193584534,0.0,,12
+resp-dd2208bc1628d2e8,53,gradient:median,50.0,51.0,gradient,median,Size + basic gradient,typed,1.0,0.16992500144231237,,-1.0,13
+resp-dd2208bc1628d2e8,54,gradient:median,60.0,57.5,gradient,median,Size + basic gradient,typed,2.5,1.3923174227787602,,2.5,14
+resp-dd2208bc1628d2e8,55,gradient:min,98.0,2.0,gradient,min,Size + basic gradient,click,96.0,6.586839787961827,0.0,,15
+resp-dd2208bc1628d2e8,56,gradient:mean,60.0,49.41,gradient,mean,Size + basic gradient,typed,10.590000000000003,3.4215599449018232,,10.590000000000003,16
+resp-dd2208bc1628d2e8,57,gradient:median,50.0,43.0,gradient,median,Size + basic gradient,typed,7.0,2.8328900141647417,,7.0,17
+resp-dd2208bc1628d2e8,58,gradient:min,12.0,0.0,gradient,min,Size + basic gradient,click,12.0,3.599912842187128,0.0,,18
+resp-dd2208bc1628d2e8,59,gradient:mean,50.0,49.71,gradient,mean,Size + basic gradient,typed,0.28999999999999915,-1.268816758427803,,0.28999999999999915,19
+resp-edd7c2579254ec35,0,none:min,5.0,2.0,none,min,Size only,click,3.0,1.6438561897747246,0.0,,0
+resp-edd7c2579254ec35,1,none:mean,39.0,48.01,none,mean,Size only,typed,9.009999999999998,3.1914047288527634,,-9.009999999999998,1
+resp-edd7c2579254ec35,2,none:max,96.0,97.0,none,max,Size only,click,1.0,0.16992500144231237,0.0,,2
+resp-edd7c2579254ec35,3,none:median,45.0,47.0,none,median,Size only,typed,2.0,1.0874628412503393,,-2.0,3
+resp-edd7c2579254ec35,4,none:max,95.0,99.0,none,max,Size only,click,4.0,2.0443941193584534,0.0,,4
+resp-edd7c2579254ec35,5,none:mean,29.0,50.27,none,mean,Size only,typed,21.270000000000003,4.419201773848765,,-21.270000000000003,5
+resp-edd7c2579254ec35,6,none:mean,25.0,48.31,none,mean,Size only,typed,23.310000000000002,4.5505928897042995,,-23.310000000000002,6
+resp-edd7c2579254ec35,7,none:max,96.0,99.0,none,max,Size only,click,3.0,1.6438561897747246,0.0,,7
+resp-edd7c2579254ec35,8,none:min,2.0,2.0,none,min,Size only,click,0.0,0.0,1.0,,8
+resp-edd7c2579254ec35,9,none:median,52.0,46.0,none,median,Size only,typed,6.0,2.6147098441152083,,6.0,9
+resp-edd7c2579254ec35,10,none:mean,25.0,43.2,none,mean,Size only,typed,18.200000000000003,4.19574129324645,,-18.200000000000003,10
+resp-edd7c2579254ec35,11,none:median,33.0,49.5,none,median,Size only,typed,16.5,4.05528243550119,,-16.5,11
+resp-edd7c2579254ec35,12,none:mean,22.0,50.65,none,mean,Size only,typed,28.65,4.846744023244868,,-28.65,12
+resp-edd7c2579254ec35,13,none:max,98.0,98.0,none,max,Size only,click,0.0,0.0,1.0,,13
+resp-edd7c2579254ec35,14,none:min,3.0,1.0,none,min,Size only,click,2.0,1.0874628412503393,0.0,,14
+resp-edd7c2579254ec35,15,none:median,70.0,58.0,none,median,Size only,typed,12.0,3.599912842187128,,12.0,15
+resp-edd7c2579254ec35,16,none:min,4.0,0.0,none,min,Size only,click,4.0,2.0443941193584534,0.0,,16
+resp-edd7c2579254ec35,17,none:min,0.0,0.0,none,min,Size only,click,0.0,0.0,1.0,,17
+resp-edd7c2579254ec35,18,none:max,99.0,99.0,none,max,Size only,click,0.0,0.0,1.0,,18
+resp-edd7c2579254ec35,19,none:median,47.0,53.0,none,median,Size only,typed,6.0,2.6147098441152083,,-6.0,19
+resp-edd7c2579254ec35,20,rainbow:min,1.0,1.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,0
+resp-edd7c2579254ec35,21,rainbow:max,97.0,99.0,rainbow,max,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,1
+resp-edd7c2579254ec35,22,rainbow:max,98.0,99.0,rainbow,max,Size + rainbow-ish,click,1.0,0.16992500144231237,0.0,,2
+resp-edd7c2579254ec35,23,rainbow:median,49.0,46.5,rainbow,median,Size + rainbow-ish,typed,2.5,1.3923174227787602,,2.5,3
+resp-edd7c2579254ec35,24,rainbow:median,56.0,53.0,rainbow,median,Size + rainbow-ish,typed,3.0,1.6438561897747246,,3.0,4
+resp-edd7c2579254ec35,25,rainbow:median,50.0,47.0,rainbow,median,Size + rainbow-ish,typed,3.0,1.6438561897747246,,3.0,5
+resp-edd7c2579254ec35,26,rainbow:min,6.0,0.0,rainbow,min,Size + rainbow-ish,click,6.0,2.6147098441152083,0.0,,6
+resp-edd7c2579254ec35,27,rainbow:max,97.0,98.0,rainbow,max,Size + rainbow-ish,click,1.0,0.16992500144231237,0.0,,7
+resp-edd7c2579254ec35,28,rainbow:median,39.0,40.0,rainbow,median,Size + rainbow-ish,typed,1.0,0.16992500144231237,,-1.0,8
+resp-edd7c2579254ec35,29,rainbow:max,86.0,96.0,rainbow,max,Size + rainbow-ish,click,10.0,3.3398500028846247,0.0,,9
+resp-edd7c2579254ec35,30,rainbow:min,3.0,1.0,rainbow,min,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,10
+resp-edd7c2579254ec35,31,rainbow:mean,50.0,48.96,rainbow,mean,Size + rainbow-ish,typed,1.0399999999999991,0.22032995487955448,,1.0399999999999991,11
+resp-edd7c2579254ec35,32,rainbow:mean,50.0,50.08,rainbow,mean,Size + rainbow-ish,typed,0.0799999999999983,-2.286304185156653,,-0.0799999999999983,12
+resp-edd7c2579254ec35,33,rainbow:max,99.0,99.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,13
+resp-edd7c2579254ec35,34,rainbow:mean,44.0,45.97,rainbow,mean,Size + rainbow-ish,typed,1.9699999999999989,1.0669502439246261,,-1.9699999999999989,14
+resp-edd7c2579254ec35,35,rainbow:min,4.0,0.0,rainbow,min,Size + rainbow-ish,click,4.0,2.0443941193584534,0.0,,15
+resp-edd7c2579254ec35,36,rainbow:mean,41.0,51.43,rainbow,mean,Size + rainbow-ish,typed,10.43,3.399854673572431,,-10.43,16
+resp-edd7c2579254ec35,37,rainbow:min,2.0,0.0,rainbow,min,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,17
+resp-edd7c2579254ec35,38,rainbow:median,30.0,46.0,rainbow,median,Size + rainbow-ish,typed,16.0,4.011227255423254,,-16.0,18
+resp-edd7c2579254ec35,39,rainbow:mean,52.0,52.84,rainbow,mean,Size + rainbow-ish,typed,0.8400000000000034,-0.05139915250663918,,-0.8400000000000034,19
+resp-edd7c2579254ec35,40,gradient:median,56.0,45.0,gradient,median,Size + basic gradient,typed,11.0,3.4757334309663976,,11.0,0
+resp-edd7c2579254ec35,41,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,1
+resp-edd7c2579254ec35,42,gradient:mean,42.0,51.18,gradient,mean,Size + basic gradient,typed,9.18,3.2180061502844266,,-9.18,2
+resp-edd7c2579254ec35,43,gradient:mean,37.0,46.24,gradient,mean,Size + basic gradient,typed,9.240000000000002,3.227278994468321,,-9.240000000000002,3
+resp-edd7c2579254ec35,44,gradient:min,2.0,1.0,gradient,min,Size + basic gradient,click,1.0,0.16992500144231237,0.0,,4
+resp-edd7c2579254ec35,45,gradient:min,9.0,0.0,gradient,min,Size + basic gradient,click,9.0,3.189824558880017,0.0,,5
+resp-edd7c2579254ec35,46,gradient:mean,55.0,52.63,gradient,mean,Size + basic gradient,typed,2.3699999999999974,1.3190398155625345,,2.3699999999999974,6
+resp-edd7c2579254ec35,47,gradient:max,97.0,98.0,gradient,max,Size + basic gradient,click,1.0,0.16992500144231237,0.0,,7
+resp-edd7c2579254ec35,48,gradient:min,10.0,0.0,gradient,min,Size + basic gradient,click,10.0,3.3398500028846247,0.0,,8
+resp-edd7c2579254ec35,49,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,9
+resp-edd7c2579254ec35,50,gradient:min,7.0,1.0,gradient,min,Size + basic gradient,click,6.0,2.6147098441152083,0.0,,10
+resp-edd7c2579254ec35,51,gradient:min,16.0,0.0,gradient,min,Size + basic gradient,click,16.0,4.011227255423254,0.0,,11
+resp-edd7c2579254ec35,52,gradient:median,44.0,51.0,gradient,median,Size + basic gradient,typed,7.0,2.8328900141647417,,-7.0,12
+resp-edd7c2579254ec35,53,gradient:max,99.0,99.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,13
+resp-edd7c2579254ec35,54,gradient:mean,58.0,49.25,gradient,mean,Size + basic gradient,typed,8.75,3.1497471195046822,,8.75,14
+resp-edd7c2579254ec35,55,gradient:median,43.0,48.5,gradient,median,Size + basic gradient,typed,5.5,2.4918530963296748,,-5.5,15
+resp-edd7c2579254ec35,56,gradient:max,96.0,98.0,gradient,max,Size + basic gradient,click,2.0,1.0874628412503393,0.0,,16
+resp-edd7c2579254ec35,57,gradient:mean,38.0,51.43,gradient,mean,Size + basic gradient,typed,13.43,3.760753208062987,,-13.43,17
+resp-edd7c2579254ec35,58,gradient:median,50.0,57.5,gradient,median,Size + basic gradient,typed,7.5,2.9307373375628862,,-7.5,18
+resp-edd7c2579254ec35,59,gradient:median,42.0,43.0,gradient,median,Size + basic gradient,typed,1.0,0.16992500144231237,,-1.0,19
+resp-f229775791691e8d,0,none:min,3.0,0.0,none,min,Size only,click,3.0,1.6438561897747246,0.0,,0
+resp-f229775791691e8d,1,none:median,45.0,44.0,none,median,Size only,typed,1.0,0.16992500144231237,,1.0,1
+resp-f229775791691e8d,2,none:max,95.0,98.0,none,max,Size only,click,3.0,1.6438561897747246,0.0,,2
+resp-f229775791691e8d,3,none:mean,40.0,50.23,none,mean,Size only,typed,10.229999999999997,3.372255648445787,,-10.229999999999997,3
+resp-f229775791691e8d,4,none:max,95.0,97.0,none,max,Size only,click,2.0,1.0874628412503393,0.0,,4
+resp-f229775791691e8d,5,none:median,50.0,45.0,none,median,Size only,typed,5.0,2.357552004618084,,5.0,5
+resp-f229775791691e8d,6,none:median,52.0,44.0,none,median,Size only,typed,8.0,3.0223678130284544,,8.0,6
+resp-f229775791691e8d,7,none:max,92.0,98.0,none,max,Size only,click,6.0,2.6147098441152083,0.0,,7
+resp-f229775791691e8d,8,none:mean,40.0,49.41,none,mean,Size only,typed,9.409999999999997,3.253232938538031,,-9.409999999999997,8
+resp-f229775791691e8d,9,none:median,50.0,49.5,none,median,Size only,typed,0.5,-0.6780719051126377,,0.5,9
+resp-f229775791691e8d,10,none:mean,52.0,49.58,none,mean,Size only,typed,2.4200000000000017,1.3476656563009715,,2.4200000000000017,10
+resp-f229775791691e8d,11,none:min,3.0,0.0,none,min,Size only,click,3.0,1.6438561897747246,0.0,,11
+resp-f229775791691e8d,12,none:mean,53.0,54.77,none,mean,Size only,typed,1.7700000000000031,0.9221978483963694,,-1.7700000000000031,12
+resp-f229775791691e8d,13,none:max,95.0,99.0,none,max,Size only,click,4.0,2.0443941193584534,0.0,,13
+resp-f229775791691e8d,14,none:min,48.0,1.0,none,min,Size only,click,47.0,5.5584207132686645,0.0,,14
+resp-f229775791691e8d,15,none:max,94.0,99.0,none,max,Size only,click,5.0,2.357552004618084,0.0,,15
+resp-f229775791691e8d,16,none:min,1.0,1.0,none,min,Size only,click,0.0,0.0,1.0,,16
+resp-f229775791691e8d,17,none:mean,60.0,50.01,none,mean,Size only,typed,9.990000000000002,3.3384244147835584,,9.990000000000002,17
+resp-f229775791691e8d,18,none:median,50.0,53.0,none,median,Size only,typed,3.0,1.6438561897747246,,-3.0,18
+resp-f229775791691e8d,19,none:min,4.0,1.0,none,min,Size only,click,3.0,1.6438561897747246,0.0,,19
+resp-f229775791691e8d,20,rainbow:min,0.0,0.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,0
+resp-f229775791691e8d,21,rainbow:min,3.0,0.0,rainbow,min,Size + rainbow-ish,click,3.0,1.6438561897747246,0.0,,1
+resp-f229775791691e8d,22,rainbow:min,6.0,1.0,rainbow,min,Size + rainbow-ish,click,5.0,2.357552004618084,0.0,,2
+resp-f229775791691e8d,23,rainbow:mean,45.0,50.97,rainbow,mean,Size + rainbow-ish,typed,5.969999999999999,2.607626220845487,,-5.969999999999999,3
+resp-f229775791691e8d,24,rainbow:median,45.0,54.5,rainbow,median,Size + rainbow-ish,typed,9.5,3.2667865406949015,,-9.5,4
+resp-f229775791691e8d,25,rainbow:max,98.0,98.0,rainbow,max,Size + rainbow-ish,click,0.0,0.0,1.0,,5
+resp-f229775791691e8d,26,rainbow:median,45.0,55.0,rainbow,median,Size + rainbow-ish,typed,10.0,3.3398500028846247,,-10.0,6
+resp-f229775791691e8d,27,rainbow:median,50.0,55.5,rainbow,median,Size + rainbow-ish,typed,5.5,2.4918530963296748,,-5.5,7
+resp-f229775791691e8d,28,rainbow:median,50.0,58.0,rainbow,median,Size + rainbow-ish,typed,8.0,3.0223678130284544,,-8.0,8
+resp-f229775791691e8d,29,rainbow:mean,50.0,53.3,rainbow,mean,Size + rainbow-ish,typed,3.299999999999997,1.7761039880731633,,-3.299999999999997,9
+resp-f229775791691e8d,30,rainbow:min,1.0,0.0,rainbow,min,Size + rainbow-ish,click,1.0,0.16992500144231237,0.0,,10
+resp-f229775791691e8d,31,rainbow:max,98.0,99.0,rainbow,max,Size + rainbow-ish,click,1.0,0.16992500144231237,0.0,,11
+resp-f229775791691e8d,32,rainbow:mean,50.0,48.52,rainbow,mean,Size + rainbow-ish,typed,1.4799999999999969,0.6825732973475757,,1.4799999999999969,12
+resp-f229775791691e8d,33,rainbow:min,6.0,0.0,rainbow,min,Size + rainbow-ish,click,6.0,2.6147098441152083,0.0,,13
+resp-f229775791691e8d,34,rainbow:max,90.0,99.0,rainbow,max,Size + rainbow-ish,click,9.0,3.189824558880017,0.0,,14
+resp-f229775791691e8d,35,rainbow:max,89.0,99.0,rainbow,max,Size + rainbow-ish,click,10.0,3.3398500028846247,0.0,,15
+resp-f229775791691e8d,36,rainbow:max,93.0,99.0,rainbow,max,Size + rainbow-ish,click,6.0,2.6147098441152083,0.0,,16
+resp-f229775791691e8d,37,rainbow:mean,45.0,48.73,rainbow,mean,Size + rainbow-ish,typed,3.729999999999997,1.9467308601403084,,-3.729999999999997,17
+resp-f229775791691e8d,38,rainbow:median,50.0,50.5,rainbow,median,Size + rainbow-ish,typed,0.5,-0.6780719051126377,,-0.5,18
+resp-f229775791691e8d,39,rainbow:mean,50.0,51.34,rainbow,mean,Size + rainbow-ish,typed,1.3400000000000034,0.5509006646475265,,-1.3400000000000034,19
+resp-f229775791691e8d,40,gradient:median,45.0,51.0,gradient,median,Size + basic gradient,typed,6.0,2.6147098441152083,,-6.0,0
+resp-f229775791691e8d,41,gradient:min,11.0,0.0,gradient,min,Size + basic gradient,click,11.0,3.4757334309663976,0.0,,1
+resp-f229775791691e8d,42,gradient:mean,45.0,48.84,gradient,mean,Size + basic gradient,typed,3.8400000000000034,1.987320865929255,,-3.8400000000000034,2
+resp-f229775791691e8d,43,gradient:mean,55.0,54.26,gradient,mean,Size + basic gradient,typed,0.740000000000002,-0.20922796213799674,,0.740000000000002,3
+resp-f229775791691e8d,44,gradient:mean,48.0,46.45,gradient,mean,Size + basic gradient,typed,1.5499999999999972,0.7441610955704077,,1.5499999999999972,4
+resp-f229775791691e8d,45,gradient:max,98.0,99.0,gradient,max,Size + basic gradient,click,1.0,0.16992500144231237,0.0,,5
+resp-f229775791691e8d,46,gradient:max,91.0,96.0,gradient,max,Size + basic gradient,click,5.0,2.357552004618084,0.0,,6
+resp-f229775791691e8d,47,gradient:mean,50.0,51.58,gradient,mean,Size + basic gradient,typed,1.5799999999999983,0.7697717392494463,,-1.5799999999999983,7
+resp-f229775791691e8d,48,gradient:median,45.0,42.5,gradient,median,Size + basic gradient,typed,2.5,1.3923174227787602,,2.5,8
+resp-f229775791691e8d,49,gradient:max,98.0,99.0,gradient,max,Size + basic gradient,click,1.0,0.16992500144231237,0.0,,9
+resp-f229775791691e8d,50,gradient:median,50.0,44.0,gradient,median,Size + basic gradient,typed,6.0,2.6147098441152083,,6.0,10
+resp-f229775791691e8d,51,gradient:max,98.0,99.0,gradient,max,Size + basic gradient,click,1.0,0.16992500144231237,0.0,,11
+resp-f229775791691e8d,52,gradient:min,8.0,0.0,gradient,min,Size + basic gradient,click,8.0,3.0223678130284544,0.0,,12
+resp-f229775791691e8d,53,gradient:median,50.0,44.5,gradient,median,Size + basic gradient,typed,5.5,2.4918530963296748,,5.5,13
+resp-f229775791691e8d,54,gradient:max,96.0,96.0,gradient,max,Size + basic gradient,click,0.0,0.0,1.0,,14
+resp-f229775791691e8d,55,gradient:min,13.0,0.0,gradient,min,Size + basic gradient,click,13.0,3.7142455176661224,0.0,,15
+resp-f229775791691e8d,56,gradient:min,8.0,0.0,gradient,min,Size + basic gradient,click,8.0,3.0223678130284544,0.0,,16
+resp-f229775791691e8d,57,gradient:median,50.0,53.0,gradient,median,Size + basic gradient,typed,3.0,1.6438561897747246,,-3.0,17
+resp-f229775791691e8d,58,gradient:mean,55.0,48.09,gradient,mean,Size + basic gradient,typed,6.909999999999997,2.8145504234618075,,6.909999999999997,18
+resp-f229775791691e8d,59,gradient:min,10.0,3.0,gradient,min,Size + basic gradient,click,7.0,2.8328900141647417,0.0,,19
+resp-fbbccc786ea00b77,0,none:median,50.0,49.0,none,median,Size only,typed,1.0,0.16992500144231237,,1.0,0
+resp-fbbccc786ea00b77,1,none:min,11.0,1.0,none,min,Size only,click,10.0,3.3398500028846247,0.0,,1
+resp-fbbccc786ea00b77,2,none:max,78.0,99.0,none,max,Size only,click,21.0,4.400879436282184,0.0,,2
+resp-fbbccc786ea00b77,3,none:min,10.0,4.0,none,min,Size only,click,6.0,2.6147098441152083,0.0,,3
+resp-fbbccc786ea00b77,4,none:mean,40.0,50.68,none,mean,Size only,typed,10.68,3.4336271670847824,,-10.68,4
+resp-fbbccc786ea00b77,5,none:min,8.0,1.0,none,min,Size only,click,7.0,2.8328900141647417,0.0,,5
+resp-fbbccc786ea00b77,6,none:median,60.0,42.0,none,median,Size only,typed,18.0,4.1799090900149345,,18.0,6
+resp-fbbccc786ea00b77,7,none:median,50.0,41.0,none,median,Size only,typed,9.0,3.189824558880017,,9.0,7
+resp-fbbccc786ea00b77,8,none:mean,65.0,46.86,none,mean,Size only,typed,18.14,4.191009848587294,,18.14,8
+resp-fbbccc786ea00b77,9,none:min,21.0,0.0,none,min,Size only,click,21.0,4.400879436282184,0.0,,9
+resp-fbbccc786ea00b77,10,none:mean,60.0,51.44,none,mean,Size only,typed,8.560000000000002,3.1185258489356684,,8.560000000000002,10
+resp-fbbccc786ea00b77,11,none:mean,59.0,51.21,none,mean,Size only,typed,7.789999999999999,2.984589350362456,,7.789999999999999,11
+resp-fbbccc786ea00b77,12,none:median,40.0,45.5,none,median,Size only,typed,5.5,2.4918530963296748,,-5.5,12
+resp-fbbccc786ea00b77,13,none:max,86.0,99.0,none,max,Size only,click,13.0,3.7142455176661224,0.0,,13
+resp-fbbccc786ea00b77,14,none:min,18.0,1.0,none,min,Size only,click,17.0,4.098032082960526,0.0,,14
+resp-fbbccc786ea00b77,15,none:max,71.0,99.0,none,max,Size only,click,28.0,4.813781191217037,0.0,,15
+resp-fbbccc786ea00b77,16,none:max,98.0,98.0,none,max,Size only,click,0.0,0.0,1.0,,16
+resp-fbbccc786ea00b77,17,none:max,97.0,97.0,none,max,Size only,click,0.0,0.0,1.0,,17
+resp-fbbccc786ea00b77,18,none:median,60.0,57.0,none,median,Size only,typed,3.0,1.6438561897747246,,3.0,18
+resp-fbbccc786ea00b77,19,none:mean,60.0,49.1,none,mean,Size only,typed,10.899999999999999,3.462706750670158,,10.899999999999999,19
+resp-fbbccc786ea00b77,20,rainbow:median,60.0,55.5,rainbow,median,Size + rainbow-ish,typed,4.5,2.2094533656289497,,4.5,0
+resp-fbbccc786ea00b77,21,rainbow:min,6.0,4.0,rainbow,min,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,1
+resp-fbbccc786ea00b77,22,rainbow:median,45.0,41.0,rainbow,median,Size + rainbow-ish,typed,4.0,2.0443941193584534,,4.0,2
+resp-fbbccc786ea00b77,23,rainbow:mean,50.0,51.02,rainbow,mean,Size + rainbow-ish,typed,1.0200000000000031,0.19534759832222318,,-1.0200000000000031,3
+resp-fbbccc786ea00b77,24,rainbow:min,15.0,0.0,rainbow,min,Size + rainbow-ish,click,15.0,3.9188632372745946,0.0,,4
+resp-fbbccc786ea00b77,25,rainbow:mean,65.0,52.57,rainbow,mean,Size + rainbow-ish,typed,12.43,3.6501901234967753,,12.43,5
+resp-fbbccc786ea00b77,26,rainbow:median,50.0,49.0,rainbow,median,Size + rainbow-ish,typed,1.0,0.16992500144231237,,1.0,6
+resp-fbbccc786ea00b77,27,rainbow:min,5.0,0.0,rainbow,min,Size + rainbow-ish,click,5.0,2.357552004618084,0.0,,7
+resp-fbbccc786ea00b77,28,rainbow:max,98.0,99.0,rainbow,max,Size + rainbow-ish,click,1.0,0.16992500144231237,0.0,,8
+resp-fbbccc786ea00b77,29,rainbow:median,55.0,55.5,rainbow,median,Size + rainbow-ish,typed,0.5,-0.6780719051126377,,-0.5,9
+resp-fbbccc786ea00b77,30,rainbow:min,3.0,0.0,rainbow,min,Size + rainbow-ish,click,3.0,1.6438561897747246,0.0,,10
+resp-fbbccc786ea00b77,31,rainbow:max,83.0,98.0,rainbow,max,Size + rainbow-ish,click,15.0,3.9188632372745946,0.0,,11
+resp-fbbccc786ea00b77,32,rainbow:max,95.0,98.0,rainbow,max,Size + rainbow-ish,click,3.0,1.6438561897747246,0.0,,12
+resp-fbbccc786ea00b77,33,rainbow:mean,67.0,46.73,rainbow,mean,Size + rainbow-ish,typed,20.270000000000003,4.350143602017798,,20.270000000000003,13
+resp-fbbccc786ea00b77,34,rainbow:min,1.0,1.0,rainbow,min,Size + rainbow-ish,click,0.0,0.0,1.0,,14
+resp-fbbccc786ea00b77,35,rainbow:median,57.0,46.0,rainbow,median,Size + rainbow-ish,typed,11.0,3.4757334309663976,,11.0,15
+resp-fbbccc786ea00b77,36,rainbow:max,92.0,99.0,rainbow,max,Size + rainbow-ish,click,7.0,2.8328900141647417,0.0,,16
+resp-fbbccc786ea00b77,37,rainbow:mean,50.0,50.3,rainbow,mean,Size + rainbow-ish,typed,0.29999999999999716,-1.2344652536370326,,-0.29999999999999716,17
+resp-fbbccc786ea00b77,38,rainbow:mean,50.0,47.47,rainbow,mean,Size + rainbow-ish,typed,2.530000000000001,1.4087118610294296,,2.530000000000001,18
+resp-fbbccc786ea00b77,39,rainbow:max,97.0,99.0,rainbow,max,Size + rainbow-ish,click,2.0,1.0874628412503393,0.0,,19
+resp-fbbccc786ea00b77,40,gradient:median,60.0,46.0,gradient,median,Size + basic gradient,typed,14.0,3.820178962415188,,14.0,0
+resp-fbbccc786ea00b77,41,gradient:mean,55.0,49.88,gradient,mean,Size + basic gradient,typed,5.119999999999997,2.3909427728025423,,5.119999999999997,1
+resp-fbbccc786ea00b77,42,gradient:median,60.0,48.0,gradient,median,Size + basic gradient,typed,12.0,3.599912842187128,,12.0,2
+resp-fbbccc786ea00b77,43,gradient:median,50.0,57.5,gradient,median,Size + basic gradient,typed,7.5,2.9307373375628862,,-7.5,3
+resp-fbbccc786ea00b77,44,gradient:max,96.0,99.0,gradient,max,Size + basic gradient,click,3.0,1.6438561897747246,0.0,,4
+resp-fbbccc786ea00b77,45,gradient:median,50.0,49.5,gradient,median,Size + basic gradient,typed,0.5,-0.6780719051126377,,0.5,5
+resp-fbbccc786ea00b77,46,gradient:mean,60.0,48.96,gradient,mean,Size + basic gradient,typed,11.04,3.4809113460477485,,11.04,6
+resp-fbbccc786ea00b77,47,gradient:median,45.0,53.0,gradient,median,Size + basic gradient,typed,8.0,3.0223678130284544,,-8.0,7
+resp-fbbccc786ea00b77,48,gradient:max,96.0,99.0,gradient,max,Size + basic gradient,click,3.0,1.6438561897747246,0.0,,8
+resp-fbbccc786ea00b77,49,gradient:mean,60.0,55.36,gradient,mean,Size + basic gradient,typed,4.640000000000001,2.2524762141352173,,4.640000000000001,9
+resp-fbbccc786ea00b77,50,gradient:min,17.0,2.0,gradient,min,Size + basic gradient,click,15.0,3.9188632372745946,0.0,,10
+resp-fbbccc786ea00b77,51,gradient:max,93.0,99.0,gradient,max,Size + basic gradient,click,6.0,2.6147098441152083,0.0,,11
+resp-fbbccc786ea00b77,52,gradient:min,23.0,0.0,gradient,min,Size + basic gradient,click,23.0,4.531381460516312,0.0,,12
+resp-fbbccc786ea00b77,53,gradient:min,13.0,0.0,gradient,min,Size + basic gradient,click,13.0,3.7142455176661224,0.0,,13
+resp-fbbccc786ea00b77,54,gradient:max,92.0,99.0,gradient,max,Size + basic gradient,click,7.0,2.8328900141647417,0.0,,14
+resp-fbbccc786ea00b77,55,gradient:mean,70.0,50.94,gradient,mean,Size + basic gradient,typed,19.060000000000002,4.261906859828069,,19.060000000000002,15
+resp-fbbccc786ea00b77,56,gradient:min,14.0,2.0,gradient,min,Size + basic gradient,click,12.0,3.599912842187128,0.0,,16
+resp-fbbccc786ea00b77,57,gradient:mean,50.0,46.45,gradient,mean,Size + basic gradient,typed,3.549999999999997,1.877744249949001,,3.549999999999997,17
+resp-fbbccc786ea00b77,58,gradient:max,97.0,99.0,gradient,max,Size + basic gradient,click,2.0,1.0874628412503393,0.0,,18
+resp-fbbccc786ea00b77,59,gradient:min,15.0,0.0,gradient,min,Size + basic gradient,click,15.0,3.9188632372745946,0.0,,19
