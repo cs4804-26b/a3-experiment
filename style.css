@@ -32,7 +32,7 @@ button:hover{
 
 
 /* Intro and completion screens */
-#intro-screen, #complete-screen{
+#intro-screen, #tutorial-screen, #participant-screen, #complete-screen{
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -57,8 +57,28 @@ button:hover{
 .intro-content p{
     line-height: 1.6;
 }
+/* Tutorial Screen */
+#tutorial-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
 
+#tutorial-answer {
+    width: 150px;
+    padding: 12px;
+    font-size: 16px;
+}
 
+#tutorial-chart {
+    width: 100%;
+    max-width: 500px;
+    margin: 10px auto;
+}
+
+#begin-experiment-button {
+    align-self: flex-start;
+}
 
 /* Experiment screens */
 .experiment-header{

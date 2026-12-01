@@ -20,6 +20,8 @@ const responses = [];
 
 // Screens
 const introScreen = document.getElementById("intro-screen");
+const tutorialScreen = document.getElementById("tutorial-screen");
+const participantScreen = document.getElementById("participant-screen");
 const experimentScreen = document.getElementById("experiment-screen");
 const completeScreen = document.getElementById("complete-screen");
 
@@ -31,6 +33,13 @@ const participantInput = document.getElementById("participant-id");
 const responseForm = document.getElementById("response-form");
 const answerInput = document.getElementById("answer-input");
 
+// Tutorial elements
+const tutorialForm = document.getElementById("tutorial-form");
+const tutorialChart = document.getElementById("tutorial-chart");
+
+// Participant Screen form
+const participantForm = document.getElementById("participant-form");
+
 // Experiment elements
 const trialCounter = document.getElementById("trial-counter");
 const progressFill = document.getElementById("progress-fill");
@@ -40,10 +49,23 @@ const chartContainer = document.getElementById("chart-container");
 // Switch between screens
 function showScreen(screen) {
     introScreen.hidden = screen !== "intro";
+    tutorialScreen.hidden = screen !== "tutorial";
+    participantScreen.hidden = screen !== "participant";
     experimentScreen.hidden = screen !== "experiment";
     completeScreen.hidden = screen !== "complete";
 }
 
+// Start the tutorial
+function showTutorial() {
+    showScreen("tutorial");
+    const exampleTrial = {
+        visualization: "bar",
+        values: [30, 40, 65, 80, 55],
+        markedIndices: [1, 3]
+    };
+
+    drawVisualization(tutorialChart, exampleTrial);
+}
 
 // Start the experiment
 function startExperiment() {
@@ -205,7 +227,18 @@ function downloadResponsesCSV() {
     URL.revokeObjectURL(url);
 }
 // connect buttons and form
-startButton.addEventListener("click", startExperiment);
+startButton.addEventListener("click", showTutorial);
+
+tutorialForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    showScreen("participant");
+});
+
+participantForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    startExperiment();
+});
+
 responseForm.addEventListener("submit", submitAnswer);
 downloadButton.addEventListener("click", downloadResponsesCSV);
 
