@@ -4,7 +4,9 @@ import { CTYPES, create_visualization, TASKS } from "./visualization.js"
 
 const INFO =
 `In this survey you will answer 60 short questions about data visualizations, specifically about how the use of color affects the use of size.
-You have 6 hours to finish once you begin. Enter your name below, then press Start.`
+You have 6 hours to finish once you begin. Enter your name below, then press Start.
+
+'Name' provided must only user letters, numbers, hyphens, apostrophes, and whitespace`
 const EXPIRED =
 `Your session has expired. The survey must be completed within 6 hours of starting, so your responses can no longer be submitted.
 Close this tab and reopen the survey to start over.`

@@ -15,20 +15,27 @@ func cleanName(s string) (string, bool) {
 		return "", false
 	}
 	var b strings.Builder
+	hasWordChar := false // tracks if letter or number was included in the name
+	lastSep := false     // the last thing written was a separator
 	for _, r := range strings.TrimSpace(s) {
 		switch {
 		case unicode.IsLetter(r), unicode.IsDigit(r):
 			b.WriteRune(unicode.ToLower(r))
-		case unicode.IsSpace(r), r == '-', r == '\'':
-			if n := b.Len(); n > 0 && b.String()[n-1] != '-' {
+			hasWordChar, lastSep = true, false
+		case r == '\'' || r == '\u2019': // apostrophe and curly apostrophe
+			b.WriteByte('\'')
+			lastSep = false
+		case unicode.IsSpace(r), r == '-':
+			if b.Len() > 0 && !lastSep { // only write if a seperator hasn't been written yet
 				b.WriteByte('-')
 			}
+			lastSep = true
 		default:
 			return "", false
 		}
 	}
-	out := strings.TrimRight(b.String(), "-")
-	return out, out != ""
+	out := strings.Trim(b.String(), "-'")
+	return out, hasWordChar
 }
 
 // readJSON reads at most max bytes of the body into out. On failure it writes an error and returns false

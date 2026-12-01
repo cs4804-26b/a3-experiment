@@ -1,4 +1,4 @@
-Assignment 3 - Replicating a Classic Experiment  
+# Assignment 3 - Replicating a Classic Experiment  
 ### Param Amre, Victoria Pan, Alexa Saur, Garrett Campbell
 
 ## Experiment Description

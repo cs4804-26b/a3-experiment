@@ -107,7 +107,7 @@ func startHandler(w http.ResponseWriter, r *http.Request) {
 	name, ok := cleanName(r.URL.Query().Get("name"))
 	w.Header().Set("Cache-Control", "no-store")
 	if !ok {
-		writeErrJson(w, http.StatusUnprocessableEntity, "Invalid or missing name")
+		writeErrJson(w, http.StatusUnprocessableEntity, "Invalid or missing name. Name must be less than 80 characters, and contain only numbers, hyphens, apostrophes, and whitespace")
 		return
 	}
 
