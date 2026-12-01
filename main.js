@@ -1,10 +1,19 @@
 import { generateExperimentTrials } from "./random-data.js";
 import { drawVisualization } from "./charts/visualizations.js";
+import { ErrorLog2 } from "./scoring.js";
+
+const SUPABASE_URL = "https://vjfofjlgmzzqnkbleepr.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_jtxUgh4CS-8gJxquhBoL7A_PGAwaXEg";
+
+const TRIALS_PER_VISUALIZATION = 20;
 
 // Trials
-let trials = generateExperimentTrials(20);
+let trials = generateExperimentTrials(TRIALS_PER_VISUALIZATION);
 const totalTrials = trials.length;
 let currentTrial = 0;
+
+let participantId = "";
+let sessionId = "";
 
 // Store participant responses
 const responses = [];
@@ -17,6 +26,8 @@ const completeScreen = document.getElementById("complete-screen");
 // Buttons and inputs
 const startButton = document.getElementById("start-button");
 const restartButton = document.getElementById("restart-button");
+const downloadButton = document.getElementById("download-button");
+const participantInput = document.getElementById("participant-id");
 const responseForm = document.getElementById("response-form");
 const answerInput = document.getElementById("answer-input");
 
@@ -36,9 +47,19 @@ function showScreen(screen) {
 
 // Start the experiment
 function startExperiment() {
+    sessionId = crypto.randomUUID();
+    // we need an ID so that every row in the master CSV can be traced to a participant
+    const id = participantInput.value.trim();
+    if (id === "") {
+        alert("Please enter a participant ID before starting.");
+        participantInput.focus();
+        return;
+    }
+    participantId = id;
+
     currentTrial = 0;
     responses.length = 0;
-    trials = generateExperimentTrials(20);
+    trials = generateExperimentTrials(TRIALS_PER_VISUALIZATION);
     showScreen("experiment");
     displayTrial();
 }
@@ -67,26 +88,68 @@ function displayTrial() {
 }
 
 
+// Upload participant responses to Supabase
+async function uploadResponses() {
+    const rows = responses.map(r => ({
+        session_id: sessionId,
+        participant_id: r.participantId,
+        trial_number: r.trialNumber,
+        visualization: r.visualization,
+        data_values: r.values,
+        marked_indices: r.markedIndices,
+        correct_percentage: r.correctPercentage,
+        true_percentage_whole: r.correctPercentageWhole,
+        participant_answer: r.participantAnswer,
+        absolute_error: r.AbsoluteError,
+        error: r.Log2Error
+    }));
+    try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/responses`, {
+            method: "POST",
+            headers: {
+                apikey: SUPABASE_ANON_KEY,
+                Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                "Content-Type": "application/json",
+                Prefer: "return=minimal"
+            },
+            body: JSON.stringify(rows)
+        });
+        if (!res.ok) throw new Error(await res.text());
+        console.log("Uploaded", rows.length, "rows");
+    } catch (err) {
+        console.error("Upload failed, use the CSV backup:", err);
+        alert("Upload failed. Please send us the CSV file that just downloaded.");
+    }
+}
+
 // Handle submitted answers
 function submitAnswer(event) {
     event.preventDefault();
     const answer = Number(answerInput.value);
     // Check input
-    if (answerInput.value.trim() === "" || !Number.isFinite(answer) || answer < 0 || answer > 100){
-        alert("Please enter a valid percentage between 0 and 100.");
+    if (answerInput.value.trim() === "" || !Number.isInteger(answer) || answer < 0 || answer > 100) {
+        alert("Please enter a whole percentage between 0 and 100.");
         return;
     }
 
     // Get information about the current trial
     const trial = trials[currentTrial];
+
+    // Cleveland-McGill Error Calculation
+    const truePercentageWhole = Math.round(trial.correctPercentage);
+
     // Record the participant's response
     const responseData = {
+        participantId: participantId,
         trialNumber: currentTrial + 1,
         visualization: trial.visualization,
         values: trial.values.join(";"),
         markedIndices: trial.markedIndices.join(";"),
         correctPercentage: trial.correctPercentage,
-        participantAnswer: answer
+        correctPercentageWhole: truePercentageWhole,
+        participantAnswer: answer,
+        AbsoluteError: Math.abs(truePercentageWhole - answer),
+        Log2Error: ErrorLog2(trial.correctPercentage, answer)
     };
 
     // add response to our collection
@@ -104,6 +167,7 @@ function submitAnswer(event) {
 
         // download results
         downloadResponsesCSV();
+        uploadResponses();
     } else {
         // display next trial
         displayTrial();
@@ -135,15 +199,22 @@ function downloadResponsesCSV() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "participant-responses.csv";
+    const safeId = participantId.replace(/[^a-z0-9_-]/gi, "_");
+    link.download = `participant-responses-${safeId}.csv`;
     link.click();
     URL.revokeObjectURL(url);
 }
 // connect buttons and form
 startButton.addEventListener("click", startExperiment);
 responseForm.addEventListener("submit", submitAnswer);
+downloadButton.addEventListener("click", downloadResponsesCSV);
+
 // Restarts experiment by returning to intro
 restartButton.addEventListener("click", () => {
+    responses.length = 0;
+    currentTrial = 0;
+    participantInput.value = "";
+    progressFill.style.width = "0%";
     showScreen("intro");
 });
 // show introduction screen when page loads

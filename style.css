@@ -170,4 +170,29 @@ button:hover{
 
 #chart-container svg{ /* Currently takes svgs, remove if we do something elsee */
     max-width: 100%;
+
+}
+
+/* Participant ID field on the intro screen */
+.participant-field{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 24px 0;
+}
+
+.participant-field label{
+    font-weight: bold;
+}
+
+#participant-id{
+    width: 260px;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+#complete-screen button{
+    margin-right: 10px;
 }
