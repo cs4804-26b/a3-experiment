@@ -24,9 +24,9 @@
 <div id="tutorial" class="overlay">
   <div class="modal">
     <h2>Welcome &amp; How It Works</h2>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.</p>
-    <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <p>This study looks at how accurately people read different types of charts. You will see a series of charts, and for each one you will make a quick visual estimate.</p>
+    <p>In every chart, exactly two of the shapes (bubbles, rectangles or slices, depending on the chart) are marked with a black dot. Your task is to estimate <strong>what percent the smaller marked shape is of the larger marked shape</strong>. For example, if the smaller one looks about half the size of the larger one, enter 50. If they look almost the same size, enter a number close to 100.</p>
+    <p>Judge by eye only: please don't measure, use a calculator, or zoom in. There are no trick questions, and a best guess is exactly what we want. Type your estimate as a number from 0 to 100, then press <em>Submit &amp; next</em> to move on. You can't go back to a previous chart.</p>
     <button id="tutorialClose">Got it</button>
   </div>
 </div>
@@ -88,7 +88,7 @@ function showTrial() {
   const vis = VIS[trial.vis];
 
   $('chart').innerHTML = '';
-  //$('goalText').textContent = vis.goal;
+  $('goalText').textContent = vis.goal;
   vis.render($('chart'), trial);
 
   $('guess').value = '';
