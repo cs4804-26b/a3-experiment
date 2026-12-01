@@ -1,9 +1,117 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script type="module">
-
-import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-
-console.log(d3);
-
-</script>
+<html lang ="en">
+<head>
+    <meta charset = "UTF-8">
+    <title>Chart Experiment</title>
+</head>
+<body>
+    <h1>Chart Experiment</h1>
+    <p>The smaller marked value is what percentage of the larger marked value?</p>
+    <p id="progress"></p>
+    <div id="chartcontainer">
+        <div id="chart"></div>
+    </div>
+    <label for="participant-name"> Participant Name</label>
+    <input id="participant-name" name="participantname" form="answer-form" type="text" placeholder="Enter your name" required>
+    <form id ="answer-form">
+        <label for="guess">Your guess (%)</label>
+        <input id ="guess" type="number" min="0" max="100" step="1" required>
+        <button type="submit">Submit answer</button>
+    </form>
+    <button id="downloadcsv" type="button" hidden> Download CSV</button>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="piechart.js"></script>
+    <script src="horizontalbar.js"></script>
+    <script src="verticalbar.js"></script>
+    <script>
+       const chartcontainer = document.querySelector("#chartcontainer"); 
+       const progress = document.querySelector("#progress"); 
+       const form = document.querySelector("#answer-form"); 
+       const guessinput = document.querySelector("#guess");
+       const downloadbutton = document.querySelector("#downloadcsv"); 
+       const results = []; 
+       let trialindex = 0; 
+       function randomInteger(min, max){
+            return min + Math.floor(Math.random() * (max - min + 1));
+       }
+       function maketrial(targetpercent, charttype){
+            const values = Array.from({ length: 5}, () => randomInteger(5, 100)); 
+            const markedindices = d3.shuffle([0, 1, 2, 3, 4]).slice(0, 2); 
+            const larger = randomInteger(50, 100); 
+            const smaller = larger * targetpercent / 100; 
+            values [markedindices[0]] = smaller; 
+            values[markedindices[1]] = larger; 
+            return { values, markedindices, charttype}; 
+       }
+       const targetpercentages = Array.from ({length: 19 }, (_, i) => (i + 1) * 5); 
+       targetpercentages.push(50); 
+       const chartypes = ["pie", "horizontal-bar","vertical-bar"]; 
+       const trials = d3.shuffle(chartypes.flatMap(charttype => targetpercentages.map(percent => maketrial(percent, charttype))))
+       function showtrial() {
+        const trial = trials[trialindex]; 
+        progress.textContent = `Question ${trialindex + 1} of ${trials.length}`; 
+        if (trial.charttype === "pie"){
+            const chart = d3.select("#chart"); 
+            chart.selectAll("*").remove(); 
+            drawpiechart(chart.append("svg"), trial.values, trial.markedindices); 
+        }
+        else if (trial.charttype === "horizontal-bar"){
+            drawHorizontalBar(trial.values, trial.markedindices); 
+        }
+        else {
+            drawVerticalBarChart("#chart", trial.values, trial.markedindices)
+        }
+        guessinput.focus(); 
+        }        
+       form.addEventListener("submit", event => {
+        event.preventDefault(); 
+        const participantinput = document.querySelector("#participant-name"); 
+        const participantname = participantinput.value.trim(); 
+        if(participantname === "") {
+            participantinput.value = ""; 
+            participantinput.reportValidity();   
+            return;
+        }
+        participantinput.readOnly = true; 
+        const trial = trials[trialindex]; 
+        const [firstIndex, secondIndex] = trial.markedindices; 
+        const first = trial.values[firstIndex]; 
+        const second = trial.values[secondIndex]; 
+        const truepercent = Math.round(
+            100 * Math.min(first, second) / Math.max(first, second)
+        ); 
+        const reportedpercent = guessinput.valueAsNumber; 
+        const difference = Math.abs(reportedpercent - truepercent); 
+        const log2error = difference === 0 ? 0 : Math.log2(difference + 1 / 8);
+        results.push({
+            participantname, trial: trialindex + 1, chartType: trial.charttype, truepercent, reportedpercent, log2error
+        }); 
+        trialindex += 1; 
+        guessinput.value=""
+        if(trialindex < trials.length){
+            showtrial(); 
+            return; 
+        }
+        progress.textContent = "Finished! download your results below"; 
+        chartcontainer.hidden = true; 
+        form.hidden = true; 
+        downloadbutton.hidden = false; 
+        downloadbutton.focus(); 
+       }); 
+       downloadbutton.addEventListener("click", () => {
+        const csv = d3.csvFormat(results); 
+        const file = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(file); 
+        const link = document.createElement("a"); 
+        link.href = url; 
+        const fileName = results[0].participantname.replace(/[^a-zA-Z0-9-]+/g, "-");
+        link.download = `results-${fileName}.csv`;
+        document.body.append(link);
+        link.click(); 
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000); 
+       });
+       showtrial(); 
+    </script>
+</body>
+</html>
