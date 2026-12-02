@@ -73,7 +73,9 @@ Additionally, we made sure that users could not submit a number that falls outsi
 
 
 Number in range:
+
 ![inside](img/insideRange.png)
 
 Number outside of range:
+
 ![outside](img/outsideofrange.png)
