@@ -92,3 +92,7 @@ Number in range:
 Number outside of range:
 
 ![outside](img/outsideofrange.png)
+
+# Sources
+
+Used [d3 gallery](https://d3-graph-gallery.com/graph/pie_annotation.html) for help with pie chart rendering
