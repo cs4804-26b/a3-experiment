@@ -53,6 +53,16 @@ our study did in comparison to others.
 Interestingly enough, one participant was able to get an exact ratio for 6 visualizations, while another was able to get 5.
 The rest of the participants had roughly 1-3 accurate answers. 
 
+### Limitations
+
+The first limitation encountered was the number of participants. It is difficult to 
+draw generalized conclusions with a participant pool of 10 people. A small sample size often leads to 
+larger margins of error and low statistical significance, which could have been the case for our experiment.
+
+Another possible limitation was participant fatigue. Due to the repetitive, long process of estimating
+60 visualizations, it is possible that participants could have felt tired or rushed towards the end. For future work with more time,
+ a solution to this limitation could be to decrease the total number of visualizations each participant evaluates.
+
 # Technical Achievements
 Rather than storing all the participants' trials in the front end, we created a backend that connected to a MongoDB database.
 
