@@ -66,6 +66,9 @@ Another possible limitation was participant fatigue. Due to the repetitive, long
 # Technical Achievements
 Rather than storing all the participants' trials in the front end, we created a backend that connected to a MongoDB database.
 
+Encapsulated each part of the assignment to be reused. Data generation is its own script. Each visualization sits in its own script as well.
+
+
 # Design Achievements
 We enhanced the UI to make the user experience better for participants.
 
