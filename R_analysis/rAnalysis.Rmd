@@ -1,0 +1,44 @@
+---
+title: "A3_Experiment_Analysis"
+author: "Shuying Zhao"
+date: "2026-12-02"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r}
+library(knitr)
+library(ggplot2)
+```
+
+read csv; add log error column - round true_pct column so we only work with round numbers to resolve exact guesses
+```{r}
+responses <- read.csv("../responses.csv")
+
+responses$true_whole_pct <- round(responses$true_pct)
+responses$error <- log2(abs(responses$guess - responses$true_whole_pct) + 1/8)
+responses$error <- pmax(responses$error, 0)
+
+write.csv(responses, "../responses.csv", row.names = FALSE)
+
+head(responses)
+```
+setting seed to make confidence interval reproducible, order by vis type 
+```{r}
+set.seed(88)
+
+ggplot(responses, aes(x = error, y = reorder(vis, -error, FUN = mean))) +
+   stat_summary(fun.data = mean_cl_boot, geom = "errorbar",
+               width = 0.15, linewidth = 0.8, color = "black",
+               orientation = "y") +
+  stat_summary(fun = mean, geom = "point", size = 2.5, color = "black") + 
+  labs(title = "Log2 Error 95% Bootstrapped Confidence Interval",
+       x = "Log Error",
+       y = "Visualization Type")
+```
+
+
