@@ -1,0 +1,6 @@
+.env
+atlas-credentials.env
+.vercel
+
+node_modules
+package-lock
